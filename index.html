@@ -2504,6 +2504,583 @@
         display: none
       }
     }
+
+    /* ===== Fitur baru: Live Cursor, Read-Only, Nama Kolaborator, Find & Replace, Konverter ===== */
+    .cw pre.fmarks {
+      pointer-events: none;
+      overflow: hidden;
+      color: transparent;
+      z-index: 0;
+    }
+
+    .cw pre.fmarks .fmin {
+      will-change: transform;
+    }
+
+    .cw pre.fmarks .fml {
+      display: block;
+      height: 21px;
+      margin: 0 -14px;
+      padding: 0 14px;
+    }
+
+    .cw pre.fmarks mark.fm {
+      background: rgba(250, 204, 21, 0.38);
+      color: transparent;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(202, 138, 4, 0.35);
+    }
+
+    .cw pre.fmarks mark.fm.cur {
+      background: rgba(249, 115, 22, 0.55);
+      box-shadow: 0 0 0 1.5px rgba(234, 88, 12, 0.85);
+    }
+
+    #hl {
+      z-index: 1;
+    }
+
+    #code {
+      z-index: 2;
+    }
+
+    .rcursors {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .rcursors .rcin {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .rc-sel {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 2px;
+      opacity: 0.24;
+    }
+
+    .rc-caret {
+      position: absolute;
+      width: 2px;
+      height: 21px;
+      pointer-events: none;
+      border-radius: 1px;
+    }
+
+    .rc-label {
+      position: absolute;
+      top: -17px;
+      left: -1px;
+      padding: 1px 6px;
+      border-radius: 3px 3px 3px 0;
+      color: #fff;
+      font: 600 10.5px/14px "IBM Plex Sans", system-ui, sans-serif;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    }
+
+    .rc-label.below {
+      top: 21px;
+      border-radius: 0 3px 3px 3px;
+    }
+
+    .rc-flow-ov {
+      pointer-events: none;
+    }
+
+    .rc-flow-ov rect.rc-ring {
+      fill: none;
+      stroke-width: 2.4;
+    }
+
+    .rc-flow-ov.editing rect.rc-ring {
+      stroke-dasharray: 5 3;
+      animation: rcDash 1s linear infinite;
+    }
+
+    @keyframes rcDash {
+      to {
+        stroke-dashoffset: -16;
+      }
+    }
+
+    .rc-flow-ov text.rc-tag-t {
+      fill: #fff;
+      font: 600 10.5px "IBM Plex Sans", system-ui, sans-serif;
+    }
+
+    .tabs .rc-tab-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    /* Read-only banner & mode */
+    .ro-banner {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 6px 12px;
+      background: color-mix(in srgb, var(--k-sel) 14%, var(--panel));
+      border-bottom: 1px solid color-mix(in srgb, var(--k-sel) 40%, var(--rule));
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .ro-banner[hidden] {
+      display: none;
+    }
+
+    .ro-banner .ro-pill {
+      font: 600 11px "IBM Plex Mono", ui-monospace, monospace;
+      color: #fff;
+      background: var(--k-sel);
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex: none;
+    }
+
+    .ro-banner .ro-sp {
+      flex: 1;
+    }
+
+    .ro-banner button {
+      height: 26px;
+      padding: 0 10px;
+      font-size: 12px;
+      flex: none;
+    }
+
+    body.ro-mode #fnew,
+    body.ro-mode #fup,
+    body.ro-mode #fdel,
+    body.ro-mode #new,
+    body.ro-mode #open,
+    body.ro-mode #tidyBtn {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    body.ro-mode #frRepToggle,
+    body.ro-mode #frRepRow {
+      display: none !important;
+    }
+
+    body.ro-mode .cw textarea:read-only {
+      caret-color: var(--ink2);
+    }
+
+    /* Find & Replace bar */
+    .fr-bar {
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 7px 10px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--rule);
+      font-size: 12.5px;
+    }
+
+    .fr-bar[hidden] {
+      display: none;
+    }
+
+    .fr-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .fr-row[hidden] {
+      display: none;
+    }
+
+    .fr-in {
+      flex: 1 1 150px;
+      min-width: 110px;
+      height: 28px;
+      padding: 0 8px;
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 12.5px "IBM Plex Mono", ui-monospace, monospace;
+      outline: none;
+    }
+
+    .fr-in:focus {
+      border-color: var(--k-loop);
+    }
+
+    .fr-bar button {
+      height: 28px;
+      min-width: 28px;
+      padding: 0 8px;
+      font-size: 12px;
+      border-radius: 5px;
+    }
+
+    .fr-bar button[aria-pressed="true"] {
+      background: var(--k-loop);
+      border-color: var(--k-loop);
+      color: #fff;
+    }
+
+    .fr-bar .fr-cnt {
+      font: 500 11.5px "IBM Plex Mono", ui-monospace, monospace;
+      color: var(--ink2);
+      min-width: 56px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .fr-bar .fr-cnt.none {
+      color: var(--err);
+    }
+
+    .fr-bar .fr-tog {
+      font-size: 11px;
+      padding: 0 6px;
+    }
+
+    /* Collab popover & Share dialog */
+    .cpop {
+      position: fixed;
+      z-index: 40;
+      width: 276px;
+      max-width: calc(100vw - 16px);
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cpop[hidden] {
+      display: none;
+    }
+
+    .cpop-h {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .cpop-h button {
+      height: 24px;
+      padding: 0 7px;
+      font-size: 12px;
+    }
+
+    .cpop-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .cpop-row input {
+      flex: 1;
+      min-width: 0;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 13px "IBM Plex Sans", system-ui, sans-serif;
+    }
+
+    .cpop-row input:focus {
+      outline: none;
+      border-color: var(--k-loop);
+    }
+
+    .cpop-row button {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12.5px;
+    }
+
+    .cswatches {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .csw {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      min-width: 0;
+    }
+
+    .csw.on {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px var(--panel) inset;
+    }
+
+    .cplist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+      padding-top: 8px;
+      max-height: 150px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cplist li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 5px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .cplist li:hover {
+      background: var(--paper);
+    }
+
+    .cplist .cp-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .cplist .cp-nm {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cplist .cp-tag {
+      font-size: 10.5px;
+      color: var(--ink2);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 0 4px;
+      white-space: nowrap;
+    }
+
+    #shareDlg {
+      max-width: 480px;
+      width: calc(100vw - 24px);
+    }
+
+    #shareDlg .sbody {
+      padding: 14px 22px 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    #shareDlg [hidden] {
+      display: none !important;
+    }
+
+    #shareDlg fieldset {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    #shareDlg legend {
+      font-size: 12.5px;
+      color: var(--ink2);
+      padding: 0 4px;
+    }
+
+    #shareDlg fieldset label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    #shareDlg fieldset label small {
+      display: block;
+      color: var(--ink2);
+      font-size: 11.5px;
+    }
+
+    #shareDlg .s-lbl {
+      display: grid;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--ink2);
+    }
+
+    #shareDlg .s-lbl input[type=text],
+    #shareDlg .s-link input {
+      height: 34px;
+      padding: 0 9px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 13px "IBM Plex Sans", system-ui, sans-serif;
+    }
+
+    #shareDlg .s-link {
+      display: flex;
+      gap: 6px;
+    }
+
+    #shareDlg .s-link input {
+      flex: 1;
+      min-width: 0;
+      font: 12px "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    #shareDlg .s-note {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink2);
+      line-height: 1.5;
+    }
+
+    #shareDlg .s-act {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Converter dialog */
+    #convDlg {
+      max-width: 820px;
+      width: calc(100vw - 24px);
+    }
+
+    #convDlg .c-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 18px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      font-size: 12px;
+      color: var(--ink2);
+    }
+
+    #convDlg .c-bar-acts {
+      display: flex;
+      gap: 6px;
+    }
+
+    #convDlg .c-bar-acts button {
+      height: 28px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+
+    #convDlg .c-wrap {
+      padding: 0;
+      max-height: 64vh;
+      overflow: auto;
+      background: var(--paper);
+    }
+
+    #convDlg pre#convCode {
+      margin: 0;
+      padding: 14px 18px;
+      font: 13px/20px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      color: var(--ink);
+      white-space: pre;
+      tab-size: 4;
+      user-select: text;
+    }
+
+    #convDlg .c-err {
+      padding: 18px 22px;
+      color: var(--err);
+      font: 13px/1.5 "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    #convDlg .c-note {
+      padding: 9px 18px;
+      border-top: 1px solid var(--rule);
+      font-size: 12px;
+      color: var(--ink2);
+      background: var(--panel);
+    }
+
+    #convDlg .c-note[hidden] {
+      display: none;
+    }
+
+    #convDlg .ck-kw {
+      color: var(--k-loop);
+      font-weight: 600;
+    }
+
+    #convDlg .ck-fn {
+      color: var(--k-call);
+    }
+
+    #convDlg .ck-str {
+      color: var(--t-str);
+    }
+
+    #convDlg .ck-num {
+      color: var(--k-sel);
+    }
+
+    #convDlg .ck-com {
+      color: var(--ink2);
+      font-style: italic;
+    }
+
+    #convDlg .ck-type {
+      color: var(--k-input);
+      font-weight: 500;
+    }
+
+    #convDlg .ck-pp {
+      color: var(--k-output);
+    }
+
+    .maxbtn.convbtn {
+      width: auto;
+      padding: 0 7px;
+      gap: 4px;
+      font: 600 11.5px "IBM Plex Mono", ui-monospace, monospace;
+    }
   </style>
 </head>
 
@@ -2552,7 +3129,15 @@
       <div class="pane-h"><b>Kode</b><input id="fname" class="fname" value="faktorial" aria-label="Nama file program"
           spellcheck="false" autocomplete="off" data-i18narialabel="Nama file program"><span
           class="fext">.txt</span><span id="fstat" class="fstat" aria-live="polite"></span><span class="r"
-          style="display:flex;gap:6px"><button class="maxbtn" id="tidyBtn" title="Rapikan kode (Ctrl+Shift+F)"
+          style="display:flex;gap:6px"><button class="maxbtn" id="findBtn" title="Cari & Ganti (Ctrl+F / Ctrl+H)"
+            aria-label="Cari & Ganti (Ctrl+F / Ctrl+H)" data-i18ntitle="Cari & Ganti (Ctrl+F / Ctrl+H)"
+            data-i18narialabel="Cari & Ganti (Ctrl+F / Ctrl+H)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+              stroke-width="1.6" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.5"></circle>
+              <path d="M10.5 10.5L14 14"></path>
+            </svg></button><button class="maxbtn convbtn" id="convBtn" title="Lihat sebagai Python / JavaScript / C++"
+            aria-label="Lihat sebagai Python / JavaScript / C++" data-i18ntitle="Lihat sebagai Python / JavaScript / C++"
+            data-i18narialabel="Lihat sebagai Python / JavaScript / C++">&lt;/&gt;</button><button class="maxbtn" id="tidyBtn" title="Rapikan kode (Ctrl+Shift+F)"
             aria-label="Rapikan kode (Ctrl+Shift+F)" data-i18ntitle="Rapikan kode (Ctrl+Shift+F)"
             data-i18narialabel="Rapikan kode (Ctrl+Shift+F)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
               stroke-width="1.6" aria-hidden="true">
@@ -2607,6 +3192,31 @@
             viewBox="0 0 18 12" aria-hidden="true">
             <rect x="1.5" y="1" width="15" height="10" rx="1"></rect>
           </svg><span>sub?</span></button></div>
+      <!--COLLAB-UI-BEGIN-->
+      <div id="roBanner" class="ro-banner" role="status" hidden>
+        <span class="ro-pill">Hanya-Baca</span>
+        <span id="roMsg">Mode hanya-baca — Anda bisa melihat &amp; menjalankan kode tanpa mengubah aslinya.</span>
+        <span class="ro-sp"></span>
+        <button id="roForkBtn" type="button">Salin ke Lokal</button>
+      </div>
+      <!--COLLAB-UI-END-->
+      <div id="findBar" class="fr-bar" role="search" aria-label="Cari dan ganti" hidden>
+        <div class="fr-row">
+          <button id="frRepToggle" type="button" class="fr-tog" title="Tampilkan Ganti (Ctrl+H)" aria-expanded="false" aria-label="Tampilkan Ganti">▸</button>
+          <input id="frFind" class="fr-in" type="text" placeholder="Cari… (contoh: proc?)" autocomplete="off" spellcheck="false" aria-label="Cari teks">
+          <button id="frCase" type="button" title="Peka huruf besar/kecil" aria-pressed="false">Aa</button>
+          <button id="frWord" type="button" title="Seluruh kata" aria-pressed="false">ab</button>
+          <span id="frCnt" class="fr-cnt">0 / 0</span>
+          <button id="frPrev" type="button" title="Sebelumnya (Shift+Enter)" aria-label="Sebelumnya">↑</button>
+          <button id="frNext" type="button" title="Berikutnya (Enter)" aria-label="Berikutnya">↓</button>
+          <button id="frClose" type="button" title="Tutup (Esc)" aria-label="Tutup Cari">×</button>
+        </div>
+        <div class="fr-row" id="frRepRow" hidden>
+          <input id="frRep" class="fr-in" type="text" placeholder="Ganti dengan…" autocomplete="off" spellcheck="false" aria-label="Ganti dengan">
+          <button id="frReplace" type="button" title="Ganti yang dipilih (Enter)">Ganti</button>
+          <button id="frReplaceAll" type="button" title="Ganti semua (Ctrl+Alt+Enter)">Semua</button>
+        </div>
+      </div>
       <div class="ed">
         <div class="gut" id="gut" aria-hidden="true">
           <div class="gin" style="transform: translateY(0px);">
@@ -2625,6 +3235,7 @@
           </div>
         </div>
         <div class="cw">
+          <pre id="findMarks" class="fmarks" aria-hidden="true"><div class="fmin"></div></pre>
           <pre id="hl"
             aria-hidden="true"><div class="hin" style="transform: translate(0px);"><span class="ln"><span class="t-com">// Menghitung faktorial dengan loop?</span></span><span class="ln"><span class="t-com">// loop? keluar saat kondisi exit? bernilai benar</span></span><span class="ln"><span class="k-input t-kw">input?</span> <span class="t-str">"Hitung faktorial dari:"</span> <span class="k-input t-kw">-&gt;</span> n</span><span class="ln">hasil <span class="k-assign t-kw">&lt;-</span> 1</span><span class="ln">i <span class="k-assign t-kw">&lt;-</span> 1</span><span class="ln"><span class="k-loop t-kw">loop?</span></span><span class="ln">  <span class="k-loop t-kw">exit?</span> i &gt; n</span><span class="ln">  hasil <span class="k-assign t-kw">&lt;-</span> hasil * i</span><span class="ln">  i <span class="k-assign t-kw">&lt;-</span> i + 1</span><span class="ln"><span class="k-end t-kw">end?</span></span><span class="ln"><span class="k-output t-kw">output?</span> n + <span class="t-str">"! = "</span> + hasil</span><span class="ln"> </span></div></pre>
           <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"
@@ -2643,6 +3254,7 @@ output? n + "! = " + hasil
           <div id="snipHint" class="snip" hidden=""></div>
           <div id="acPop" class="ac" role="listbox" aria-label="Pilihan nama" hidden=""
             data-i18narialabel="Pilihan nama"></div>
+          <!--COLLAB-UI-BEGIN--><div id="remoteCursors" class="rcursors" aria-hidden="true"><div class="rcin"></div></div><!--COLLAB-UI-END-->
         </div>
       </div>
     </section>
@@ -2893,6 +3505,88 @@ output? n + "! = " + hasil
   </dialog>
   <div id="printArea"></div>
   <style id="printStyle"></style>
+  <!--COLLAB-UI-BEGIN-->
+  <div id="collabPop" class="cpop" role="dialog" aria-label="Kolaborator" hidden>
+    <div class="cpop-h">
+      <span id="cpTitle">Kolaborator</span>
+      <button id="cpClose" type="button" aria-label="Tutup">×</button>
+    </div>
+    <div>
+      <div style="font-size:11.5px;color:var(--ink2);margin-bottom:4px" id="cpNameLbl">Nama Anda di sesi ini</div>
+      <div class="cpop-row">
+        <input id="cpName" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Nama Anda…">
+        <button id="cpSave" type="button" class="primary">Simpan</button>
+      </div>
+      <div class="cswatches" id="cpSwatches" style="margin-top:7px" aria-label="Pilih warna"></div>
+    </div>
+    <ul id="cpList" class="cplist"></ul>
+    <button id="cpShare" type="button">Bagikan / Salin Link…</button>
+  </div>
+  <dialog id="shareDlg">
+    <div class="dlg-h">
+      <h2 id="shTitle">Bagikan Proyek</h2>
+      <button id="shClose" type="button">Tutup</button>
+    </div>
+    <div class="sbody">
+      <div id="shCreate" style="display:grid;gap:12px">
+        <fieldset>
+          <legend id="shModeLegend">Tipe link yang dibuat</legend>
+          <label><input type="radio" name="shDefaultMode" value="edit" checked><span><b id="shEditLbl">Bisa Edit (Kolaborasi)</b><small id="shEditDesc">Teman bisa ikut mengedit kode &amp; file secara real-time.</small></span></label>
+          <label><input type="radio" name="shDefaultMode" value="view"><span><b id="shViewLbl">Hanya-Baca (View-Only)</b><small id="shViewDesc">Penerima hanya bisa melihat &amp; menjalankan program tanpa mengubah room.</small></span></label>
+        </fieldset>
+        <label class="s-lbl"><span id="shNameCreateLbl">Nama Anda (tampil di kursor &amp; badge)</span><input id="shNameCreate" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Contoh: Budi"></label>
+        <p class="s-note" id="shCreateNote">Setelah room dibuat, Anda tetap mendapatkan <b>kedua link</b> (link Edit dan link Hanya-Baca).</p>
+        <div class="s-act"><button id="shGoCreate" type="button" class="primary">Buat Link</button></div>
+      </div>
+      <div id="shActive" style="display:grid;gap:12px" hidden>
+        <div id="shRoNotice" class="ro-banner" style="border-radius:6px;border:1px solid color-mix(in srgb,var(--k-sel) 40%,var(--rule))" hidden>
+          <span class="ro-pill">Hanya-Baca</span>
+          <span id="shRoNoticeTxt">Anda sedang membuka room dalam mode hanya-baca.</span>
+        </div>
+        <div id="shEditLinkWrap" class="s-lbl">
+          <span id="shEditLinkLbl">Link Kolaborasi (Bisa Edit)</span>
+          <div class="s-link"><input id="shEditLink" type="text" readonly><button id="shCopyEdit" type="button" class="primary">Salin</button></div>
+        </div>
+        <div class="s-lbl">
+          <span id="shViewLinkLbl">Link Hanya-Baca (View-Only untuk kelas / contoh soal)</span>
+          <div class="s-link"><input id="shViewLink" type="text" readonly><button id="shCopyView" type="button">Salin</button></div>
+        </div>
+        <div class="s-lbl">
+          <span id="shNameActiveLbl">Nama Anda di sesi ini</span>
+          <div class="s-link"><input id="shNameActive" type="text" maxlength="24" autocomplete="off" spellcheck="false" style="font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13px"><button id="shSaveName" type="button">Simpan</button></div>
+        </div>
+        <p class="s-note" id="shActiveNote">Mode hanya-baca menjaga room dari perubahan tidak sengaja di sisi antarmuka; penerima tetap dapat menjalankan kode atau menyalinnya ke proyek lokal sendiri.</p>
+        <div class="s-act">
+          <button id="shForkLocal" type="button" hidden>Salin ke Lokal (Edit Sendiri)</button>
+          <button id="shDone" type="button">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <!--COLLAB-UI-END-->
+  <dialog id="convDlg">
+    <div class="dlg-h">
+      <h2 id="convTitle">Konversi Kode</h2>
+      <div class="dtabs" id="convTabs" role="tablist" aria-label="Pilih bahasa">
+        <button data-l="py" role="tab" aria-selected="true" class="on">Python</button>
+        <button data-l="js" role="tab" aria-selected="false">JavaScript</button>
+        <button data-l="cpp" role="tab" aria-selected="false">C++</button>
+      </div>
+      <button id="convClose" type="button">Tutup</button>
+    </div>
+    <div class="c-bar">
+      <span id="convInfo">Tampilan hanya-baca · diterjemahkan dari AST alur?</span>
+      <div class="c-bar-acts">
+        <button id="convCopy" type="button">Salin Kode</button>
+        <button id="convDl" type="button" class="primary">Unduh</button>
+      </div>
+    </div>
+    <div class="c-wrap">
+      <pre id="convCode" aria-label="Hasil konversi kode"></pre>
+      <div id="convErr" class="c-err" hidden></div>
+    </div>
+    <div id="convNote" class="c-note" hidden></div>
+  </dialog>
 
   <dialog id="dlg">
     <div class="dlg-h">
@@ -3636,7 +4330,7 @@ output? n + "! = " + hasil
     const PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
     let PLAY = null;
     /* state kolaborasi (diisi oleh modul kolaborasi; tidak aktif di mode lokal & hasil ekspor) */
-    const COLLAB = { room: null, ready: false, onText: null, onFiles: null, onName: null };
+    const COLLAB = { room: null, ro: false, ready: false, onText: null, onFiles: null, onName: null, onCursor: null, onSync: null, onFlow: null };
     const CLOUD_FILE_MAX = 500 * 1024, CLOUD_TOTAL_MAX = 2 * 1024 * 1024;
     function cloudBytes(f) { const d = f.img || f.aud; if (d) { const i = d.indexOf(','); return Math.floor((d.length - i - 1) * 3 / 4) } return new Blob([f.text || '']).size }
     function cloudTotal(skip) { let t = 0; for (const f of FS.m.values()) if (!skip || f.name.toLowerCase() !== String(skip).toLowerCase()) t += cloudBytes(f); return t }
@@ -3829,7 +4523,7 @@ output? n + "! = " + hasil
       for (const [re, rep] of ERR_P) { if (re.test(s)) return typeof rep === 'function' ? s.replace(re, rep) : s.replace(re, rep) }
       return s;
     }
-    const I18N_TXT = new WeakMap(), I18N_SKIP = '#code,#hl,#gut,#flow,#con,#vars,#flist,#fetext,#printArea,#rlist,#dlang,#dabout,#tabs,#chartSel,#gwt,#status,.ver,script,style';
+    const I18N_TXT = new WeakMap(), I18N_SKIP = '#code,#hl,#gut,#flow,#con,#vars,#flist,#fetext,#printArea,#rlist,#dlang,#dabout,#tabs,#chartSel,#gwt,#status,.ver,#findMarks,#remoteCursors,#convCode,script,style';
     function applyLang() {
       document.documentElement.lang = LANG;
       const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
@@ -3854,7 +4548,7 @@ output? n + "! = " + hasil
       applyLang();
       // bagian yang dibuat ulang oleh kode
       if ($status) setStatus($status.dataset.s || 'idle');
-      showStat(); renderVars(lastVarsIt); renderFiles(); renderTabs(); buildBlocks(); buildExamples(); if (typeof collabBadge === 'function') collabBadge();
+      showStat(); renderVars(lastVarsIt); renderFiles(); renderTabs(); buildBlocks(); buildExamples(); if (typeof collabApplyRo === 'function' && COLLAB.room) collabApplyRo(); if (typeof collabBadge === 'function') collabBadge();
       refBuilt = false; statsAt = 0; if (document.getElementById('dlg').open && $rq) openRef($rq.value);
       const gm = document.getElementById('gwm'); if (gm) gm.textContent = T($gw.classList.contains('maxi') ? 'Kecilkan' : 'Perbesar');
       const fd = document.getElementById('fdel'); if (fd) fd.textContent = T('Hapus');
@@ -3870,19 +4564,117 @@ output? n + "! = " + hasil
     const CL_ESM = { yjs: 'https://esm.sh/yjs@13.6.18', sb: 'https://esm.sh/@supabase/supabase-js@2.45.4' };
     const CL_ALPHA = 'abcdefghjkmnpqrstuvwxyz23456789', CL_CHUNK = 120000;
     const CL_NAMES = ['Kancil', 'Rusa', 'Elang', 'Banteng', 'Merak', 'Kakatua', 'Harimau', 'Penyu', 'Komodo', 'Cendrawasih'];
+    const CL_COLORS = ['#2563eb', '#0d9488', '#db2777', '#7c3aed', '#ca8a04', '#dc2626', '#16a34a', '#ea580c'];
     const Lx = (id, en) => LANG === 'en' ? en : id;
     Object.assign(EN, {
       'Bagikan': 'Share',
-      'Bagikan proyek ini lewat link kolaborasi': 'Share this project via a collaboration link'
+      'Bagikan proyek ini lewat link kolaborasi': 'Share this project via a collaboration link',
+      'Cari & Ganti (Ctrl+F / Ctrl+H)': 'Find & Replace (Ctrl+F / Ctrl+H)',
+      'Lihat sebagai Python / JavaScript / C++': 'View as Python / JavaScript / C++',
+      'Hanya-Baca': 'Read-Only',
+      'Salin ke Lokal': 'Copy to Local',
+      'Konversi Kode': 'Convert Code',
+      'Salin Kode': 'Copy Code',
+      'Unduh': 'Download',
+      'Tutup': 'Close',
+      'Ganti': 'Replace',
+      'Semua': 'All',
+      'Tampilkan Ganti': 'Show Replace',
+      'Tampilkan Ganti (Ctrl+H)': 'Show Replace (Ctrl+H)',
+      'Peka huruf besar/kecil': 'Match case',
+      'Seluruh kata': 'Whole word',
+      'Sebelumnya (Shift+Enter)': 'Previous (Shift+Enter)',
+      'Berikutnya (Enter)': 'Next (Enter)',
+      'Tutup (Esc)': 'Close (Esc)',
+      'Ganti yang dipilih (Enter)': 'Replace selected (Enter)',
+      'Ganti semua (Ctrl+Alt+Enter)': 'Replace all (Ctrl+Alt+Enter)',
+      'Tampilan hanya-baca · diterjemahkan dari AST alur?': 'Read-only view · translated from alur? AST'
     });
     Object.assign(COLLAB, {
       Y: null, createClient: null, sb: null, ydoc: null, ytext: null, yfiles: null, ymeta: null, ch: null, key: '', me: null,
       LOCAL: { o: 'local' }, REMOTE: { o: 'remote' }, subscribed: false, ready: false, status: 'connecting', save: 'idle', saveErr: '',
       pend: [], sendT: null, rx: new Map(), reqAt: 0, reqN: 0, trackedAt: 0, waitSince: 0, jt: null, jt2: null, saveT: null, ft: null,
-      saving: false, again: false, busy: false, wasOff: false, hooked: false
+      saving: false, again: false, busy: false, wasOff: false, hooked: false,
+      ro: false, cursors: new Map(), curT: null, curDirty: false, lastCur: null, editNodeInfo: null, popOpen: false
     });
 
     function collabRoomId() { try { const r = new URLSearchParams(location.search).get('room'); return r && /^[a-z0-9]{8,12}$/i.test(r) ? r.toLowerCase() : null } catch (e) { return null } }
+    function collabRoFromUrl() {
+      try {
+        const sp = new URLSearchParams(location.search);
+        const m = (sp.get('mode') || '').toLowerCase();
+        return m === 'view' || m === 'ro' || m === 'readonly' || sp.get('ro') === '1' || sp.get('view') === '1';
+      } catch (e) { return false }
+    }
+    function collabLink(mode) {
+      if (!COLLAB.room) return location.href;
+      const base = location.origin + location.pathname;
+      return mode === 'view' ? `${base}?room=${COLLAB.room}&mode=view` : `${base}?room=${COLLAB.room}`;
+    }
+    function collabCleanName(s) {
+      return String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+    }
+    function collabLoadProfile(fallbackKey) {
+      let savedName = '', savedColor = '';
+      try { savedName = collabCleanName(localStorage.getItem('alur.collabName') || ''); } catch (e) { }
+      try { savedColor = localStorage.getItem('alur.collabColor') || ''; } catch (e) { }
+      let h = 0; for (const ch of String(fallbackKey || 'alur')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      const name = savedName || (CL_NAMES[h % CL_NAMES.length] + ' ' + (((h >>> 8) % 90) + 10));
+      const color = /^#[0-9a-f]{6}$/i.test(savedColor) || /^hsl\(\d+\s+\d+%\s+\d+%\)$/i.test(savedColor) ? savedColor : CL_COLORS[h % CL_COLORS.length];
+      return { name, color };
+    }
+    function collabSaveProfile(name, color) {
+      const c = COLLAB, nm = collabCleanName(name);
+      if (!nm) return false;
+      const col = color && (/^#[0-9a-f]{6}$/i.test(color) || /^hsl\(/i.test(color)) ? color : (c.me && c.me.color) || CL_COLORS[0];
+      try { localStorage.setItem('alur.collabName', nm); localStorage.setItem('alur.collabColor', col); } catch (e) { }
+      if (c.me) { c.me.name = nm; c.me.color = col; } else { c.me = { name: nm, color: col }; }
+      if (c.subscribed && c.ch) {
+        try { c.ch.track(Object.assign({}, c.me, { ready: c.ready, ro: !!c.ro })); } catch (e) { }
+      }
+      if (!c.ro) collabSendCursor(true);
+      collabBadge();
+      collabRenderPopList();
+      note(Lx(`Nama diubah menjadi "${nm}".`, `Name changed to "${nm}".`));
+      return true;
+    }
+    function collabApplyRo() {
+      const ro = !!COLLAB.ro;
+      document.body.classList.toggle('ro-mode', ro);
+      const b = document.getElementById('roBanner'); if (b) b.hidden = !ro;
+      const rm = document.getElementById('roMsg');
+      if (rm) rm.textContent = Lx('Mode hanya-baca — Anda bisa melihat & menjalankan kode tanpa mengubah aslinya.', 'Read-only mode — you can view & run this code without modifying the original.');
+      const rf = document.getElementById('roForkBtn'); if (rf) rf.textContent = Lx('Salin ke Lokal', 'Copy to Local');
+      if ($ta) $ta.readOnly = ro || !!interp || (!!COLLAB.room && !COLLAB.ready);
+      if ($fname) $fname.readOnly = ro;
+      if ($fename) $fename.readOnly = ro;
+      if ($fetext) $fetext.readOnly = ro || !!interp;
+      if ($ex) $ex.disabled = ro || !!interp;
+      if (typeof setStatus === 'function' && $status) setStatus($status.dataset.s || 'idle');
+      if (typeof frRefreshRo === 'function') frRefreshRo();
+    }
+    function collabForkLocal() {
+      const c = COLLAB;
+      const code = $ta.value, name = cleanName($fname.value);
+      const files = FS.list().map(collabFileRow);
+      if (c.ch) { try { c.ch.unsubscribe() } catch (e) { } c.ch = null; }
+      clearInterval(c.jt); clearInterval(c.jt2); clearTimeout(c.saveT); clearTimeout(c.curT);
+      c.room = null; c.ro = false; c.ready = false; c.subscribed = false; c.cursors.clear();
+      try { history.replaceState(null, '', location.pathname) } catch (e) { }
+      try {
+        localStorage.setItem('alur.code', code);
+        localStorage.setItem('alur.name', name);
+        localStorage.setItem('alur.dirty', '1');
+        FS.m.clear(); for (const f of files) FS.m.set(f.name.toLowerCase(), f);
+        FS.persist();
+      } catch (e) { }
+      collabApplyRo();
+      collabRenderCursors();
+      collabRenderFlowOverlays();
+      collabBadge();
+      const d = document.getElementById('shareDlg'); if (d && d.open) d.close();
+      note(Lx('Disalin ke proyek lokal. Sekarang Anda bisa mengedit bebas.', 'Copied to your local project. You can now edit freely.'));
+    }
     function collabCfgOk() { return /^https?:\/\//i.test(SUPABASE_URL) && String(SUPABASE_ANON_KEY).length > 20 }
     function collabGenId(n) { const a = new Uint8Array(n); crypto.getRandomValues(a); let s = ''; for (const b of a) s += CL_ALPHA[b % CL_ALPHA.length]; return s }
     const collabU8b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 0x8000)s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s) };
@@ -3940,14 +4732,216 @@ output? n + "! = " + hasil
     }
     function collabBadge() {
       const el = document.getElementById('collabBadge'); if (!el) return;
-      if (!COLLAB.room) { el.hidden = true; return }
+      if (!COLLAB.room) { el.hidden = true; collabClosePop(); return }
       el.hidden = false;
       const ps = collabPeers(), n = ps.length || 1;
       const stTxt = { connecting: Lx('Menyambung…', 'Connecting…'), online: Lx('Tersambung', 'Connected'), offline: Lx('Terputus', 'Disconnected'), error: Lx('Gangguan koneksi', 'Connection problem') }[COLLAB.status];
-      const svTxt = { idle: '', pending: Lx('menunggu simpan…', 'pending…'), saving: Lx('menyimpan…', 'saving…'), saved: Lx('tersimpan di cloud', 'saved to cloud'), error: Lx('gagal simpan', 'save failed') }[COLLAB.save] || '';
-      const av = ps.slice(0, 4).map(p => `<i class="cav" style="background:${esc(String(p.color || '#64748b'))}" title="${esc(String(p.name || '?'))}${p.key === COLLAB.key ? ' (' + Lx('Anda', 'You') + ')' : ''}">${esc(String(p.name || '?').charAt(0))}</i>`).join('');
+      const svTxt = COLLAB.ro
+        ? Lx('hanya-baca', 'read-only')
+        : ({ idle: '', pending: Lx('menunggu simpan…', 'pending…'), saving: Lx('menyimpan…', 'saving…'), saved: Lx('tersimpan di cloud', 'saved to cloud'), error: Lx('gagal simpan', 'save failed') }[COLLAB.save] || '');
+      const av = ps.slice(0, 4).map(p => `<i class="cav" style="background:${esc(String(p.color || '#64748b'))}" title="${esc(String(p.name || '?'))}${p.key === COLLAB.key ? ' (' + Lx('Anda', 'You') + ')' : ''}${p.ro ? ' · ' + Lx('Hanya-Baca', 'Read-Only') : ''}">${esc(String(p.name || '?').charAt(0).toUpperCase())}</i>`).join('');
       el.innerHTML = `<i class="cdot ${COLLAB.status}"></i>${av}${ps.length > 4 ? `<span class="cmore">+${ps.length - 4}</span>` : ''}<span class="ccnt">${n}</span><span class="csave">${esc(svTxt)}</span>`;
-      el.title = stTxt + ' · ' + Lx(`${n} kolaborator aktif`, `${n} active collaborator(s)`) + (ps.length ? ': ' + ps.map(p => p.name).join(', ') : '') + (COLLAB.save === 'error' && COLLAB.saveErr ? ' · ' + COLLAB.saveErr : '') + ' · ' + Lx('Klik untuk menyalin link', 'Click to copy the link');
+      el.title = stTxt + ' · ' + Lx(`${n} kolaborator aktif`, `${n} active collaborator(s)`) + (ps.length ? ': ' + ps.map(p => p.name).join(', ') : '') + (COLLAB.save === 'error' && COLLAB.saveErr ? ' · ' + COLLAB.saveErr : '') + ' · ' + Lx('Klik untuk atur nama & daftar kolaborator', 'Click to edit your name & see collaborators');
+      if (COLLAB.popOpen) collabRenderPopList();
+    }
+
+    /* ---------- live cursor & sorotan simbol flowchart ---------- */
+    function collabColPx(lineStr, col) {
+      const cw = typeof charW === 'function' ? charW() : 8;
+      let c = 0; const lim = Math.min(col, lineStr.length);
+      for (let i = 0; i < lim; i++) {
+        if (lineStr.charCodeAt(i) === 9) c += 2 - (c % 2);
+        else c++;
+      }
+      return c * cw;
+    }
+    function collabPosToLC(text, off) {
+      const o = Math.max(0, Math.min(off, text.length));
+      const before = text.slice(0, o);
+      const line = before.split('\n').length - 1;
+      const col = o - (before.lastIndexOf('\n') + 1);
+      return { line, col };
+    }
+    function collabRenderCursors() {
+      const host = document.getElementById('remoteCursors'); if (!host || !$ta) return;
+      const inner = host.firstElementChild || host;
+      if (!COLLAB.room || !COLLAB.cursors.size) { inner.innerHTML = ''; return }
+      const text = $ta.value, lines = text.split('\n'), now = Date.now();
+      const peers = new Map(collabPeers().map(p => [p.key, p]));
+      let html = '';
+      for (const [k, cur] of COLLAB.cursors) {
+        if (k === COLLAB.key) continue;
+        if (now - (cur.at || 0) > 120000) continue;
+        const p = peers.get(k);
+        const name = collabCleanName((p && p.name) || cur.name || '?') || '?';
+        const color = (p && p.color) || cur.color || '#2563eb';
+        const s = Math.max(0, Math.min(cur.start || 0, text.length));
+        const e = Math.max(0, Math.min(cur.end != null ? cur.end : s, text.length));
+        const a = Math.min(s, e), b = Math.max(s, e);
+        if (a !== b) {
+          const lc1 = collabPosToLC(text, a), lc2 = collabPosToLC(text, b);
+          for (let ln = lc1.line; ln <= lc2.line; ln++) {
+            const ls = lines[ln] || '';
+            const c0 = ln === lc1.line ? lc1.col : 0;
+            const c1 = ln === lc2.line ? lc2.col : ls.length;
+            const x0 = 14 + collabColPx(ls, c0);
+            const x1 = 14 + collabColPx(ls, c1);
+            const w = ln < lc2.line ? Math.max(6, x1 - x0 + 6) : Math.max(2, x1 - x0);
+            html += `<div class="rc-sel" style="left:${x0.toFixed(1)}px;top:${12 + ln * 21}px;width:${w.toFixed(1)}px;height:21px;background:${esc(color)}"></div>`;
+          }
+        }
+        const caret = collabPosToLC(text, e);
+        const lineStr = lines[caret.line] || '';
+        const cx = 14 + collabColPx(lineStr, caret.col);
+        const cy = 12 + caret.line * 21;
+        const below = caret.line === 0 && ($ta.scrollTop || 0) < 16 ? ' below' : '';
+        const tag = cur.editing ? `✎ ${name}` : name;
+        html += `<div class="rc-caret" style="left:${cx.toFixed(1)}px;top:${cy}px;background:${esc(color)}"><span class="rc-label${below}" style="background:${esc(color)}">${esc(tag)}</span></div>`;
+      }
+      inner.innerHTML = html;
+      collabSyncCursorTransform();
+    }
+    function collabSyncCursorTransform() {
+      const host = document.getElementById('remoteCursors'); if (!host || !$ta) return;
+      const inner = host.firstElementChild;
+      if (inner) inner.style.transform = `translate(${-$ta.scrollLeft}px,${-$ta.scrollTop}px)`;
+    }
+    function collabRenderFlowOverlays() {
+      if (!$flow) return;
+      const svg = $flow.querySelector('svg');
+      if (svg) svg.querySelectorAll('.rc-flow-ov').forEach(el => el.remove());
+      if ($tabs) $tabs.querySelectorAll('.rc-tab-dot').forEach(el => el.remove());
+      if (!COLLAB.room || !COLLAB.cursors.size || !svg) return;
+      const peers = new Map(collabPeers().map(p => [p.key, p]));
+      const now = Date.now(), NS = 'http://www.w3.org/2000/svg';
+      const byNode = new Map();
+      const otherTabs = new Map();
+      for (const [k, cur] of COLLAB.cursors) {
+        if (k === COLLAB.key) continue;
+        if (now - (cur.at || 0) > 120000) continue;
+        const p = peers.get(k);
+        const name = collabCleanName((p && p.name) || cur.name || '?') || '?';
+        const color = (p && p.color) || cur.color || '#2563eb';
+        let nodeId = cur.nodeId, chart = cur.chart;
+        if (lastProg && cur.line) {
+          const n = progMaps(lastProg)._lm.get(cur.line);
+          if (n) { nodeId = n.id; chart = n.chart }
+        }
+        if (chart && chart !== curTab) {
+          if (!otherTabs.has(chart)) otherTabs.set(chart, []);
+          otherTabs.get(chart).push({ name, color });
+          continue;
+        }
+        if (!nodeId) continue;
+        const g = svg.querySelector(`.n[data-id="${CSS.escape ? CSS.escape(nodeId) : nodeId}"]`);
+        if (!g) continue;
+        const slot = byNode.get(nodeId) || 0;
+        byNode.set(nodeId, slot + 1);
+        let bb; try { bb = g.getBBox() } catch (e) { continue }
+        const ov = document.createElementNS(NS, 'g');
+        ov.setAttribute('class', 'rc-flow-ov' + (cur.editing ? ' editing' : ''));
+        const pad = 4 + slot * 3;
+        const ring = document.createElementNS(NS, 'rect');
+        ring.setAttribute('class', 'rc-ring');
+        ring.setAttribute('x', bb.x - pad);
+        ring.setAttribute('y', bb.y - pad);
+        ring.setAttribute('width', bb.width + pad * 2);
+        ring.setAttribute('height', bb.height + pad * 2);
+        ring.setAttribute('rx', 7);
+        ring.setAttribute('stroke', color);
+        ov.appendChild(ring);
+
+        const labelText = (cur.editing ? '✎ ' : '') + name;
+        const twEst = Math.max(26, labelText.length * 6.4 + 10);
+        const tx = bb.x + bb.width + pad - twEst;
+        const ty = bb.y - pad - 17 - slot * 18;
+        const bg = document.createElementNS(NS, 'rect');
+        bg.setAttribute('x', tx);
+        bg.setAttribute('y', ty);
+        bg.setAttribute('width', twEst);
+        bg.setAttribute('height', 16);
+        bg.setAttribute('rx', 4);
+        bg.setAttribute('fill', color);
+        ov.appendChild(bg);
+
+        const txEl = document.createElementNS(NS, 'text');
+        txEl.setAttribute('class', 'rc-tag-t');
+        txEl.setAttribute('x', tx + twEst / 2);
+        txEl.setAttribute('y', ty + 8.5);
+        txEl.setAttribute('text-anchor', 'middle');
+        txEl.setAttribute('dominant-baseline', 'central');
+        txEl.textContent = labelText;
+        ov.appendChild(txEl);
+
+        svg.appendChild(ov);
+      }
+      if ($tabs && otherTabs.size) {
+        for (const [ck, arr] of otherTabs) {
+          const btn = $tabs.querySelector(`button[data-k="${ck}"]`);
+          if (!btn) continue;
+          for (const item of arr.slice(0, 3)) {
+            const dot = document.createElement('span');
+            dot.className = 'rc-tab-dot';
+            dot.style.background = item.color;
+            dot.title = item.name;
+            btn.appendChild(dot);
+          }
+        }
+      }
+    }
+    function collabSendCursor(force, editingOverride) {
+      const c = COLLAB;
+      if (!c.room || !c.subscribed || !c.ch || c.ro) return;
+      const sendNow = () => {
+        c.curT = null;
+        if (!c.ch || !c.subscribed || c.ro) return;
+        const start = $ta ? $ta.selectionStart : 0;
+        const end = $ta ? $ta.selectionEnd : start;
+        const ed = editingOverride !== undefined ? editingOverride : c.editNodeInfo;
+        const line = ed && ed.line ? ed.line : ($ta ? $ta.value.slice(0, start).split('\n').length : 1);
+        let nodeId = ed && ed.id ? ed.id : null;
+        let chart = ed && ed.chart ? ed.chart : curTab;
+        if (!nodeId && lastProg && line) {
+          const n = progMaps(lastProg)._lm.get(line);
+          if (n) { nodeId = n.id; chart = n.chart }
+        }
+        const sig = `${start}|${end}|${line}|${nodeId}|${chart}|${ed ? 1 : 0}|${c.me && c.me.name}|${c.me && c.me.color}`;
+        if (!force && sig === c.lastCur) return;
+        c.lastCur = sig;
+        try {
+          c.ch.send({
+            type: 'broadcast', event: 'cur',
+            payload: { k: c.key, start, end, line, nodeId, chart, editing: !!ed, name: c.me ? c.me.name : '', color: c.me ? c.me.color : '' }
+          });
+        } catch (e) { }
+      };
+      if (force) { clearTimeout(c.curT); sendNow(); return }
+      if (!c.curT) c.curT = setTimeout(sendNow, 75);
+    }
+    function collabRxCursor(p) {
+      const c = COLLAB;
+      if (!p || typeof p.k !== 'string' || p.k === c.key) return;
+      c.cursors.set(p.k, {
+        start: Number.isInteger(p.start) ? p.start : 0,
+        end: Number.isInteger(p.end) ? p.end : 0,
+        line: Number.isInteger(p.line) ? p.line : 1,
+        nodeId: typeof p.nodeId === 'string' ? p.nodeId : null,
+        chart: typeof p.chart === 'string' ? p.chart : 'main',
+        editing: !!p.editing,
+        name: typeof p.name === 'string' ? collabCleanName(p.name) : '',
+        color: typeof p.color === 'string' ? p.color : '',
+        at: Date.now()
+      });
+      collabRenderCursors();
+      collabRenderFlowOverlays();
+    }
+    function collabPruneCursors() {
+      const alive = new Set(collabPeers().map(p => p.key));
+      let changed = false;
+      for (const k of [...COLLAB.cursors.keys()]) {
+        if (!alive.has(k)) { COLLAB.cursors.delete(k); changed = true }
+      }
+      if (changed || COLLAB.cursors.size) { collabRenderCursors(); collabRenderFlowOverlays() }
     }
 
     /* ---------- Yjs: dokumen & pengamat ---------- */
@@ -3964,13 +4958,19 @@ output? n + "! = " + hasil
     function collabApplyText(delta) {
       const nv = COLLAB.ytext.toString(); if ($ta.value === nv) return;
       let s = $ta.selectionStart, e = $ta.selectionEnd; const st = $ta.scrollTop, sl = $ta.scrollLeft;
-      if (delta) { s = collabXf(s, delta); e = collabXf(e, delta) }
+      if (delta) {
+        s = collabXf(s, delta); e = collabXf(e, delta);
+        for (const cur of COLLAB.cursors.values()) {
+          cur.start = collabXf(cur.start, delta);
+          cur.end = collabXf(cur.end, delta);
+        }
+      }
       $ta.value = nv; s = Math.min(s, nv.length); e = Math.min(e, nv.length);
       try { $ta.setSelectionRange(s, e) } catch (_) { }
       $ta.scrollTop = st; $ta.scrollLeft = sl;
       // tidak memanggil onEdit() supaya perubahan remote tidak dikirim balik (tanpa loop)
       errLine = null; if (typeof acClose === 'function') acClose();
-      renderHL(); sync(); clearTimeout(parseTimer); parseTimer = setTimeout(reparse, 120);
+      renderHL(); sync(); collabRenderCursors(); clearTimeout(parseTimer); parseTimer = setTimeout(reparse, 120);
     }
     function collabApplyFiles(keys) {
       for (const k of keys) {
@@ -3995,7 +4995,7 @@ output? n + "! = " + hasil
       const nm = c.ymeta.get('name'); if (typeof nm === 'string' && nm) $fname.value = nm;
     }
     function collabLocalText() {
-      const c = COLLAB; if (!c.ready || !c.ytext) return;
+      const c = COLLAB; if (!c.ready || !c.ytext || c.ro) return;
       const old = c.ytext.toString(), nv = $ta.value; if (old === nv) return;
       const m = Math.min(old.length, nv.length); let a = 0;
       while (a < m && old.charCodeAt(a) === nv.charCodeAt(a)) a++;
@@ -4009,7 +5009,7 @@ output? n + "! = " + hasil
       }, c.LOCAL);
     }
     function collabPushFiles() {
-      const c = COLLAB; if (!c.ready || !c.yfiles) return;
+      const c = COLLAB; if (!c.ready || !c.yfiles || c.ro) return;
       const yf = c.yfiles;
       c.ydoc.transact(() => {
         for (const [k, f] of FS.m) {
@@ -4024,7 +5024,7 @@ output? n + "! = " + hasil
 
     /* ---------- transport: broadcast Supabase Realtime (dipecah per 120 KB) ---------- */
     function collabQueue(u) {
-      const c = COLLAB; c.pend.push(u); if (c.sendT) return;
+      const c = COLLAB; if (c.ro) return; c.pend.push(u); if (c.sendT) return;
       c.sendT = setTimeout(() => {
         c.sendT = null; const arr = c.pend.splice(0);
         if (!arr.length || !c.subscribed) return;
@@ -4065,23 +5065,29 @@ output? n + "! = " + hasil
       const c = COLLAB, Y = c.Y, d = c.ydoc = new Y.Doc();
       c.ytext = d.getText('code'); c.yfiles = d.getMap('files'); c.ymeta = d.getMap('meta');
       c.key = collabGenId(8);
-      let h = 0; for (const ch of c.key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-      c.me = { name: CL_NAMES[h % CL_NAMES.length] + ' ' + (((h >>> 8) % 90) + 10), color: `hsl(${h % 360} 62% 42%)` };
-      d.on('update', (u, origin) => { if (origin === c.REMOTE) return; collabQueue(u) });
+      c.me = collabLoadProfile(c.key);
+      c.cursors.clear();
+      d.on('update', (u, origin) => { if (origin === c.REMOTE || c.ro) return; collabQueue(u) });
       c.ytext.observe((ev, tr) => { if (tr.origin !== c.LOCAL) collabApplyText(ev.delta) });
       c.yfiles.observe((ev, tr) => { if (tr.origin !== c.LOCAL) collabApplyFiles(ev.keysChanged) });
       c.ymeta.observe((ev, tr) => { if (tr.origin === c.LOCAL) return; const n = c.ymeta.get('name'); if (typeof n === 'string' && n && document.activeElement !== $fname) $fname.value = n });
-      c.onText = () => { collabLocalText(); collabSchedSave() };
-      c.onFiles = () => { clearTimeout(c.ft); c.ft = setTimeout(collabPushFiles, 150) };
+      c.onText = () => { if (c.ro) return; collabLocalText(); collabSchedSave() };
+      c.onFiles = () => { if (c.ro) return; clearTimeout(c.ft); c.ft = setTimeout(collabPushFiles, 150) };
       c.onName = () => {
-        if (!c.ready) return; const n = cleanName($fname.value);
+        if (!c.ready || c.ro) return; const n = cleanName($fname.value);
         if (c.ymeta.get('name') !== n) { c.ydoc.transact(() => c.ymeta.set('name', n), c.LOCAL); collabSchedSave() }
       };
+      c.onCursor = (editingObj) => {
+        if (editingObj !== undefined) c.editNodeInfo = editingObj;
+        collabSendCursor(editingObj !== undefined);
+      };
+      c.onSync = collabSyncCursorTransform;
+      c.onFlow = collabRenderFlowOverlays;
       // jaring pengaman: ubahan textarea yang lolos dari event input tetap tersinkron
-      c.jt2 = setInterval(() => { if (c.ready && !document.hidden) collabLocalText() }, 1500);
+      c.jt2 = setInterval(() => { if (c.ready && !c.ro && !document.hidden) collabLocalText() }, 1500);
       if (!c.hooked) {
         c.hooked = true;
-        document.addEventListener('visibilitychange', () => { if (document.hidden && c.room && c.ready && c.saveT) { clearTimeout(c.saveT); collabSave() } });
+        document.addEventListener('visibilitychange', () => { if (document.hidden && c.room && c.ready && !c.ro && c.saveT) { clearTimeout(c.saveT); collabSave() } });
       }
     }
     function collabConnect() {
@@ -4090,16 +5096,17 @@ output? n + "! = " + hasil
       ch.on('broadcast', { event: 'y' }, m => collabRx('y', m && m.payload));
       ch.on('broadcast', { event: 'ss' }, m => collabRx('ss', m && m.payload));
       ch.on('broadcast', { event: 'sr' }, m => collabOnSr(m && m.payload));
-      ch.on('presence', { event: 'sync' }, () => { collabBadge(); collabJoinStep() });
+      ch.on('broadcast', { event: 'cur' }, m => collabRxCursor(m && m.payload));
+      ch.on('presence', { event: 'sync' }, () => { collabPruneCursors(); collabBadge(); collabJoinStep() });
       ch.subscribe(async st => {
         if (st === 'SUBSCRIBED') {
           c.subscribed = true; c.status = 'online'; c.trackedAt = Date.now();
-          try { await ch.track(Object.assign({}, c.me, { ready: c.ready })) } catch (e) { }
+          try { await ch.track(Object.assign({}, c.me, { ready: c.ready, ro: !!c.ro })) } catch (e) { }
           if (c.wasOff && c.ready) {
-            // tersambung ulang: dorong status lokal dan minta status terbaru dari peserta lain
-            collabSend('y', c.Y.encodeStateAsUpdate(c.ydoc), {});
+            if (!c.ro) collabSend('y', c.Y.encodeStateAsUpdate(c.ydoc), {});
             try { ch.send({ type: 'broadcast', event: 'sr', payload: { k: c.key, to: null, sv: collabU8b64(c.Y.encodeStateVector(c.ydoc)) } }) } catch (e) { }
           }
+          if (!c.ro) collabSendCursor(true);
           c.wasOff = false; collabBadge();
         } else if (st === 'CLOSED' || st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') {
           c.subscribed = false; c.status = st === 'CLOSED' ? 'offline' : 'error'; c.wasOff = true; collabBadge();
@@ -4135,17 +5142,21 @@ output? n + "! = " + hasil
     function collabReady() {
       const c = COLLAB; if (c.ready) return;
       c.ready = true; clearInterval(c.jt); c.jt = null;
-      if (!interp) $ta.readOnly = false;
-      if (c.subscribed && c.ch) { try { c.ch.track(Object.assign({}, c.me, { ready: true })) } catch (e) { } }
+      if (!interp && !c.ro) $ta.readOnly = false;
+      if (c.subscribed && c.ch) { try { c.ch.track(Object.assign({}, c.me, { ready: true, ro: !!c.ro })) } catch (e) { } }
+      collabApplyRo();
       collabBadge();
-      note(Lx('Terhubung ke room. Perubahan disinkronkan otomatis.', 'Connected to the room. Changes sync automatically.'));
+      if (!c.ro) collabSendCursor(true);
+      note(c.ro
+        ? Lx('Terhubung (hanya-baca). Perubahan dari pengajar tampil langsung.', 'Connected (read-only). Updates appear live.')
+        : Lx('Terhubung ke room. Perubahan disinkronkan otomatis.', 'Connected to the room. Changes sync automatically.'));
     }
     function collabSchedSave() {
-      const c = COLLAB; if (!c.room || !c.ready) return;
+      const c = COLLAB; if (!c.room || !c.ready || c.ro) return;
       c.save = 'pending'; collabBadge(); clearTimeout(c.saveT); c.saveT = setTimeout(collabSave, 2000); // debounced auto-save 2 detik
     }
     async function collabSave() {
-      const c = COLLAB; if (!c.room || !c.ready || !c.sb) return;
+      const c = COLLAB; if (!c.room || !c.ready || !c.sb || c.ro) return;
       if (c.saving) { c.again = true; return }
       clearTimeout(c.saveT); c.saveT = null;
       const files = FS.list(), err = collabLimitErr(files);
@@ -4176,17 +5187,19 @@ output? n + "! = " + hasil
       // kembali ke mode lokal agar pengguna tidak terkunci
       const c = COLLAB;
       clearInterval(c.jt); clearInterval(c.jt2);
-      c.room = null; c.ready = false;
+      c.room = null; c.ro = false; c.ready = false; c.cursors.clear();
       try { history.replaceState(null, '', location.pathname) } catch (e) { }
       let saved = null; try { saved = localStorage.getItem('alur.code') } catch (e) { }
       $ta.value = saved && saved.trim() ? saved : exSrc('faktorial').c;
       try { $fname.value = cleanName(localStorage.getItem('alur.name') || (saved ? 'program' : 'faktorial')) } catch (e) { $fname.value = 'faktorial' }
       FS.m.clear(); FS.load(); renderFiles();
-      $ta.readOnly = false; renderHL(); reparse(); collabBadge();
+      $ta.readOnly = false; collabApplyRo(); renderHL(); reparse(); collabBadge();
       note(msg);
     }
     async function collabBoot() {
       const c = COLLAB, room = c.room;
+      c.ro = collabRoFromUrl();
+      collabApplyRo();
       if (!collabCfgOk()) { collabFail(Lx('Fitur kolaborasi belum dikonfigurasi: isi SUPABASE_URL dan SUPABASE_ANON_KEY di bagian atas script.', 'Collaboration is not configured: set SUPABASE_URL and SUPABASE_ANON_KEY at the top of the script.')); return }
       $ta.readOnly = true; c.status = 'connecting'; collabBadge();
       note(Lx('Memuat room…', 'Loading room…'));
@@ -4203,39 +5216,207 @@ output? n + "! = " + hasil
       c.jt = setInterval(collabJoinStep, 600);
     }
 
-    /* ---------- tombol Bagikan ---------- */
-    async function collabShare() {
-      const c = COLLAB;
-      if (c.room) {
-        const ok = await collabCopy(location.href), n = collabPeers().length || 1;
-        note(ok ? Lx(`Link room disalin. ${n} kolaborator aktif.`, `Room link copied. ${n} active collaborator(s).`) : Lx('Salin link dari address bar browser.', 'Copy the link from the browser address bar.'));
-        collabBadge(); return;
+    /* ---------- popover kolaborator (kustomisasi nama & warna) ---------- */
+    function collabRenderSwatches() {
+      const box = document.getElementById('cpSwatches'); if (!box) return;
+      const cur = (COLLAB.me && COLLAB.me.color) || CL_COLORS[0];
+      box.innerHTML = CL_COLORS.map(col => `<button type="button" class="csw${col.toLowerCase() === cur.toLowerCase() ? ' on' : ''}" data-col="${col}" style="background:${col}" aria-label="${col}"></button>`).join('');
+    }
+    function collabRenderPopList() {
+      const list = document.getElementById('cpList'); if (!list) return;
+      const ps = collabPeers();
+      if (!ps.length) {
+        const me = COLLAB.me || collabLoadProfile(COLLAB.key || 'me');
+        list.innerHTML = `<li><span class="cp-dot" style="background:${esc(me.color)}"></span><span class="cp-nm">${esc(me.name)}</span><span class="cp-tag">${Lx('Anda', 'You')}</span></li>`;
+        return;
       }
+      list.innerHTML = ps.map(p => {
+        const isMe = p.key === COLLAB.key;
+        const role = p.ro ? Lx('Hanya-Baca', 'Read-Only') : Lx('Edit', 'Edit');
+        return `<li data-k="${esc(p.key)}" title="${isMe ? Lx('Anda', 'You') : Lx('Klik untuk menuju ke baris teman', 'Click to jump to collaborator line')}"><span class="cp-dot" style="background:${esc(String(p.color || '#64748b'))}"></span><span class="cp-nm">${esc(String(p.name || '?'))}</span><span class="cp-tag">${isMe ? Lx('Anda', 'You') : role}</span></li>`;
+      }).join('');
+    }
+    function collabOpenPop() {
+      const pop = document.getElementById('collabPop'), badge = document.getElementById('collabBadge');
+      if (!pop || !badge) return;
+      COLLAB.popOpen = true;
+      const prof = COLLAB.me || collabLoadProfile(COLLAB.key || 'me');
+      document.getElementById('cpTitle').textContent = Lx('Kolaborator', 'Collaborators');
+      document.getElementById('cpNameLbl').textContent = Lx('Nama Anda di sesi ini', 'Your name in this session');
+      document.getElementById('cpSave').textContent = Lx('Simpan', 'Save');
+      document.getElementById('cpShare').textContent = Lx('Bagikan / Salin Link…', 'Share / Copy Link…');
+      const inp = document.getElementById('cpName'); inp.value = prof.name;
+      collabRenderSwatches();
+      collabRenderPopList();
+      pop.hidden = false;
+      const r = badge.getBoundingClientRect();
+      const left = Math.max(8, Math.min(r.left, window.innerWidth - pop.offsetWidth - 8));
+      const top = Math.min(window.innerHeight - pop.offsetHeight - 8, r.bottom + 6);
+      pop.style.left = left + 'px'; pop.style.top = Math.max(8, top) + 'px';
+      inp.focus(); inp.select();
+    }
+    function collabClosePop() {
+      const pop = document.getElementById('collabPop'); if (pop) pop.hidden = true;
+      COLLAB.popOpen = false;
+    }
+
+    /* ---------- dialog Bagikan (Edit / Hanya-Baca) ---------- */
+    function collabSyncShareDlg() {
+      const c = COLLAB, inRoom = !!c.room;
+      document.getElementById('shTitle').textContent = Lx('Bagikan Proyek', 'Share Project');
+      document.getElementById('shClose').textContent = Lx('Tutup', 'Close');
+      document.getElementById('shCreate').hidden = inRoom;
+      document.getElementById('shActive').hidden = !inRoom;
+      const prof = c.me || collabLoadProfile(c.key || 'me');
+      if (!inRoom) {
+        document.getElementById('shModeLegend').textContent = Lx('Tipe link yang dibuat', 'Link type to copy');
+        document.getElementById('shEditLbl').textContent = Lx('Bisa Edit (Kolaborasi)', 'Can Edit (Collaborate)');
+        document.getElementById('shEditDesc').textContent = Lx('Teman bisa ikut mengedit kode & file secara real-time.', 'Friends can edit code & files in real time.');
+        document.getElementById('shViewLbl').textContent = Lx('Hanya-Baca (View-Only)', 'Read-Only (View-Only)');
+        document.getElementById('shViewDesc').textContent = Lx('Penerima hanya bisa melihat & menjalankan program tanpa mengubah room.', 'Recipients can only view & run the program without changing the room.');
+        document.getElementById('shNameCreateLbl').textContent = Lx('Nama Anda (tampil di kursor & badge)', 'Your name (shown on cursor & badge)');
+        let savedN = ''; try { savedN = localStorage.getItem('alur.collabName') || '' } catch (e) { }
+        document.getElementById('shNameCreate').value = savedN;
+        document.getElementById('shCreateNote').innerHTML = Lx('Setelah room dibuat, Anda tetap mendapatkan <b>kedua link</b> (link Edit dan link Hanya-Baca).', 'After creating the room, you will get <b>both links</b> (Edit link and Read-Only link).');
+        document.getElementById('shGoCreate').textContent = Lx('Buat Link', 'Create Link');
+      } else {
+        document.getElementById('shRoNotice').hidden = !c.ro;
+        document.getElementById('shRoNoticeTxt').textContent = Lx('Anda sedang membuka room dalam mode hanya-baca.', 'You are viewing this room in read-only mode.');
+        document.getElementById('shEditLinkWrap').hidden = !!c.ro;
+        document.getElementById('shEditLinkLbl').textContent = Lx('Link Kolaborasi (Bisa Edit)', 'Collaboration Link (Can Edit)');
+        document.getElementById('shViewLinkLbl').textContent = Lx('Link Hanya-Baca (View-Only untuk kelas / contoh soal)', 'Read-Only Link (View-Only for class / examples)');
+        document.getElementById('shEditLink').value = collabLink('edit');
+        document.getElementById('shViewLink').value = collabLink('view');
+        document.getElementById('shCopyEdit').textContent = Lx('Salin', 'Copy');
+        document.getElementById('shCopyView').textContent = Lx('Salin', 'Copy');
+        document.getElementById('shNameActiveLbl').textContent = Lx('Nama Anda di sesi ini', 'Your name in this session');
+        document.getElementById('shNameActive').value = prof.name;
+        document.getElementById('shSaveName').textContent = Lx('Simpan', 'Save');
+        document.getElementById('shActiveNote').textContent = Lx('Mode hanya-baca menjaga room dari perubahan tidak sengaja di sisi antarmuka; penerima tetap dapat menjalankan kode atau menyalinnya ke proyek lokal sendiri.', 'Read-only mode protects the room from accidental edits in the UI; recipients can still run the code or copy it to their own local project.');
+        document.getElementById('shForkLocal').hidden = !c.ro;
+        document.getElementById('shForkLocal').textContent = Lx('Salin ke Lokal (Edit Sendiri)', 'Copy to Local (Edit Copy)');
+        document.getElementById('shDone').textContent = Lx('Selesai', 'Done');
+      }
+    }
+    function collabOpenShare() {
+      collabClosePop();
+      const d = document.getElementById('shareDlg'); if (!d) return;
+      collabSyncShareDlg();
+      if (!d.open) d.showModal();
+    }
+    async function collabCreateRoom() {
+      const c = COLLAB;
       if (c.busy) return;
       if (!collabCfgOk()) { note(Lx('Isi SUPABASE_URL dan SUPABASE_ANON_KEY di bagian atas script dulu.', 'Set SUPABASE_URL and SUPABASE_ANON_KEY at the top of the script first.')); return }
+      const nameInput = document.getElementById('shNameCreate');
+      const customName = collabCleanName(nameInput ? nameInput.value : '');
+      if (customName) { try { localStorage.setItem('alur.collabName', customName) } catch (e) { } }
+      const chosen = (document.querySelector('input[name="shDefaultMode"]:checked') || {}).value || 'edit';
       const files = FS.list(), err = collabLimitErr(files);
       if (err) { note(err); fsNote(err); return }
-      c.busy = true; note(Lx('Membuat room…', 'Creating room…'));
+      const btn = document.getElementById('shGoCreate');
+      c.busy = true; if (btn) btn.disabled = true; note(Lx('Membuat room…', 'Creating room…'));
       try {
         await collabLoad();
         const room = collabGenId(10); collabClient(room);
         const { error } = await c.sb.from('alur_rooms').insert({ id: room, name: cleanName($fname.value), code: $ta.value, files: files.map(collabFileRow) });
         if (error) throw error;
-        c.room = room;
+        c.room = room; c.ro = false;
         history.replaceState(null, '', '?room=' + room);
         c.status = 'connecting';
         collabSetup(); collabConnect(); collabSeed();
-        const ok = await collabCopy(location.href);
-        note(ok ? Lx('Room dibuat. Link disalin, kirim ke teman Anda.', 'Room created. Link copied, send it to your friends.') : Lx('Room dibuat. Salin link dari address bar.', 'Room created. Copy the link from the address bar.'));
+        const ok = await collabCopy(collabLink(chosen));
+        collabSyncShareDlg();
+        const msg = chosen === 'view'
+          ? (ok ? Lx('Room dibuat. Link Hanya-Baca disalin!', 'Room created. Read-only link copied!') : Lx('Room dibuat. Salin link Hanya-Baca di dialog.', 'Room created. Copy the read-only link in the dialog.'))
+          : (ok ? Lx('Room dibuat. Link kolaborasi disalin!', 'Room created. Collaboration link copied!') : Lx('Room dibuat. Salin link di dialog.', 'Room created. Copy the link in the dialog.'));
+        note(msg);
       } catch (e) {
         note(Lx('Gagal membuat room: ', 'Could not create the room: ') + String(e && e.message || e));
       }
-      c.busy = false;
+      c.busy = false; if (btn) btn.disabled = false;
     }
+    async function collabShare() { collabOpenShare() }
     function collabInitUi() {
       const b = document.getElementById('shareBtn'), g = document.getElementById('collabBadge');
-      if (b) b.addEventListener('click', collabShare);
-      if (g) g.addEventListener('click', collabShare);
+      if (b) b.addEventListener('click', collabOpenShare);
+      if (g) g.addEventListener('click', e => {
+        e.stopPropagation();
+        if (COLLAB.popOpen) collabClosePop(); else collabOpenPop();
+      });
+      const roFork = document.getElementById('roForkBtn');
+      if (roFork) roFork.addEventListener('click', collabForkLocal);
+
+      // Popover events
+      const pop = document.getElementById('collabPop');
+      if (pop) {
+        document.getElementById('cpClose').addEventListener('click', collabClosePop);
+        document.getElementById('cpShare').addEventListener('click', collabOpenShare);
+        const savePop = () => {
+          const nm = document.getElementById('cpName').value;
+          const activeSw = document.querySelector('#cpSwatches .csw.on');
+          const col = activeSw ? activeSw.dataset.col : undefined;
+          if (collabSaveProfile(nm, col)) collabClosePop();
+        };
+        document.getElementById('cpSave').addEventListener('click', savePop);
+        document.getElementById('cpName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); savePop() } else if (e.key === 'Escape') { e.preventDefault(); collabClosePop() } });
+        document.getElementById('cpSwatches').addEventListener('click', e => {
+          const sw = e.target.closest('.csw'); if (!sw) return;
+          document.querySelectorAll('#cpSwatches .csw').forEach(x => x.classList.toggle('on', x === sw));
+        });
+        document.getElementById('cpList').addEventListener('click', e => {
+          const li = e.target.closest('li[data-k]'); if (!li) return;
+          const k = li.dataset.k; if (k === COLLAB.key) return;
+          const cur = COLLAB.cursors.get(k);
+          if (cur && cur.line) { collabClosePop(); gotoLine(cur.line) }
+        });
+        document.addEventListener('click', e => {
+          if (!COLLAB.popOpen) return;
+          if (pop.contains(e.target) || (g && g.contains(e.target))) return;
+          collabClosePop();
+        });
+      }
+
+      // Share dialog events
+      const sd = document.getElementById('shareDlg');
+      if (sd) {
+        document.getElementById('shClose').addEventListener('click', () => sd.close());
+        document.getElementById('shDone').addEventListener('click', () => sd.close());
+        document.getElementById('shGoCreate').addEventListener('click', collabCreateRoom);
+        document.getElementById('shForkLocal').addEventListener('click', collabForkLocal);
+        const cpBtn = async (id, mode) => {
+          const inp = document.getElementById(mode === 'view' ? 'shViewLink' : 'shEditLink');
+          const ok = await collabCopy(inp ? inp.value : collabLink(mode));
+          const btn = document.getElementById(id);
+          if (btn) {
+            const old = Lx('Salin', 'Copy');
+            btn.textContent = ok ? Lx('Disalin!', 'Copied!') : Lx('Gagal', 'Failed');
+            setTimeout(() => { btn.textContent = old }, 1600);
+          }
+          note(ok ? (mode === 'view' ? Lx('Link Hanya-Baca disalin.', 'Read-only link copied.') : Lx('Link kolaborasi disalin.', 'Collaboration link copied.')) : Lx('Salin link secara manual.', 'Copy the link manually.'));
+        };
+        document.getElementById('shCopyEdit').addEventListener('click', () => cpBtn('shCopyEdit', 'edit'));
+        document.getElementById('shCopyView').addEventListener('click', () => cpBtn('shCopyView', 'view'));
+        document.getElementById('shSaveName').addEventListener('click', () => {
+          collabSaveProfile(document.getElementById('shNameActive').value);
+        });
+        document.getElementById('shNameActive').addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); collabSaveProfile(e.target.value) }
+        });
+      }
+
+      // Listener kursor lokal di editor
+      if ($ta) {
+        const pingCur = () => { if (COLLAB.room && !COLLAB.ro && COLLAB.onCursor) COLLAB.onCursor() };
+        $ta.addEventListener('keyup', pingCur);
+        $ta.addEventListener('click', pingCur);
+        $ta.addEventListener('select', pingCur);
+        $ta.addEventListener('input', pingCur);
+        $ta.addEventListener('focus', pingCur);
+      }
+      document.addEventListener('selectionchange', () => {
+        if (COLLAB.room && !COLLAB.ro && document.activeElement === $ta && COLLAB.onCursor) COLLAB.onCursor();
+      });
     }
     /*COLLAB-END*/
 
@@ -5034,7 +6215,7 @@ output? n + "! = " + hasil
       $status.dataset.s = s; $status.textContent = T(LABEL[s]);
       const active = !!interp, paused = active && interp.paused;
       $run.disabled = active && !paused; $run.textContent = T(paused ? 'Lanjutkan' : 'Jalankan');
-      $pause.disabled = !active || paused; document.querySelectorAll('.blk').forEach(b => { b.disabled = active }); const nb = document.getElementById('new'); if (nb) nb.disabled = active; if ($fetext) { $fetext.readOnly = active; $fdel.disabled = active } $step.disabled = active && !paused; $stop.disabled = !active; $ex.disabled = active;
+      $pause.disabled = !active || paused; document.querySelectorAll('.blk').forEach(b => { b.disabled = active || !!COLLAB.ro }); const nb = document.getElementById('new'); if (nb) nb.disabled = active || !!COLLAB.ro; if ($fetext) { $fetext.readOnly = active || !!COLLAB.ro; $fdel.disabled = active || !!COLLAB.ro } $step.disabled = active && !paused; $stop.disabled = !active; $ex.disabled = active || !!COLLAB.ro;
     }
 
     /* editor */
@@ -5064,6 +6245,8 @@ output? n + "! = " + hasil
       const x = -$ta.scrollLeft, y = -$ta.scrollTop;
       if ($hl.firstChild) $hl.firstChild.style.transform = `translate(${x}px,${y}px)`;
       if ($gut.firstChild) $gut.firstChild.style.transform = `translateY(${y}px)`;
+      if (typeof frSyncTransform === 'function') frSyncTransform();
+      if (COLLAB.onSync) COLLAB.onSync();
     }
     function setLineClass(cls, line) {
       const ls = $hl.firstChild ? $hl.firstChild.children : [], gs = $gut.firstChild ? $gut.firstChild.children : [];
@@ -5093,7 +6276,8 @@ output? n + "! = " + hasil
       sync();
     }
     function onEdit() {
-      errLine = null; setDirty(true); renderHL(); clearTimeout(parseTimer); parseTimer = setTimeout(reparse, 260);
+      if (COLLAB.ro) return;
+      errLine = null; setDirty(true); renderHL(); if (typeof FR !== 'undefined' && FR.open) frUpdate(true); clearTimeout(parseTimer); parseTimer = setTimeout(reparse, 260);
       if (COLLAB.room) { if (COLLAB.onText) COLLAB.onText() }
       else { clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { localStorage.setItem('alur.code', $ta.value) } catch (e) { } }, 400) }
     }
@@ -5926,9 +7110,11 @@ output? "Number of circles: " + count
       const r = g.getBoundingClientRect(), wr = wrap.getBoundingClientRect(), w = Math.min(wr.width - 16, Math.max(r.width, 300));
       box.style.width = w + 'px'; box.style.left = Math.max(8, Math.min(r.left - wr.left + r.width / 2 - w / 2, wr.width - w - 8)) + 'px';
       box.style.top = Math.max(8, r.top - wr.top + r.height / 2 - 18) + 'px'; inp.focus(); inp.select();
+      if (COLLAB.room && !COLLAB.ro && COLLAB.onCursor) COLLAB.onCursor({ id: n.id, line: n.line, chart: n.chart });
       let done = false;
       const fin = ok => {
         if (done) return; done = true; const v = inp.value.trim(); box.remove();
+        if (COLLAB.room && !COLLAB.ro && COLLAB.onCursor) COLLAB.onCursor(null);
         if (ok && v && v !== val.trim()) { L[n.line - 1] = ind + (kw ? kw + ' ' : '') + v + (trail ? ' ' + trail : ''); commitText(L, n.line) }
         focusFlow()
       };
@@ -6436,6 +7622,7 @@ output? "Number of circles: " + count
     }
     let newArm = false, newT = null;
     function newProgram() {
+      if (COLLAB.ro) { note('Mode hanya-baca aktif. Salin ke lokal untuk mengedit.'); return }
       const b = document.getElementById('new');
       if (interp) { note('Hentikan program dulu.'); return }
       if (dirty && $ta.value.trim() && !newArm) {
@@ -6450,7 +7637,7 @@ output? "Number of circles: " + count
 
     /* file: simpan & buka */
     function cleanName(s) { return String(s || '').replace(/\.(txt|alur)$/i, '').replace(/[\\/:*?"<>|]+/g, '').trim().slice(0, 80) || 'program' }
-    function saveName() { if (COLLAB.room) { if (COLLAB.onName) COLLAB.onName(); return } try { localStorage.setItem('alur.name', $fname.value) } catch (e) { } }
+    function saveName() { if (COLLAB.ro) return; if (COLLAB.room) { if (COLLAB.onName) COLLAB.onName(); return } try { localStorage.setItem('alur.name', $fname.value) } catch (e) { } }
     function showStat() { const el = document.getElementById('fstat'); if (!el || noteTimer) return; el.className = 'fstat' + (dirty ? ' warn' : ''); el.textContent = dirty ? T('belum disimpan') : '' }
     function note(m) { const el = document.getElementById('fstat'); if (!el) return; clearTimeout(noteTimer); el.className = 'fstat'; m = tr(m); el.textContent = m; el.title = m; noteTimer = setTimeout(() => { noteTimer = null; showStat() }, 3500) }
     function setDirty(v) { dirty = v; try { if (!COLLAB.room) localStorage.setItem('alur.dirty', v ? '1' : '0') } catch (e) { } showStat() }
@@ -6507,6 +7694,7 @@ output? "Number of circles: " + count
       note(n ? TF(rep ? 'Proyek dibuka, {n} file dimuat ke tab Berkas ({r} file bernama sama diganti).' : 'Proyek dibuka, {n} file dimuat ke tab Berkas.', { n, r: rep }) : 'Proyek dibuka. Ctrl+Z untuk membatalkan.');
     }
     function loadFile(f) {
+      if (COLLAB.ro) { note('Mode hanya-baca aktif. Salin ke lokal untuk mengedit.'); return }
       if (interp) { note('Hentikan program dulu sebelum membuka file.'); return }
       const proj = /\.(alur|json)$/i.test(f.name);
       if (f.size > (proj ? 200e6 : 1000000)) { note(proj ? 'File proyek terlalu besar (lebih dari 200 MB).' : 'File terlalu besar untuk program alur?.'); return }
@@ -6594,11 +7782,12 @@ output? "Number of circles: " + count
       document.getElementById('stabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showSideTab(b.dataset.t) });
       $flist.addEventListener('click', e => { const b = e.target.closest('button'); if (b) selectFile(b.dataset.n) });
       document.getElementById('fnew').addEventListener('click', () => {
+        if (COLLAB.ro) return;
         let i = 1, n = 'data.txt'; while (FS.get(n)) { i++; n = `data${i}.txt` }
         FS.put(n, ''); selectFile(n); $fename.focus(); $fename.select()
       });
       const up = document.getElementById('fupin');
-      document.getElementById('fup').addEventListener('click', () => up.click());
+      document.getElementById('fup').addEventListener('click', () => { if (!COLLAB.ro) up.click() });
       up.addEventListener('change', async () => {
         const fl = [...up.files]; up.value = ''; let last = null, cnt = 0;
         for (const f of fl) {
@@ -6626,7 +7815,7 @@ output? "Number of circles: " + count
         offerDownload(n, f.text || '\n', fsNote)
       });
       $fdel.addEventListener('click', () => {
-        if (!fsSel || interp) return;
+        if (!fsSel || interp || COLLAB.ro) return;
         if (fsArm !== fsSel) { fsArm = fsSel; $fdel.textContent = T('Yakin hapus?'); setTimeout(() => { if (fsArm) { fsArm = null; $fdel.textContent = T('Hapus') } }, 3000); return }
         const n = fsSel; FS.del(n); fsSel = null; fsArm = null; $fdel.textContent = T('Hapus'); renderFiles(); fsNote(`${n} dihapus.`)
       });
@@ -6679,6 +7868,7 @@ output? "Number of circles: " + count
       if (!sameTab || !wasOver) centerStart(ch); renderedTab = ch.key;
       if (activeId) { const el = $flow.querySelector(`[data-id="${activeId}"]`); if (el) { el.classList.add('active'); activeEl = el } }
       curEl = null; if (curId) { const el = $flow.querySelector(`[data-id="${curId}"]`); if (el) { el.classList.add('cur'); curEl = el } }
+      if (COLLAB.onFlow) COLLAB.onFlow();
     }
     /* sinkron kursor editor <-> simbol diagram */
     let curEl = null, curId = null, curLine = -1;
@@ -6712,9 +7902,10 @@ output? "Number of circles: " + count
       if (!n) return;
       if (n.chart !== curTab) { curTab = n.chart; renderTabs(); renderFlow(); if (curEl) scrollFlowTo(curEl); return }
       curEl = $flow.querySelector(`[data-id="${n.id}"]`); if (curEl) { curEl.classList.add('cur'); scrollFlowTo(curEl) }
+      if (COLLAB.room && !COLLAB.ro && COLLAB.onCursor) COLLAB.onCursor();
     }
     function gotoLine(line) {
-      if (!line || $ta.readOnly) return;
+      if (!line || (interp && $ta.readOnly)) return;
       const L = $ta.value.split('\n'), off = L.slice(0, line - 1).join('\n').length + (line > 1 ? 1 : 0), ind = /^\s*/.exec(L[line - 1] || '')[0].length;
       $ta.focus(); $ta.setSelectionRange(off + ind, off + ind); ensureCaret(); curLine = -1; syncCursor();
     }
@@ -6822,7 +8013,7 @@ output? "Number of circles: " + count
         else if (e instanceof AlurError) { end = 'err'; uiPrint(`Baris ${e.line}: ${e.message}`, 'er'); if (e.line) setErrLine(e.line) }
         else { end = 'err'; uiPrint('Kesalahan internal: ' + e.message, 'er'); console.error(e) }
       } finally {
-        interp = null; $ta.readOnly = false; it.closeOut(); it.inRedir = null; vpadShow(false); SND.stopAll();
+        interp = null; $ta.readOnly = !!COLLAB.ro || (!!COLLAB.room && !COLLAB.ready); it.closeOut(); it.inRedir = null; vpadShow(false); SND.stopAll();
         if (it.written.size) uiPrint('File ditulis: ' + [...it.written].join(', ') + '. Lihat di tab Berkas.', 'sys');
         $con.querySelectorAll('.ask input').forEach(i => { i.disabled = true });
         uiHighlight(it.cur); renderVars(it); setStatus(end);
@@ -7084,6 +8275,822 @@ output? "Jumlah lingkaran: " + jumlah
 `},
     };
 
+    /* ================= CARI & GANTI (Ctrl+F / Ctrl+H) ================= */
+    const FR = { open: false, repOpen: false, caseSens: false, whole: false, matches: [], idx: -1, q: '' };
+    function frEscapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') }
+    function frFindMatches(text, q, caseSens, whole) {
+      if (!q) return [];
+      const out = [];
+      const flags = caseSens ? 'g' : 'gi';
+      // gunakan batas karakter kata yang ramah keyword berakhiran "?" seperti proc? / sub?
+      const re = new RegExp(frEscapeRe(q), flags);
+      let m;
+      while ((m = re.exec(text))) {
+        const s = m.index, e = s + m[0].length;
+        if (whole) {
+          const prev = s > 0 ? text[s - 1] : '';
+          const next = e < text.length ? text[e] : '';
+          if (/[A-Za-z0-9_]/.test(prev) || /[A-Za-z0-9_?]/.test(next)) {
+            if (m[0].length === 0) re.lastIndex++;
+            continue;
+          }
+        }
+        out.push({ s, e });
+        if (out.length >= 2000) break;
+        if (m[0].length === 0) re.lastIndex++;
+      }
+      return out;
+    }
+    function frRenderMarks() {
+      const box = document.getElementById('findMarks'); if (!box || !$ta) return;
+      const inner = box.firstElementChild || box;
+      if (!FR.open || !FR.q || !FR.matches.length) { inner.innerHTML = ''; return }
+      const text = $ta.value;
+      const parts = [];
+      let pos = 0;
+      for (let i = 0; i < FR.matches.length; i++) {
+        const m = FR.matches[i];
+        if (m.s > pos) parts.push(esc(text.slice(pos, m.s)));
+        parts.push(`<mark class="fm${i === FR.idx ? ' cur' : ''}">${esc(text.slice(m.s, m.e))}</mark>`);
+        pos = m.e;
+      }
+      if (pos < text.length) parts.push(esc(text.slice(pos)));
+      inner.innerHTML = parts.join('') + '\n';
+      frSyncTransform();
+    }
+    function frSyncTransform() {
+      const box = document.getElementById('findMarks'); if (!box || !$ta) return;
+      const inner = box.firstElementChild;
+      if (inner) inner.style.transform = `translate(${-$ta.scrollLeft}px,${-$ta.scrollTop}px)`;
+    }
+    function frUpdate(keepIdx) {
+      const inp = document.getElementById('frFind');
+      const cnt = document.getElementById('frCnt');
+      if (!inp || !cnt || !$ta) return;
+      FR.q = inp.value;
+      FR.matches = FR.open ? frFindMatches($ta.value, FR.q, FR.caseSens, FR.whole) : [];
+      if (!FR.matches.length) {
+        FR.idx = -1;
+        cnt.textContent = FR.q ? T('0 / 0') : '0 / 0';
+        cnt.classList.toggle('none', !!FR.q);
+      } else {
+        if (!keepIdx || FR.idx < 0 || FR.idx >= FR.matches.length) {
+          const curPos = $ta.selectionStart;
+          const next = FR.matches.findIndex(m => m.s >= curPos);
+          FR.idx = next >= 0 ? next : 0;
+        }
+        cnt.textContent = `${FR.idx + 1} / ${FR.matches.length}`;
+        cnt.classList.remove('none');
+      }
+      frRenderMarks();
+    }
+    function frJump(dir) {
+      if (!FR.matches.length) { frUpdate(false); if (!FR.matches.length) return }
+      else FR.idx = (FR.idx + dir + FR.matches.length) % FR.matches.length;
+      const m = FR.matches[FR.idx];
+      const cnt = document.getElementById('frCnt');
+      if (cnt) cnt.textContent = `${FR.idx + 1} / ${FR.matches.length}`;
+      frRenderMarks();
+      const v = $ta.value;
+      const lineIdx = v.slice(0, m.s).split('\n').length - 1;
+      const ls = v.lastIndexOf('\n', m.s - 1) + 1;
+      const col = m.s - ls;
+      const x = 14 + col * (typeof charW === 'function' ? charW() : 8);
+      const y = 12 + lineIdx * 21;
+      if (y < $ta.scrollTop + 12 || y + 21 > $ta.scrollTop + $ta.clientHeight - 12) {
+        $ta.scrollTop = Math.max(0, y - $ta.clientHeight / 3);
+      }
+      if (x < $ta.scrollLeft + 14 || x > $ta.scrollLeft + $ta.clientWidth - 40) {
+        $ta.scrollLeft = Math.max(0, x - $ta.clientWidth / 3);
+      }
+      try { $ta.setSelectionRange(m.s, m.e) } catch (e) { }
+      sync();
+      curLine = -1;
+      syncCursor();
+    }
+    function frReplaceCurrent() {
+      if ($ta.readOnly || COLLAB.ro || interp) return;
+      if (!FR.matches.length) { frUpdate(false); return }
+      if (FR.idx < 0 || FR.idx >= FR.matches.length) FR.idx = 0;
+      const m = FR.matches[FR.idx];
+      const rep = document.getElementById('frRep').value;
+      $ta.focus();
+      try { $ta.setSelectionRange(m.s, m.e) } catch (e) { }
+      if (!document.execCommand('insertText', false, rep)) {
+        $ta.setRangeText(rep, m.s, m.e, 'end'); onEdit();
+      }
+      const nextPos = m.s + rep.length;
+      try { $ta.setSelectionRange(nextPos, nextPos) } catch (e) { }
+      frUpdate(false);
+      if (FR.matches.length) frJump(0);
+      document.getElementById('frRep').focus();
+    }
+    function frReplaceAll() {
+      if ($ta.readOnly || COLLAB.ro || interp) return;
+      if (!FR.q) return;
+      const matches = frFindMatches($ta.value, FR.q, FR.caseSens, FR.whole);
+      if (!matches.length) { note(T('Tidak ada kecocokan untuk diganti.')); return }
+      const rep = document.getElementById('frRep').value;
+      const src = $ta.value;
+      let out = '', pos = 0;
+      for (const m of matches) { out += src.slice(pos, m.s) + rep; pos = m.e }
+      out += src.slice(pos);
+      const st = $ta.scrollTop, sl = $ta.scrollLeft;
+      $ta.focus(); $ta.select();
+      if (!document.execCommand('insertText', false, out)) { $ta.value = out; onEdit() }
+      $ta.scrollTop = st; $ta.scrollLeft = sl;
+      sync(); frUpdate(false);
+      note(LANG === 'en' ? `Replaced ${matches.length} occurrence(s).` : `${matches.length} kecocokan diganti.`);
+    }
+    function frRefreshRo() {
+      const ro = !!COLLAB.ro;
+      const rt = document.getElementById('frRepToggle');
+      const rr = document.getElementById('frRepRow');
+      if (rt) rt.hidden = ro;
+      if (rr && ro) rr.hidden = true;
+    }
+    function frOpenBar(withReplace) {
+      const bar = document.getElementById('findBar');
+      const inp = document.getElementById('frFind');
+      const rr = document.getElementById('frRepRow');
+      const rt = document.getElementById('frRepToggle');
+      if (!bar || !inp) return;
+      FR.open = true;
+      bar.hidden = false;
+      const ro = !!COLLAB.ro;
+      FR.repOpen = !ro && (withReplace !== undefined ? !!withReplace : FR.repOpen);
+      if (rr) rr.hidden = !FR.repOpen;
+      if (rt) { rt.hidden = ro; rt.setAttribute('aria-expanded', String(FR.repOpen)); rt.textContent = FR.repOpen ? '▾' : '▸' }
+      // isi otomatis dengan teks yang sedang dipilih (bila satu baris)
+      if ($ta) {
+        const sel = $ta.value.slice($ta.selectionStart, $ta.selectionEnd);
+        if (sel && !sel.includes('\n') && sel.length <= 80) inp.value = sel;
+      }
+      frUpdate(false);
+      if (withReplace && !ro && inp.value) {
+        const r = document.getElementById('frRep'); if (r) { r.focus(); r.select() }
+      } else { inp.focus(); inp.select() }
+    }
+    function frCloseBar() {
+      const bar = document.getElementById('findBar'); if (!bar) return;
+      FR.open = false; FR.matches = []; FR.idx = -1;
+      bar.hidden = true;
+      frRenderMarks();
+      if ($ta) $ta.focus();
+    }
+    function initFind() {
+      const btn = document.getElementById('findBtn');
+      const bar = document.getElementById('findBar');
+      if (!bar) return;
+      const inp = document.getElementById('frFind');
+      const rep = document.getElementById('frRep');
+      const rt = document.getElementById('frRepToggle');
+      const rr = document.getElementById('frRepRow');
+      const bc = document.getElementById('frCase');
+      const bw = document.getElementById('frWord');
+      if (btn) btn.addEventListener('click', () => { if (FR.open) frCloseBar(); else frOpenBar(false) });
+      rt.addEventListener('click', () => {
+        if (COLLAB.ro) return;
+        FR.repOpen = !FR.repOpen;
+        rr.hidden = !FR.repOpen;
+        rt.setAttribute('aria-expanded', String(FR.repOpen));
+        rt.textContent = FR.repOpen ? '▾' : '▸';
+        if (FR.repOpen) rep.focus();
+      });
+      bc.addEventListener('click', () => { FR.caseSens = !FR.caseSens; bc.setAttribute('aria-pressed', String(FR.caseSens)); frUpdate(false) });
+      bw.addEventListener('click', () => { FR.whole = !FR.whole; bw.setAttribute('aria-pressed', String(FR.whole)); frUpdate(false) });
+      inp.addEventListener('input', () => frUpdate(false));
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); frJump(e.shiftKey ? -1 : 1) }
+        else if (e.key === 'Escape') { e.preventDefault(); frCloseBar() }
+      });
+      rep.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.altKey) { e.preventDefault(); frReplaceAll() }
+        else if (e.key === 'Enter') { e.preventDefault(); frReplaceCurrent() }
+        else if (e.key === 'Escape') { e.preventDefault(); frCloseBar() }
+      });
+      document.getElementById('frPrev').addEventListener('click', () => frJump(-1));
+      document.getElementById('frNext').addEventListener('click', () => frJump(1));
+      document.getElementById('frClose').addEventListener('click', frCloseBar);
+      document.getElementById('frReplace').addEventListener('click', frReplaceCurrent);
+      document.getElementById('frReplaceAll').addEventListener('click', frReplaceAll);
+    }
+
+    /* ================= KONVERTER AST -> PYTHON / JAVASCRIPT / C++ ================= */
+    const cvL = (id, en) => LANG === 'en' ? en : id;
+    const CONV_FN_PY = {
+      sqrt: 'math.sqrt', abs: 'abs', floor: 'math.floor', ceiling: 'math.ceil', round: 'round',
+      sin: 'math.sin', cos: 'math.cos', tan: 'math.tan', arcsin: 'math.asin', arccos: 'math.acos',
+      min: 'min', max: 'max', random: 'random.random', length_of: 'len',
+      to_character: 'chr', to_ascii: 'ord'
+    };
+    const CONV_FN_JS = {
+      sqrt: 'Math.sqrt', abs: 'Math.abs', floor: 'Math.floor', ceiling: 'Math.ceil', round: 'Math.round',
+      sin: 'Math.sin', cos: 'Math.cos', tan: 'Math.tan', arcsin: 'Math.asin', arccos: 'Math.acos',
+      min: 'Math.min', max: 'Math.max', random: 'Math.random', to_character: 'String.fromCharCode'
+    };
+    const CONV_FN_CPP = {
+      sqrt: 'std::sqrt', abs: 'std::fabs', floor: 'std::floor', ceiling: 'std::ceil', round: 'std::round',
+      sin: 'std::sin', cos: 'std::cos', tan: 'std::tan', arcsin: 'std::asin', arccos: 'std::acos',
+      min: 'std::min', max: 'std::max'
+    };
+    const CONV_CONST_PY = { pi: 'math.pi', e: 'math.e', true: 'True', false: 'False', yes: 'True', no: 'False', filled: 'True', unfilled: 'False' };
+    const CONV_CONST_JS = { pi: 'Math.PI', e: 'Math.E', true: 'true', false: 'false', yes: 'true', no: 'false', filled: 'true', unfilled: 'false' };
+    const CONV_CONST_CPP = { pi: 'M_PI', e: 'M_E', true: 'true', false: 'false', yes: 'true', no: 'false', filled: 'true', unfilled: 'false' };
+    const qStr = s => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n') + '"';
+
+    function astScan(prog) {
+      const info = { hasMath: false, hasRand: false, hasArr: false, hasStr: false, hasTime: false, hasGfx: false, hasDelay: false, hasInput: false };
+      const walkExpr = e => {
+        if (!e) return;
+        if (e.k === 'str') info.hasStr = true;
+        else if (e.k === 'idx') { info.hasArr = true; e.idx.forEach(walkExpr) }
+        else if (e.k === 'bin') {
+          if (e.op === '^') info.hasMath = true;
+          walkExpr(e.l); walkExpr(e.r);
+        } else if (e.k === 'un') walkExpr(e.e);
+        else if (e.k === 'var') { const l = e.name.toLowerCase(); if (l === 'pi' || l === 'e') info.hasMath = true }
+        else if (e.k === 'fn') {
+          const l = e.name.toLowerCase();
+          if (['sqrt', 'floor', 'ceiling', 'round', 'sin', 'cos', 'tan', 'cot', 'arcsin', 'arccos', 'arctan', 'arccot', 'log', 'abs', 'min', 'max'].includes(l)) info.hasMath = true;
+          if (l === 'random' || l === 'random_color' || l === 'random_extended_color') info.hasRand = true;
+          if (l.startsWith('current_')) info.hasTime = true;
+          if (l.includes('graph') || l.includes('mouse') || l.includes('pixel') || l.includes('bitmap') || l.includes('window')) info.hasGfx = true;
+          e.args.forEach(walkExpr);
+        }
+      };
+      const walkBlock = ss => {
+        for (const s of ss) {
+          if (s.type === 'assign') { if (s.target.k === 'idx') { info.hasArr = true; s.target.idx.forEach(walkExpr) } walkExpr(s.e) }
+          else if (s.type === 'input') { info.hasInput = true; if (s.target.k === 'idx') { info.hasArr = true; s.target.idx.forEach(walkExpr) } walkExpr(s.prompt) }
+          else if (s.type === 'output') walkExpr(s.e);
+          else if (s.type === 'call') {
+            const l = s.name.toLowerCase();
+            if (l === 'delay_for') info.hasDelay = true;
+            if (l.includes('graph') || l.startsWith('draw_') || l === 'put_pixel' || l === 'flood_fill' || l === 'clear_window') info.hasGfx = true;
+            s.args.forEach(walkExpr);
+          } else if (s.type === 'if') { walkExpr(s.c); walkBlock(s.then); walkBlock(s.els) }
+          else if (s.type === 'loop') { walkBlock(s.pre); walkExpr(s.exit.c); walkBlock(s.post) }
+        }
+      };
+      for (const k of prog.order) walkBlock(prog.charts[k].body);
+      return info;
+    }
+    function astAssignedVars(ss, out) {
+      out = out || new Map();
+      for (const s of ss) {
+        if (s.type === 'assign' || s.type === 'input') out.set(s.target.name.toLowerCase(), s.target.name);
+        else if (s.type === 'if') { astAssignedVars(s.then, out); astAssignedVars(s.els, out) }
+        else if (s.type === 'loop') { astAssignedVars(s.pre, out); astAssignedVars(s.post, out) }
+      }
+      return out;
+    }
+    function astIsStrExpr(e) {
+      if (!e) return false;
+      if (e.k === 'str') return true;
+      if (e.k === 'fn' && ['to_character', 'get_key_string'].includes(e.name.toLowerCase())) return true;
+      if (e.k === 'bin' && e.op === '+') return astIsStrExpr(e.l) || astIsStrExpr(e.r);
+      return false;
+    }
+    function astIsBoolExpr(e) {
+      if (!e) return false;
+      if (e.k === 'var' && ['true', 'false', 'yes', 'no'].includes(e.name.toLowerCase())) return true;
+      if (e.k === 'bin' && ['=', '==', '!=', '/=', '<', '>', '<=', '>=', 'and', 'or', 'xor'].includes(e.op)) return true;
+      if (e.k === 'un' && e.op === 'not') return true;
+      return false;
+    }
+    function astFlattenPlus(e, out) {
+      out = out || [];
+      if (e.k === 'bin' && e.op === '+') { astFlattenPlus(e.l, out); astFlattenPlus(e.r, out) }
+      else out.push(e);
+      return out;
+    }
+    function astInferCppTypes(prog) {
+      const types = new Map();
+      const setT = (nm, t) => {
+        const k = nm.toLowerCase(), cur = types.get(k);
+        if (!cur) { types.set(k, t); return }
+        if (cur === 'string' || t === 'string') { types.set(k, 'string'); return }
+        if (cur === 'double' || t === 'double') { types.set(k, 'double'); return }
+        types.set(k, t);
+      };
+      const exprT = e => {
+        if (!e) return 'double';
+        if (e.k === 'str') return 'string';
+        if (e.k === 'num') return Number.isInteger(e.v) ? 'int' : 'double';
+        if (e.k === 'var') {
+          const l = e.name.toLowerCase();
+          if (['true', 'false', 'yes', 'no'].includes(l)) return 'bool';
+          return types.get(l) || 'double';
+        }
+        if (e.k === 'un') return e.op === 'not' ? 'bool' : exprT(e.e);
+        if (e.k === 'bin') {
+          if (['=', '==', '!=', '/=', '<', '>', '<=', '>=', 'and', 'or', 'xor'].includes(e.op)) return 'bool';
+          if (e.op === '+' && (astIsStrExpr(e.l) || astIsStrExpr(e.r))) return 'string';
+          if (e.op === '/' || e.op === '^') return 'double';
+          return (exprT(e.l) === 'double' || exprT(e.r) === 'double') ? 'double' : 'int';
+        }
+        if (e.k === 'fn') {
+          const l = e.name.toLowerCase();
+          if (l === 'to_character' || l === 'get_key_string') return 'string';
+          if (l === 'length_of' || l === 'to_ascii') return 'int';
+          if (l.startsWith('is_') || l === 'key_hit' || l === 'end_of_input') return 'bool';
+          return 'double';
+        }
+        return 'double';
+      };
+      const walk = ss => {
+        for (const s of ss) {
+          if (s.type === 'assign') { if (s.target.k === 'var') setT(s.target.name, exprT(s.e)) }
+          else if (s.type === 'input') {
+            if (s.target.k === 'var') {
+              const pr = s.prompt && s.prompt.k === 'str' ? s.prompt.v.toLowerCase() : '';
+              const looksStr = /(nama|name|teks|text|kata|word|kalimat|alamat|huruf|pesan)/.test(pr);
+              setT(s.target.name, looksStr ? 'string' : 'double');
+            }
+          } else if (s.type === 'if') { walk(s.then); walk(s.els) }
+          else if (s.type === 'loop') { walk(s.pre); walk(s.post) }
+        }
+      };
+      for (const k of prog.order) walk(prog.charts[k].body);
+      return { types, exprT };
+    }
+    function astConvPython(prog, fname) {
+      const info = astScan(prog), charts = prog.charts, notes = [];
+      const out = [`# Dikonversi dari alur? (${fname}.txt) ke Python`, ''];
+      if (info.hasMath) out.push('import math');
+      if (info.hasRand) out.push('import random');
+      if (info.hasDelay) out.push('import time');
+      if (info.hasTime) out.push('import datetime');
+      if (info.hasMath || info.hasRand || info.hasDelay || info.hasTime) out.push('');
+      if (info.hasInput) {
+        out.push('def _baca_input(prompt=""):');
+        out.push('    s = input(prompt)');
+        out.push('    try:');
+        out.push('        return int(s) if s.strip().lstrip("-").isdigit() else float(s)');
+        out.push('    except ValueError:');
+        out.push('        return s');
+        out.push('');
+      }
+      const ex = (e, prec) => {
+        if (!e) return '';
+        const p = prec || 0;
+        if (e.k === 'num') return String(e.v);
+        if (e.k === 'str') return qStr(e.v);
+        if (e.k === 'var') return CONV_CONST_PY[e.name.toLowerCase()] || e.name;
+        if (e.k === 'idx') return `${e.name}[${e.idx.map(i => ex(i, 0)).join('][')}]`;
+        if (e.k === 'un') {
+          if (e.op === 'neg') return `-${ex(e.e, 7)}`;
+          if (e.op === 'not') return `not ${ex(e.e, 3)}`;
+        }
+        if (e.k === 'bin') {
+          if (e.op === '+') {
+            if (astIsStrExpr(e.l) || astIsStrExpr(e.r)) {
+              const l = astIsStrExpr(e.l) ? ex(e.l, 5) : `str(${ex(e.l, 0)})`;
+              const r = astIsStrExpr(e.r) ? ex(e.r, 5) : `str(${ex(e.r, 0)})`;
+              const s = `${l} + ${r}`;
+              return p > 5 ? `(${s})` : s;
+            }
+          }
+          const map = { '=': '==', '==': '==', '!=': '!=', '/=': '!=', and: 'and', or: 'or', xor: '!=', mod: '%', rem: '%', '^': '**' };
+          const op = map[e.op] || e.op;
+          const mp = { or: 1, xor: 2, and: 2, '==': 4, '!=': 4, '<': 4, '>': 4, '<=': 4, '>=': 4, '+': 5, '-': 5, '*': 6, '/': 6, '%': 6, '**': 8 }[op] || 5;
+          const l = e.op === 'xor' ? `bool(${ex(e.l, 0)})` : ex(e.l, mp);
+          const r = e.op === 'xor' ? `bool(${ex(e.r, 0)})` : ex(e.r, mp + (op === '**' ? 0 : 1));
+          const s = `${l} ${op} ${r}`;
+          return mp < p ? `(${s})` : s;
+        }
+        if (e.k === 'fn') {
+          const l = e.name.toLowerCase(), a = e.args.map(x => ex(x, 0));
+          if (l === 'log') return a.length === 2 ? `math.log(${a[0]}, ${a[1]})` : `math.log(${a[0]})`;
+          if (l === 'arctan') return a.length === 2 ? `math.atan2(${a[0]}, ${a[1]})` : `math.atan(${a[0]})`;
+          if (l === 'cot') return `(1 / math.tan(${a[0]}))`;
+          if (l === 'arccot') return `(math.pi / 2 - math.atan(${a[0]}))`;
+          if (l === 'powermod') return `pow(${a.join(', ')})`;
+          if (l === 'current_year') return 'datetime.datetime.now().year';
+          if (l === 'current_month') return 'datetime.datetime.now().month';
+          if (l === 'current_day') return 'datetime.datetime.now().day';
+          if (l === 'current_hour') return 'datetime.datetime.now().hour';
+          if (l === 'current_minute') return 'datetime.datetime.now().minute';
+          if (l === 'current_second') return 'datetime.datetime.now().second';
+          if (l === 'current_weekday') return '((datetime.datetime.now().weekday() + 1) % 7)';
+          const fn = CONV_FN_PY[l] || e.name;
+          return `${fn}(${a.join(', ')})`;
+        }
+        return '';
+      };
+      const targetStr = t => t.k === 'idx' ? `${t.name}[${t.idx.map(i => ex(i, 0)).join('][')}]` : t.name;
+      const emit = (ss, ind) => {
+        const sp = '    '.repeat(ind);
+        if (!ss.length) { out.push(`${sp}pass`); return }
+        for (const s of ss) {
+          if (s.type === 'assign') out.push(`${sp}${targetStr(s.target)} = ${ex(s.e, 0)}`);
+          else if (s.type === 'input') {
+            const pr = s.prompt ? ex(s.prompt, 0) : '""';
+            out.push(`${sp}${targetStr(s.target)} = _baca_input(${pr})`);
+          } else if (s.type === 'output') {
+            out.push(`${sp}print(${ex(s.e, 0)}${s.noNl ? ', end=""' : ''})`);
+          } else if (s.type === 'call') {
+            const lk = s.name.toLowerCase();
+            if (lk === 'delay_for') out.push(`${sp}time.sleep(${ex(s.args[0], 0)})`);
+            else if (lk === 'clear_console') out.push(`${sp}print("\\n" * 40)  # Clear_Console`);
+            else {
+              const def = charts[lk];
+              if (def && def.kind === 'proc') {
+                const outs = def.params.map((q, i) => ({ q, a: s.args[i] })).filter(x => x.q.mode !== 'in');
+                const args = s.args.map(x => ex(x, 0)).join(', ');
+                if (outs.length) {
+                  const lhs = outs.map(x => x.a ? ex(x.a, 0) : x.q.name).join(', ');
+                  out.push(`${sp}${lhs} = ${def.name}(${args})`);
+                } else out.push(`${sp}${def.name}(${args})`);
+              } else out.push(`${sp}${s.name}(${s.args.map(x => ex(x, 0)).join(', ')})`);
+            }
+          } else if (s.type === 'if') {
+            out.push(`${sp}if ${ex(s.c, 0)}:`);
+            emit(s.then, ind + 1);
+            if (s.els.length) { out.push(`${sp}else:`); emit(s.els, ind + 1) }
+          } else if (s.type === 'loop') {
+            out.push(`${sp}while True:`);
+            if (s.pre.length) emit(s.pre, ind + 1);
+            out.push(`${sp}    if ${ex(s.exit.c, 0)}:`);
+            out.push(`${sp}        break`);
+            if (s.post.length) emit(s.post, ind + 1);
+          }
+        }
+      };
+      const mainGlobals = astAssignedVars(charts.main.body);
+      for (const k of prog.order) {
+        if (k === 'main') continue;
+        const c = charts[k];
+        if (c.kind === 'proc') {
+          const ps = c.params.map(q => q.name).join(', ');
+          const outs = c.params.filter(q => q.mode !== 'in').map(q => q.name);
+          out.push(`def ${c.name}(${ps}):`);
+          emit(c.body, 1);
+          if (outs.length) out.push(`    return ${outs.join(', ')}`);
+          out.push('');
+        } else {
+          out.push(`def ${c.name}():`);
+          const gv = [...astAssignedVars(c.body).values()].filter(v => mainGlobals.has(v.toLowerCase()));
+          if (gv.length) out.push(`    global ${gv.join(', ')}`);
+          emit(c.body, 1);
+          out.push('');
+        }
+      }
+      out.push('# Program utama (main)');
+      emit(charts.main.body, 0);
+      if (info.hasArr) notes.push(cvL('Catatan Array: di alur?/Raptor indeks array dimulai dari 1, sedangkan di Python dimulai dari 0 (sesuaikan inisialisasi & indeks bila dijalankan langsung).', 'Array note: alur?/Raptor arrays are 1-based while Python lists are 0-based.'));
+      if (info.hasGfx) notes.push(cvL('Catatan Grafik: pemanggilan jendela grafik Raptor dipertahankan sebagai fungsi stub agar alur logika tetap mudah dibaca.', 'Graphics note: Raptor graphics calls are kept as stub calls so the logic stays readable.'));
+      return { code: out.join('\n').trim() + '\n', ext: '.py', notes };
+    }
+    function astConvJS(prog, fname) {
+      const info = astScan(prog), charts = prog.charts, notes = [];
+      const out = [`// Dikonversi dari alur? (${fname}.txt) ke JavaScript`, ''];
+      if (info.hasInput) {
+        out.push('function bacaInput(pesan = "") {');
+        out.push('  const s = prompt(pesan) ?? "";');
+        out.push('  const n = Number(s);');
+        out.push('  return s.trim() !== "" && !Number.isNaN(n) ? n : s;');
+        out.push('}');
+        out.push('');
+      }
+      const ex = (e, prec) => {
+        if (!e) return '';
+        const p = prec || 0;
+        if (e.k === 'num') return String(e.v);
+        if (e.k === 'str') return qStr(e.v);
+        if (e.k === 'var') return CONV_CONST_JS[e.name.toLowerCase()] || e.name;
+        if (e.k === 'idx') return `${e.name}[${e.idx.map(i => ex(i, 0)).join('][')}]`;
+        if (e.k === 'un') {
+          if (e.op === 'neg') return `-${ex(e.e, 7)}`;
+          if (e.op === 'not') return `!${ex(e.e, 7)}`;
+        }
+        if (e.k === 'bin') {
+          const map = { '=': '===', '==': '===', '!=': '!==', '/=': '!==', and: '&&', or: '||', xor: '!==', mod: '%', rem: '%', '^': '**' };
+          const op = map[e.op] || e.op;
+          const mp = { '||': 1, '&&': 2, '===': 4, '!==': 4, '<': 4, '>': 4, '<=': 4, '>=': 4, '+': 5, '-': 5, '*': 6, '/': 6, '%': 6, '**': 8 }[op] || 5;
+          const l = e.op === 'xor' ? `Boolean(${ex(e.l, 0)})` : ex(e.l, mp);
+          const r = e.op === 'xor' ? `Boolean(${ex(e.r, 0)})` : ex(e.r, mp + (op === '**' ? 0 : 1));
+          const s = `${l} ${op} ${r}`;
+          return mp < p ? `(${s})` : s;
+        }
+        if (e.k === 'fn') {
+          const l = e.name.toLowerCase(), a = e.args.map(x => ex(x, 0));
+          if (l === 'length_of') return `${ex(e.args[0], 9)}.length`;
+          if (l === 'to_ascii') return `${ex(e.args[0], 9)}.charCodeAt(0)`;
+          if (l === 'log') return a.length === 2 ? `(Math.log(${a[0]}) / Math.log(${a[1]}))` : `Math.log(${a[0]})`;
+          if (l === 'arctan') return a.length === 2 ? `Math.atan2(${a[0]}, ${a[1]})` : `Math.atan(${a[0]})`;
+          if (l === 'cot') return `(1 / Math.tan(${a[0]}))`;
+          if (l === 'arccot') return `(Math.PI / 2 - Math.atan(${a[0]}))`;
+          if (l === 'current_year') return 'new Date().getFullYear()';
+          if (l === 'current_month') return '(new Date().getMonth() + 1)';
+          if (l === 'current_day') return 'new Date().getDate()';
+          if (l === 'current_hour') return 'new Date().getHours()';
+          if (l === 'current_minute') return 'new Date().getMinutes()';
+          if (l === 'current_second') return 'new Date().getSeconds()';
+          if (l === 'current_weekday') return 'new Date().getDay()';
+          const fn = CONV_FN_JS[l] || e.name;
+          return `${fn}(${a.join(', ')})`;
+        }
+        return '';
+      };
+      const targetStr = t => t.k === 'idx' ? `${t.name}[${t.idx.map(i => ex(i, 0)).join('][')}]` : t.name;
+      const emit = (ss, ind, declared) => {
+        const sp = '  '.repeat(ind);
+        for (const s of ss) {
+          if (s.type === 'assign') {
+            if (s.target.k === 'var' && !declared.has(s.target.name.toLowerCase())) {
+              declared.add(s.target.name.toLowerCase());
+              out.push(`${sp}let ${s.target.name} = ${ex(s.e, 0)};`);
+            } else out.push(`${sp}${targetStr(s.target)} = ${ex(s.e, 0)};`);
+          } else if (s.type === 'input') {
+            const pr = s.prompt ? ex(s.prompt, 0) : '""';
+            if (s.target.k === 'var' && !declared.has(s.target.name.toLowerCase())) {
+              declared.add(s.target.name.toLowerCase());
+              out.push(`${sp}let ${s.target.name} = bacaInput(${pr});`);
+            } else out.push(`${sp}${targetStr(s.target)} = bacaInput(${pr});`);
+          } else if (s.type === 'output') {
+            out.push(`${sp}console.log(${ex(s.e, 0)});${s.noNl ? ' // tanpa baris baru' : ''}`);
+          } else if (s.type === 'call') {
+            const lk = s.name.toLowerCase();
+            if (lk === 'clear_console') out.push(`${sp}console.clear();`);
+            else {
+              const def = charts[lk];
+              if (def && def.kind === 'proc') {
+                const outs = def.params.map((q, i) => ({ q, a: s.args[i] })).filter(x => x.q.mode !== 'in');
+                const args = s.args.map(x => ex(x, 0)).join(', ');
+                if (outs.length === 1) {
+                  const lhs = outs[0].a ? ex(outs[0].a, 0) : outs[0].q.name;
+                  if (/^[A-Za-z_]\w*$/.test(lhs) && !declared.has(lhs.toLowerCase())) { declared.add(lhs.toLowerCase()); out.push(`${sp}let ${lhs} = ${def.name}(${args});`) }
+                  else out.push(`${sp}${lhs} = ${def.name}(${args});`);
+                } else if (outs.length > 1) {
+                  const lhs = outs.map(x => x.a ? ex(x.a, 0) : x.q.name).join(', ');
+                  out.push(`${sp}[${lhs}] = ${def.name}(${args});`);
+                } else out.push(`${sp}${def.name}(${args});`);
+              } else out.push(`${sp}${s.name}(${s.args.map(x => ex(x, 0)).join(', ')});`);
+            }
+          } else if (s.type === 'if') {
+            out.push(`${sp}if (${ex(s.c, 0)}) {`);
+            emit(s.then, ind + 1, declared);
+            if (s.els.length) { out.push(`${sp}} else {`); emit(s.els, ind + 1, declared) }
+            out.push(`${sp}}`);
+          } else if (s.type === 'loop') {
+            out.push(`${sp}while (true) {`);
+            if (s.pre.length) emit(s.pre, ind + 1, declared);
+            out.push(`${sp}  if (${ex(s.exit.c, 0)}) break;`);
+            if (s.post.length) emit(s.post, ind + 1, declared);
+            out.push(`${sp}}`);
+          }
+        }
+      };
+      const mainVars = astAssignedVars(charts.main.body);
+      for (const k of prog.order) {
+        if (k === 'main') continue;
+        const c = charts[k];
+        if (c.kind === 'proc') {
+          const ps = c.params.map(q => q.name).join(', ');
+          const outs = c.params.filter(q => q.mode !== 'in').map(q => q.name);
+          const decl = new Set(c.params.map(q => q.name.toLowerCase()));
+          out.push(`function ${c.name}(${ps}) {`);
+          emit(c.body, 1, decl);
+          if (outs.length === 1) out.push(`  return ${outs[0]};`);
+          else if (outs.length > 1) out.push(`  return [${outs.join(', ')}];`);
+          out.push('}', '');
+        } else {
+          const decl = new Set(mainVars.keys());
+          out.push(`function ${c.name}() {`);
+          emit(c.body, 1, decl);
+          out.push('}', '');
+        }
+      }
+      out.push('// Program utama (main)');
+      emit(charts.main.body, 0, new Set());
+      if (info.hasInput) notes.push(cvL('Catatan Input: fungsi prompt() berjalan di browser (DevTools/HTML). Untuk Node.js, ganti bacaInput() dengan readline.', 'Input note: prompt() works in browsers. In Node.js, replace bacaInput() with readline.'));
+      if (info.hasArr) notes.push(cvL('Catatan Array: di alur?/Raptor indeks array dimulai dari 1, sedangkan di JavaScript dimulai dari 0.', 'Array note: alur?/Raptor arrays are 1-based while JavaScript arrays are 0-based.'));
+      return { code: out.join('\n').trim() + '\n', ext: '.js', notes };
+    }
+    function astConvCpp(prog, fname) {
+      const info = astScan(prog), charts = prog.charts, notes = [];
+      const { types, exprT } = astInferCppTypes(prog);
+      const out = [`// Dikonversi dari alur? (${fname}.txt) ke C++`, '#include <iostream>'];
+      if (info.hasStr) out.push('#include <string>');
+      if (info.hasMath) out.push('#include <cmath>');
+      if (info.hasRand) out.push('#include <cstdlib>');
+      if (info.hasArr) out.push('#include <vector>');
+      out.push('');
+      const ex = (e, prec) => {
+        if (!e) return '';
+        const p = prec || 0;
+        if (e.k === 'num') return String(e.v);
+        if (e.k === 'str') return qStr(e.v);
+        if (e.k === 'var') return CONV_CONST_CPP[e.name.toLowerCase()] || e.name;
+        if (e.k === 'idx') return `${e.name}[${e.idx.map(i => ex(i, 0)).join('][')}]`;
+        if (e.k === 'un') {
+          if (e.op === 'neg') return `-${ex(e.e, 7)}`;
+          if (e.op === 'not') return `!${ex(e.e, 7)}`;
+        }
+        if (e.k === 'bin') {
+          if (e.op === '^') return `std::pow(${ex(e.l, 0)}, ${ex(e.r, 0)})`;
+          if (e.op === '+' && (astIsStrExpr(e.l) || astIsStrExpr(e.r))) {
+            const l = astIsStrExpr(e.l) ? ex(e.l, 5) : `std::to_string(${ex(e.l, 0)})`;
+            const r = astIsStrExpr(e.r) ? ex(e.r, 5) : `std::to_string(${ex(e.r, 0)})`;
+            const s = `${l} + ${r}`;
+            return p > 5 ? `(${s})` : s;
+          }
+          const map = { '=': '==', '==': '==', '!=': '!=', '/=': '!=', and: '&&', or: '||', xor: '!=', mod: '%', rem: '%' };
+          const op = map[e.op] || e.op;
+          const mp = { '||': 1, '&&': 2, '==': 4, '!=': 4, '<': 4, '>': 4, '<=': 4, '>=': 4, '+': 5, '-': 5, '*': 6, '/': 6, '%': 6 }[op] || 5;
+          const l = e.op === 'xor' ? `static_cast<bool>(${ex(e.l, 0)})` : ex(e.l, mp);
+          const r = e.op === 'xor' ? `static_cast<bool>(${ex(e.r, 0)})` : ex(e.r, mp + 1);
+          const s = `${l} ${op} ${r}`;
+          return mp < p ? `(${s})` : s;
+        }
+        if (e.k === 'fn') {
+          const l = e.name.toLowerCase(), a = e.args.map(x => ex(x, 0));
+          if (l === 'length_of') return `${ex(e.args[0], 9)}.size()`;
+          if (l === 'log') return a.length === 2 ? `(std::log(${a[0]}) / std::log(${a[1]}))` : `std::log(${a[0]})`;
+          if (l === 'arctan') return a.length === 2 ? `std::atan2(${a[0]}, ${a[1]})` : `std::atan(${a[0]})`;
+          if (l === 'cot') return `(1.0 / std::tan(${a[0]}))`;
+          if (l === 'random') return '((double)std::rand() / RAND_MAX)';
+          const fn = CONV_FN_CPP[l] || e.name;
+          return `${fn}(${a.join(', ')})`;
+        }
+        return '';
+      };
+      const cppType = t => t === 'string' ? 'std::string' : (t || 'double');
+      const targetStr = t => t.k === 'idx' ? `${t.name}[${t.idx.map(i => ex(i, 0)).join('][')}]` : t.name;
+      const emit = (ss, ind, declared) => {
+        const sp = '  '.repeat(ind);
+        for (const s of ss) {
+          if (s.type === 'assign') {
+            if (s.target.k === 'var' && !declared.has(s.target.name.toLowerCase())) {
+              declared.add(s.target.name.toLowerCase());
+              const t = cppType(types.get(s.target.name.toLowerCase()) || exprT(s.e));
+              out.push(`${sp}${t} ${s.target.name} = ${ex(s.e, 0)};`);
+            } else out.push(`${sp}${targetStr(s.target)} = ${ex(s.e, 0)};`);
+          } else if (s.type === 'input') {
+            if (s.target.k === 'var' && !declared.has(s.target.name.toLowerCase())) {
+              declared.add(s.target.name.toLowerCase());
+              const t = cppType(types.get(s.target.name.toLowerCase()) || 'double');
+              out.push(`${sp}${t} ${s.target.name};`);
+            }
+            if (s.prompt) out.push(`${sp}std::cout << ${ex(s.prompt, 0)} << " ";`);
+            const tv = s.target.k === 'var' ? types.get(s.target.name.toLowerCase()) : 'double';
+            if (tv === 'string') out.push(`${sp}std::getline(std::cin >> std::ws, ${targetStr(s.target)});`);
+            else out.push(`${sp}std::cin >> ${targetStr(s.target)};`);
+          } else if (s.type === 'output') {
+            const parts = astFlattenPlus(s.e).map(p => ex(p, 0));
+            out.push(`${sp}std::cout << ${parts.join(' << ')}${s.noNl ? '' : ' << std::endl'};`);
+          } else if (s.type === 'call') {
+            out.push(`${sp}${s.name}(${s.args.map(x => ex(x, 0)).join(', ')});`);
+          } else if (s.type === 'if') {
+            out.push(`${sp}if (${ex(s.c, 0)}) {`);
+            emit(s.then, ind + 1, declared);
+            if (s.els.length) { out.push(`${sp}} else {`); emit(s.els, ind + 1, declared) }
+            out.push(`${sp}}`);
+          } else if (s.type === 'loop') {
+            out.push(`${sp}while (true) {`);
+            if (s.pre.length) emit(s.pre, ind + 1, declared);
+            out.push(`${sp}  if (${ex(s.exit.c, 0)}) break;`);
+            if (s.post.length) emit(s.post, ind + 1, declared);
+            out.push(`${sp}}`);
+          }
+        }
+      };
+      const mainVars = astAssignedVars(charts.main.body);
+      const hasSubs = prog.order.some(k => k !== 'main' && charts[k].kind === 'sub');
+      if (hasSubs) {
+        for (const [lk, nm] of mainVars) {
+          out.push(`${cppType(types.get(lk) || 'double')} ${nm};`);
+        }
+        out.push('');
+      }
+      for (const k of prog.order) {
+        if (k === 'main') continue;
+        const c = charts[k];
+        if (c.kind === 'proc') {
+          const ps = c.params.map(q => {
+            const t = cppType(types.get(q.name.toLowerCase()) || 'double');
+            return q.mode === 'in' ? `${t} ${q.name}` : `${t}& ${q.name}`;
+          }).join(', ');
+          const decl = new Set(c.params.map(q => q.name.toLowerCase()));
+          out.push(`void ${c.name}(${ps}) {`);
+          emit(c.body, 1, decl);
+          out.push('}', '');
+        } else {
+          const decl = new Set(mainVars.keys());
+          out.push(`void ${c.name}() {`);
+          emit(c.body, 1, decl);
+          out.push('}', '');
+        }
+      }
+      out.push('int main() {');
+      emit(charts.main.body, 1, hasSubs ? new Set(mainVars.keys()) : new Set());
+      out.push('  return 0;');
+      out.push('}');
+      notes.push(cvL('Catatan C++: tipe variabel (int / double / std::string) diperkirakan otomatis dari penggunaan; sesuaikan deklarasi bila diperlukan. Parameter out/inout diterjemahkan menjadi referensi (&).', 'C++ note: variable types (int / double / std::string) are inferred from usage. out/inout parameters use references (&).'));
+      if (info.hasArr) notes.push(cvL('Catatan Array: deklarasikan std::vector sesuai ukuran yang dibutuhkan (alur?/Raptor memakai indeks mulai 1).', 'Array note: declare std::vector with the needed size (alur?/Raptor uses 1-based indexing).'));
+      return { code: out.join('\n').trim() + '\n', ext: '.cpp', notes };
+    }
+    function convHighlight(code, lang) {
+      const kws = {
+        py: new Set(['def', 'return', 'if', 'elif', 'else', 'while', 'for', 'in', 'break', 'continue', 'pass', 'import', 'from', 'and', 'or', 'not', 'True', 'False', 'None', 'try', 'except', 'global']),
+        js: new Set(['function', 'return', 'if', 'else', 'while', 'for', 'break', 'continue', 'let', 'const', 'var', 'true', 'false', 'null', 'new', 'Boolean', 'Number']),
+        cpp: new Set(['if', 'else', 'while', 'for', 'break', 'continue', 'return', 'void', 'true', 'false', 'static_cast', 'using', 'namespace'])
+      }[lang];
+      const types = new Set(['int', 'double', 'float', 'bool', 'char', 'std', 'string', 'vector', 'auto']);
+      const re = lang === 'py'
+        ? /(#.*$)|("(?:\\.|[^"\\])*")|(\b\d+\.?\d*\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)(?=\s*\()|(\b[A-Za-z_][A-Za-z0-9_]*\b)/gm
+        : /(\/\/.*$)|(^\s*#\w+(?:\s*<[^>]+>)?)|("(?:\\.|[^"\\])*")|(\b\d+\.?\d*\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)(?=\s*\()|(\b[A-Za-z_][A-Za-z0-9_]*\b)/gm;
+      let out = '', last = 0, m;
+      while ((m = re.exec(code))) {
+        out += esc(code.slice(last, m.index));
+        const t = m[0];
+        let cls = '';
+        if (lang === 'py') {
+          if (m[1]) cls = 'ck-com';
+          else if (m[2]) cls = 'ck-str';
+          else if (m[3]) cls = 'ck-num';
+          else if (m[4]) cls = kws.has(t) ? 'ck-kw' : 'ck-fn';
+          else if (m[5]) cls = kws.has(t) ? 'ck-kw' : '';
+        } else {
+          if (m[1]) cls = 'ck-com';
+          else if (m[2]) cls = 'ck-pp';
+          else if (m[3]) cls = 'ck-str';
+          else if (m[4]) cls = 'ck-num';
+          else if (m[5]) cls = kws.has(t) ? 'ck-kw' : 'ck-fn';
+          else if (m[6]) cls = kws.has(t) ? 'ck-kw' : (lang === 'cpp' && types.has(t) ? 'ck-type' : '');
+        }
+        out += cls ? `<span class="${cls}">${esc(t)}</span>` : esc(t);
+        last = re.lastIndex;
+      }
+      return out + esc(code.slice(last));
+    }
+    let convLang = 'py', convLast = { code: '', ext: '.py' };
+    function renderConv() {
+      const pre = document.getElementById('convCode');
+      const err = document.getElementById('convErr');
+      const nt = document.getElementById('convNote');
+      const cp = document.getElementById('convCopy');
+      const dl = document.getElementById('convDl');
+      document.querySelectorAll('#convTabs button').forEach(b => {
+        const on = b.dataset.l === convLang;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      document.getElementById('convTitle').textContent = T('Konversi Kode');
+      document.getElementById('convClose').textContent = T('Tutup');
+      document.getElementById('convInfo').textContent = T('Tampilan hanya-baca · diterjemahkan dari AST alur?');
+      cp.textContent = T('Salin Kode');
+      dl.textContent = T('Unduh');
+      let prog;
+      try { prog = parseProgram($ta.value) }
+      catch (e) {
+        if (!(e instanceof AlurError)) throw e;
+        pre.hidden = true; err.hidden = false; nt.hidden = true;
+        err.textContent = tr(`Tidak bisa mengonversi — Baris ${e.line}: ${e.message}`);
+        cp.disabled = true; dl.disabled = true;
+        return;
+      }
+      cp.disabled = false; dl.disabled = false;
+      err.hidden = true; pre.hidden = false;
+      const fn = cleanName($fname.value);
+      const res = convLang === 'js' ? astConvJS(prog, fn) : convLang === 'cpp' ? astConvCpp(prog, fn) : astConvPython(prog, fn);
+      convLast = res;
+      pre.innerHTML = convHighlight(res.code, convLang);
+      if (res.notes.length) { nt.hidden = false; nt.textContent = res.notes.join(' ') } else nt.hidden = true;
+    }
+    function openConv(lang) {
+      if (lang) convLang = lang;
+      const d = document.getElementById('convDlg'); if (!d) return;
+      renderConv();
+      if (!d.open) d.showModal();
+    }
+    function initConv() {
+      const btn = document.getElementById('convBtn');
+      const d = document.getElementById('convDlg');
+      if (!d) return;
+      if (btn) btn.addEventListener('click', () => openConv());
+      document.getElementById('convClose').addEventListener('click', () => d.close());
+      document.getElementById('convTabs').addEventListener('click', e => {
+        const b = e.target.closest('button[data-l]'); if (!b) return;
+        convLang = b.dataset.l; renderConv();
+      });
+      document.getElementById('convCopy').addEventListener('click', async () => {
+        let ok = false;
+        try { await navigator.clipboard.writeText(convLast.code); ok = true }
+        catch (e) {
+          try { const x = document.createElement('textarea'); x.value = convLast.code; x.style.cssText = 'position:fixed;opacity:0;left:-999px'; document.body.appendChild(x); x.select(); ok = document.execCommand('copy'); x.remove() } catch (_) { }
+        }
+        const b = document.getElementById('convCopy');
+        b.textContent = ok ? (LANG === 'en' ? 'Copied!' : 'Disalin!') : (LANG === 'en' ? 'Failed' : 'Gagal');
+        setTimeout(() => { b.textContent = T('Salin Kode') }, 1500);
+      });
+      document.getElementById('convDl').addEventListener('click', () => {
+        offerDownload(cleanName($fname.value) + convLast.ext, convLast.code, note);
+      });
+    }
+
     function init() {
       const EMB = document.getElementById('alurEmbed');
       if (EMB) { try { PLAY = JSON.parse(EMB.textContent); if (PLAY.lang) LANG = PLAY.lang; document.body.classList.add('player') } catch (e) { PLAY = null } }
@@ -7148,12 +9155,12 @@ output? "Jumlah lingkaran: " + jumlah
           insertText('\n' + ind + (open ? '  ' : ''))
         }
       });
-      $ex.addEventListener('change', () => { const k = $ex.value; if (!k) return; $ex.value = ''; const X = exSrc(k); setDoc(X.c); $fname.value = X.f; saveName(); if (X.files) { for (const n in X.files) if (!FS.get(n)) FS.put(n, X.files[n]); renderFiles(); showSideTab('files') } curTab = 'main'; reparse(); cClear(); renderVars(null); setStatus('idle') });
+      $ex.addEventListener('change', () => { if (COLLAB.ro) { $ex.value = ''; note('Mode hanya-baca aktif. Salin ke lokal untuk membuka contoh.'); return } const k = $ex.value; if (!k) return; $ex.value = ''; const X = exSrc(k); setDoc(X.c); $fname.value = X.f; saveName(); if (X.files) { for (const n in X.files) if (!FS.get(n)) FS.put(n, X.files[n]); renderFiles(); showSideTab('files') } curTab = 'main'; reparse(); cClear(); renderVars(null); setStatus('idle') });
       $fname.addEventListener('input', saveName);
       $fname.addEventListener('blur', () => { $fname.value = cleanName($fname.value); saveName() });
       $fname.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $ta.focus() } });
       document.getElementById('save').addEventListener('click', saveFile);
-      document.getElementById('open').addEventListener('click', () => { if (interp) note('Hentikan program dulu sebelum membuka file.'); else $file.click() });
+      document.getElementById('open').addEventListener('click', () => { if (COLLAB.ro) note('Mode hanya-baca aktif. Salin ke lokal untuk membuka file.'); else if (interp) note('Hentikan program dulu sebelum membuka file.'); else $file.click() });
       $file.addEventListener('change', () => { const f = $file.files && $file.files[0]; if (f) loadFile(f); $file.value = '' });
       const $ed = document.querySelector('.ed');
       $ed.addEventListener('dragover', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); $ed.classList.add('drop') } });
@@ -7185,9 +9192,11 @@ output? "Jumlah lingkaran: " + jumlah
           if (document.activeElement === $ta) { const v = $ta.value, p = $ta.selectionStart; w = v.slice(0, p).match(/[A-Za-z_]*$/)[0] + v.slice(p).match(/^[A-Za-z_]*/)[0] }
           openRef(w); return
         }
+        if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); frOpenBar(false); return }
+        if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'h' || e.key === 'H')) { e.preventDefault(); frOpenBar(true); return }
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); tidyCode(); return }
         if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 's' || e.key === 'S')) { e.preventDefault(); saveFile(); return }
-        if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'o' || e.key === 'O')) { e.preventDefault(); if (interp) note('Hentikan program dulu sebelum membuka file.'); else $file.click(); return }
+        if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'o' || e.key === 'O')) { e.preventDefault(); if (COLLAB.ro) note('Mode hanya-baca aktif. Salin ke lokal untuk membuka file.'); else if (interp) note('Hentikan program dulu sebelum membuka file.'); else $file.click(); return }
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); if (interp) resumeRun(); else start(false); return }
         if (e.key === 'F10') { e.preventDefault(); stepOnce(); return }
         if (!interp || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -7241,7 +9250,7 @@ output? "Jumlah lingkaran: " + jumlah
       });
       gh.addEventListener('pointerup', () => { drag = null });
 
-      initFiles(); applyLang(); renderHL(); reparse(); renderVars(null); setStatus('idle'); showStat(); sendHit();
+      initFiles(); initFind(); initConv(); applyLang(); renderHL(); reparse(); renderVars(null); setStatus('idle'); showStat(); sendHit();
       if (typeof collabInitUi === 'function') collabInitUi();
       if (COLLAB.room && typeof collabBoot === 'function') collabBoot();
       if (PLAY) buildPlayer();
