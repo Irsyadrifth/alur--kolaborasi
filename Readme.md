@@ -8,22 +8,22 @@
 ![Version](https://img.shields.io/badge/version-4.5%20Extended-blue?style=flat-square)
 ![Tech](https://img.shields.io/badge/built%20with-HTML%20%7C%20CSS%20%7C%20JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Realtime](https://img.shields.io/badge/collab-Yjs%20%2B%20Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
-![Attribution](https://img.shields.io/badge/source-developed%20with%20permission-orange?style=flat-square)
+![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-orange?style=flat-square)
 
-[🚀 Fitur Utama](#-fitur-baru--pengembangan) • [📂 Detail Fitur](#-detail-fitur-klik-untuk-membuka) • [⌨️ Pintasan](#️-pintasan-keyboard) • [🙏 Atribusi](#-atribusi--izin-pengembangan)
+[🚀 Fitur Utama](#-fitur-baru--pengembangan) • [📂 Detail Fitur](#-detail-fitur-klik-untuk-membuka) • [⌨️ Pintasan](#️-pintasan-keyboard) • [🙏 Atribusi & Lisensi](#-atribusi--lisensi)
 
 </div>
 
 ---
 
 > [!NOTE]
-> **Atribusi Proyek:** Aplikasi web ini merupakan **pengembangan lanjutan (fork/modifikasi)** dari karya asli **alur?** milik **[Nama Dosen / Pengembang Asli]**. Seluruh pengembangan dan modifikasi fitur tambahan pada repositori ini dilakukan **dengan izin langsung dari pembuat asli** untuk keperluan pembelajaran dan eksplorasi fitur.
+> **Atribusi & Lisensi:** Proyek ini adalah pengembangan/modifikasi **non-komersial** dari **alur? v4.5** karya **Mohamad Irwan Afandi** (Dosen Sistem Informasi, UPN "Veteran" Jawa Timur), yang dirilis di bawah lisensi [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0).
 
 ---
 
 ## 🖼️ Pratinjau Antarmuka
 
-<!-- Ganti baris di bawah dengan screenshot/GIF hasilmu sendiri, contoh: ![Preview](assets/preview.png) -->
+<!-- Ganti path di bawah dengan screenshot/GIF hasilmu sendiri -->
 > *💡 Tips: Taruh screenshot tampilan **Editor + Flowchart** (misalnya saat pakai tema Dracula/Catppuccin) atau GIF saat **Live Cursor** bergerak di sini agar README makin hidup!*
 
 ---
@@ -110,8 +110,11 @@ Repositori ini mempertahankan seluruh inti **alur?** (editor + *syntax highlight
 
 ---
 
-## 🙏 Atribusi & Izin Pengembangan
+## 🙏 Atribusi & Lisensi
 
-- **Karya Asli:** **alur?** oleh **[Nama Dosen]** *(tambahkan tautan asli jika tersedia)*
+- **Karya Asli:** `alur? v4.5` — Copyright © 2026 **Mohamad Irwan Afandi** (Dosen Sistem Informasi, UPN "Veteran" Jawa Timur).
+  - `alur?` adalah proyek pribadi dan bukan produk resmi universitas.
+  - Terinspirasi oleh **RAPTOR** (Martin C. Carlisle, Terry A. Wilson, Jeffrey W. Humphries, dan Steven M. Hadfield — US Air Force Academy). Tidak mengandung kode RAPTOR dan tidak berafiliasi dengannya.
 - **Pengembangan Lanjutan (Fitur Tambahan & UI/UX):** **Irsyad Rif'atulloh Fatah**
-- **Status Izin:** Modifikasi dan pengembangan ini dilakukan atas izin dari pembuat asli untuk tujuan edukasi dan pengembangan pribadi. Segala kredit atas konsep inti, *parser*, *runtime*, dan arsitektur dasar tetap milik pencipta asli.
+- **Lisensi:** Proyek ini berada di bawah **[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)**. Bebas digunakan dan dimodifikasi untuk keperluan belajar, mengajar, penggunaan pribadi, dan institusi pendidikan/riset publik/pemerintah. Penggunaan komersial memerlukan izin tertulis dari pembuat asli (`andy_afandi@yahoo.com`).
+- *(Lihat file `LICENSE` dan `NOTICE` di repositori ini untuk informasi lengkap. Catatan: `alur?` v3.0 dan sebelumnya dirilis di bawah Apache License 2.0).*
