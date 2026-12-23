@@ -21,13 +21,6 @@
 
 ---
 
-## 🖼️ Pratinjau Antarmuka
-
-<!-- Ganti path di bawah dengan screenshot/GIF hasilmu sendiri -->
-> *💡 Tips: Taruh screenshot tampilan **Editor + Flowchart** (misalnya saat pakai tema Dracula/Catppuccin) atau GIF saat **Live Cursor** bergerak di sini agar README makin hidup!*
-
----
-
 ## ✨ Fitur Baru & Pengembangan
 
 Repositori ini mempertahankan seluruh inti **alur?** (editor + *syntax highlighting*, *flowchart drag-and-drop*, mode dwi-bahasa ID/EN, manajemen berkas virtual, ekspor HTML/PDF, dan dukungan grafik/suara/game), lalu menambahkan fitur-fitur berikut:
@@ -117,4 +110,3 @@ Repositori ini mempertahankan seluruh inti **alur?** (editor + *syntax highlight
   - Terinspirasi oleh **RAPTOR** (Martin C. Carlisle, Terry A. Wilson, Jeffrey W. Humphries, dan Steven M. Hadfield — US Air Force Academy). Tidak mengandung kode RAPTOR dan tidak berafiliasi dengannya.
 - **Pengembangan Lanjutan (Fitur Tambahan & UI/UX):** **Irsyad Rif'atulloh Fatah**
 - **Lisensi:** Proyek ini berada di bawah **[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)**. Bebas digunakan dan dimodifikasi untuk keperluan belajar, mengajar, penggunaan pribadi, dan institusi pendidikan/riset publik/pemerintah. Penggunaan komersial memerlukan izin tertulis dari pembuat asli (`andy_afandi@yahoo.com`).
-- *(Lihat file `LICENSE` dan `NOTICE` di repositori ini untuk informasi lengkap. Catatan: `alur?` v3.0 dan sebelumnya dirilis di bawah Apache License 2.0).*
