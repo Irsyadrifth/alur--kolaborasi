@@ -2823,14 +2823,396 @@
       font-weight: 600
     }
 
+    /* ===== Fitur pelajar: tab HP, undo/redo, autosave, IntelliSense, error ramah, ekspor diagram ===== */
+    .mtabs {
+      display: none
+    }
+
+    .ubtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      padding: 0 !important;
+      flex: none
+    }
+
+    .ubtn svg {
+      width: 15px;
+      height: 15px
+    }
+
+    body.player .ubtn {
+      display: none !important
+    }
+
+    .fstat.ok {
+      color: var(--k-proc)
+    }
+
+    .ferr {
+      cursor: pointer
+    }
+
+    .ferr .fe-t {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--err);
+      line-height: 1.4
+    }
+
+    .ferr .fe-i {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      margin-top: 1px
+    }
+
+    .ferr .fe-m {
+      margin-top: 3px;
+      color: var(--ink);
+      font-weight: 400;
+      line-height: 1.45;
+      overflow-wrap: anywhere
+    }
+
+    .ferr .fe-h {
+      margin-top: 3px;
+      color: var(--ink2);
+      line-height: 1.45
+    }
+
+    .ferr .fe-h b {
+      color: var(--ink);
+      font-weight: 600
+    }
+
+    .ferr .fe-go {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--ink2)
+    }
+
+    .ac {
+      min-width: 240px;
+      max-width: min(440px, 96%)
+    }
+
+    .ac-k {
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 56%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: right
+    }
+
+    .ac-f {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+      padding: 4px 8px 2px;
+      border-top: 1px solid var(--rule);
+      font: 11px "IBM Plex Sans", system-ui, sans-serif;
+      color: var(--ink2);
+      white-space: nowrap;
+      overflow: hidden
+    }
+
+    .ac-f .ac-d {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .ac-f .ac-h {
+      flex: none;
+      margin-left: auto;
+      opacity: .72
+    }
+
+    /* dialog ekspor diagram */
+    #fexpDlg {
+      width: min(560px, calc(100% - 24px))
+    }
+
+    #fexpDlg [hidden] {
+      display: none !important
+    }
+
+    .fe-body {
+      padding: 14px 22px 4px;
+      display: grid;
+      gap: 12px;
+      overflow: auto;
+      flex: 1;
+      min-height: 0
+    }
+
+    .fe-prev {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+      max-height: 240px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background-color: var(--paper);
+      background-image: linear-gradient(45deg, color-mix(in srgb, var(--ink2) 12%, transparent) 25%, transparent 25%, transparent 75%, color-mix(in srgb, var(--ink2) 12%, transparent) 75%), linear-gradient(45deg, color-mix(in srgb, var(--ink2) 12%, transparent) 25%, transparent 25%, transparent 75%, color-mix(in srgb, var(--ink2) 12%, transparent) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px
+    }
+
+    .fe-prev img {
+      display: block;
+      max-width: 100%;
+      max-height: 236px;
+      object-fit: contain
+    }
+
+    .fe-prev span {
+      font-size: 12.5px;
+      color: var(--ink2);
+      padding: 12px
+    }
+
+    .fe-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      font-size: 13px;
+      color: var(--ink2)
+    }
+
+    .fe-row b {
+      color: var(--ink);
+      font-weight: 600
+    }
+
+    .fe-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      color: var(--ink);
+      cursor: pointer;
+      flex-wrap: wrap
+    }
+
+    .fe-dim {
+      font-size: 12px;
+      color: var(--ink2);
+      font-family: "IBM Plex Mono", ui-monospace, monospace
+    }
+
+    .fe-seg {
+      display: inline-flex;
+      gap: 2px;
+      padding: 2px;
+      border: 1px solid var(--rule);
+      border-radius: 7px;
+      background: var(--paper)
+    }
+
+    .fe-seg button {
+      height: 30px;
+      padding: 0 12px;
+      border-color: transparent;
+      background: none;
+      font-size: 12.5px
+    }
+
+    .fe-seg button[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--panel)
+    }
+
+    .fe-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px
+    }
+
+    .fe-checks input {
+      accent-color: var(--k-loop)
+    }
+
+    .fe-note {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink2)
+    }
+
+    .fe-status {
+      margin: 0;
+      min-height: 1.2em;
+      font-size: 12.5px;
+      color: var(--ink)
+    }
+
+    .fe-status.err {
+      color: var(--err)
+    }
+
+    #fexpDlg .pact {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 8px 22px 18px
+    }
+
+    @media (max-width:520px) {
+      .ac-f .ac-h {
+        display: none
+      }
+
+      .fe-body {
+        padding: 12px 14px 4px
+      }
+
+      #fexpDlg .pact {
+        padding: 8px 14px 14px
+      }
+
+      .fe-prev {
+        min-height: 110px
+      }
+    }
+
     @media (max-width:980px) {
+      html,
       body {
-        overflow: auto;
-        height: auto;
-        min-height: 100%
+        height: 100%
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0
+      }
+
+      header.top {
+        flex: none;
+        padding: 8px 10px;
+        gap: 8px 10px
+      }
+
+      .brand {
+        margin-right: 0;
+        flex: 1 1 auto;
+        min-width: 0
+      }
+
+      .brand .copy {
+        display: none
+      }
+
+      .tools {
+        flex: 1 1 100%;
+        flex-wrap: nowrap;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none
+      }
+
+      .tools::-webkit-scrollbar {
+        display: none
+      }
+
+      .tools > * {
+        flex: none
+      }
+
+      .tools .speed {
+        display: none
+      }
+
+      .tools button {
+        padding: 0 10px
+      }
+
+      .status {
+        min-width: 0;
+        margin-left: 2px
+      }
+
+      .mtabs {
+        display: flex;
+        flex: none;
+        gap: 4px;
+        padding: 6px 8px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--rule);
+        position: relative;
+        z-index: 20
+      }
+
+      .mtabs button {
+        flex: 1 1 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 36px;
+        padding: 0 8px;
+        border-color: transparent;
+        border-radius: 7px;
+        background: var(--paper);
+        color: var(--ink2);
+        font-size: 13px
+      }
+
+      .mtabs button svg {
+        width: 15px;
+        height: 15px;
+        flex: none
+      }
+
+      .mtabs button[aria-selected="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--panel);
+        font-weight: 600
+      }
+
+      body.player .mtabs {
+        display: none !important
       }
 
       .grid {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        height: auto;
+        overflow: hidden
+      }
+
+      .grid > .pane,
+      .grid > .side {
+        display: none;
+        height: auto !important;
+        flex: 1 1 auto;
+        min-height: 0;
+        border-right: 0;
+        border-bottom: 0
+      }
+
+      body:not(.player) .grid[data-mtab="code"] > .editor-pane,
+      body:not(.player) .grid[data-mtab="flow"] > .flow-pane,
+      body:not(.player) .grid[data-mtab="out"] > .side {
         display: flex;
         flex-direction: column
       }
@@ -2839,34 +3221,62 @@
         display: none
       }
 
-      .pane {
-        border-right: 0;
-        border-bottom: 1px solid var(--rule)
-      }
-
-      .editor-pane {
-        height: 52vh
-      }
-
+      .editor-pane,
       .flow-pane {
-        height: 64vh
+        height: auto;
+        min-height: 0
       }
 
       .side {
         display: flex;
-        flex-direction: column
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0
       }
 
       .con-pane {
-        height: 34vh
+        height: auto !important;
+        flex: 1.15 1 0;
+        min-height: 0
       }
 
       .var-pane {
-        height: 44vh
+        height: auto !important;
+        flex: .85 1 0;
+        min-height: 0
       }
 
       .tag {
         display: none
+      }
+
+      .editor-pane .pane-h {
+        gap: 6px;
+        padding: 0 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none
+      }
+
+      .editor-pane .pane-h::-webkit-scrollbar {
+        display: none
+      }
+
+      .editor-pane .pane-h .r {
+        flex: none
+      }
+
+      .editor-pane .pane-h .r > button {
+        flex: none
+      }
+
+      .flow-pane .fh {
+        gap: 4px
+      }
+
+      .zoom {
+        right: 10px;
+        bottom: 10px
       }
 
       .gw {
@@ -4034,6 +4444,20 @@
         <option value="game">Game: tangkap bola (keyboard)</option>
         <option value="mouse">Grafik: klik mouse</option>
       </select>
+      <button id="undoBtn" class="ubtn" type="button" title="Batalkan (Ctrl+Z)" aria-label="Batalkan (Ctrl+Z)"
+        data-i18ntitle="Batalkan (Ctrl+Z)" data-i18narialabel="Batalkan (Ctrl+Z)" disabled><svg viewBox="0 0 16 16"
+          fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true">
+          <path d="M5.5 3.5 2.5 6.5l3 3"></path>
+          <path d="M2.8 6.5h6.4a3.8 3.8 0 0 1 0 7.6H6.5"></path>
+        </svg></button>
+      <button id="redoBtn" class="ubtn" type="button" title="Ulangi (Ctrl+Y)" aria-label="Ulangi (Ctrl+Y)"
+        data-i18ntitle="Ulangi (Ctrl+Y)" data-i18narialabel="Ulangi (Ctrl+Y)" disabled><svg viewBox="0 0 16 16"
+          fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true">
+          <path d="M10.5 3.5l3 3-3 3"></path>
+          <path d="M13.2 6.5H6.8a3.8 3.8 0 0 0 0 7.6h2.7"></path>
+        </svg></button>
       <button id="run" class="primary" title="Ctrl+Enter" data-i18ntitle="Ctrl+Enter">Jalankan</button>
       <button id="pause" disabled="disabled">Jeda</button>
       <button id="step" title="F10" data-i18ntitle="F10">Langkah</button>
@@ -4059,8 +4483,29 @@
     </div>
   </header>
 
-  <main class="grid">
-    <section class="pane editor-pane">
+  <nav class="mtabs" id="mtabs" role="tablist" aria-label="Panel tampilan" data-i18narialabel="Panel tampilan">
+    <button type="button" role="tab" id="mtCode" data-mt="code" aria-controls="paneCode" aria-selected="true" tabindex="0"
+      class="on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4M9 3 7 13"></path>
+      </svg><span>Kode</span></button>
+    <button type="button" role="tab" id="mtFlow" data-mt="flow" aria-controls="paneFlow" aria-selected="false"
+      tabindex="-1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <rect x="1.8" y="1.8" width="5" height="3.2" rx="1"></rect>
+        <rect x="9.2" y="11" width="5" height="3.2" rx="1"></rect>
+        <path d="M4.3 5v3.4h7.4V11M11.7 8.4V6.8H4.3"></path>
+      </svg><span>Diagram</span></button>
+    <button type="button" role="tab" id="mtOut" data-mt="out" aria-controls="paneOut" aria-selected="false"
+      tabindex="-1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <rect x="1.8" y="2.2" width="12.4" height="11.6" rx="2"></rect>
+        <path d="M4.5 6l2 1.7-2 1.7M8.5 10h3"></path>
+      </svg><span>Output</span></button>
+  </nav>
+
+  <main class="grid" data-mtab="code">
+    <section class="pane editor-pane" id="paneCode" role="tabpanel" aria-labelledby="mtCode">
       <div class="pane-h"><b>Kode</b><input id="fname" class="fname" value="faktorial" aria-label="Nama file program"
           spellcheck="false" autocomplete="off" data-i18narialabel="Nama file program"><span
           class="fext">.txt</span><span id="fstat" class="fstat" aria-live="polite"></span><span class="r"
@@ -4200,13 +4645,18 @@ output? n + "! = " + hasil
       title="Seret untuk mengubah lebar Kode dan Diagram (klik dua kali untuk mengatur ulang)"
       data-i18ntitle="Seret untuk mengubah lebar Kode dan Diagram (klik dua kali untuk mengatur ulang)"></div>
 
-    <section class="pane flow-pane">
+    <section class="pane flow-pane" id="paneFlow" role="tabpanel" aria-labelledby="mtFlow">
       <div class="pane-h fh">
         <div class="tabs" id="tabs" role="tablist" aria-label="Bagan"><button data-k="main" role="tab"
             aria-selected="true" class="on" title="Program utama">main</button></div><select id="chartSel"
           aria-label="Pilih bagan" title="Pilih bagan" hidden="">
           <option value="main" selected="selected">main</option>
-        </select><button class="maxbtn" id="printBtn" title="Cetak atau simpan PDF" aria-label="Cetak atau simpan PDF"
+        </select><button class="maxbtn" id="flowExp" type="button" title="Ekspor diagram (SVG / PNG)"
+          aria-label="Ekspor diagram (SVG / PNG)" data-i18ntitle="Ekspor diagram (SVG / PNG)"
+          data-i18narialabel="Ekspor diagram (SVG / PNG)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 1.8v8.2M5 7.2l3 3 3-3M2.5 11.2v2.2h11v-2.2"></path>
+          </svg></button><button class="maxbtn" id="printBtn" title="Cetak atau simpan PDF" aria-label="Cetak atau simpan PDF"
           data-i18ntitle="Cetak atau simpan PDF" data-i18narialabel="Cetak atau simpan PDF"><svg viewBox="0 0 16 16"
             fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path d="M4 6V1.5h8V6M4 12H2.5V6.5h11V12H12M4.5 9.5h7v5h-7z"></path>
@@ -4319,7 +4769,7 @@ output? n + "! = " + hasil
       </div>
     </section>
 
-    <section class="side">
+    <section class="side" id="paneOut" role="tabpanel" aria-labelledby="mtOut">
       <div class="pane con-pane">
         <div class="pane-h"><b>Konsol</b><button class="r" id="clr">Bersihkan</button></div>
         <div class="con" id="con"></div>
@@ -4706,6 +5156,41 @@ output? n + "! = " + hasil
       </section>
 
       <p class="ap-foot">Pintasan: Ctrl + + / Ctrl + − untuk ukuran font editor, Ctrl + 0 untuk mengatur ulang. Semua pengaturan tersimpan di browser ini.</p>
+    </div>
+  </dialog>
+
+  <dialog id="fexpDlg" aria-labelledby="feTitle">
+    <div class="dlg-h">
+      <h2 id="feTitle">Ekspor diagram</h2>
+      <button id="feX" type="button">Tutup</button>
+    </div>
+    <div class="fe-body">
+      <div class="fe-prev" id="fePrev"><span>Menyiapkan pratinjau…</span></div>
+      <div class="fe-row"><span>Bagan: <b id="feChart">main</b></span><span>Ukuran: <b id="feSize">—</b></span></div>
+      <div class="fe-row" role="group" aria-label="Format berkas" data-i18narialabel="Format berkas">
+        <span>Format:</span>
+        <div class="fe-seg" id="feFmt">
+          <button type="button" data-f="svg" aria-pressed="true">SVG (vektor)</button>
+          <button type="button" data-f="png" aria-pressed="false">PNG (gambar)</button>
+        </div>
+      </div>
+      <label class="fe-opt" id="feScaleRow" hidden="">Skala PNG
+        <select id="feScale" aria-label="Skala PNG" data-i18narialabel="Skala PNG">
+          <option value="2">2× (resolusi tinggi)</option>
+          <option value="3" selected="">3× (sangat tajam)</option>
+          <option value="4">4× (maksimal)</option>
+        </select>
+        <span id="fePx" class="fe-dim"></span>
+      </label>
+      <div class="fe-checks">
+        <label class="fe-opt"><input type="checkbox" id="feWhite"> Latar belakang putih</label>
+      </div>
+      <p class="fe-note">SVG cocok untuk laporan Word/LaTeX dan tetap tajam di semua ukuran. PNG resolusi tinggi cocok untuk slide presentasi, dengan latar transparan atau putih.</p>
+      <p class="fe-status" id="feStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="pact">
+      <button type="button" id="feCancel">Batal</button>
+      <button type="button" id="feGo" class="primary">Unduh</button>
     </div>
   </dialog>
 
@@ -5563,7 +6048,155 @@ output? n + "! = " + hasil
       'Program ini milik pembuatnya dan boleh dibagikan untuk tujuan non-komersial. Mesin alur? v4.5 © 2026 Mohamad Irwan Afandi, lisensi PolyForm Noncommercial 1.0.0.': 'This program belongs to its creator and may be shared for non-commercial purposes. alur? v4.5 engine © 2026 Mohamad Irwan Afandi, PolyForm Noncommercial 1.0.0 license.',
       'Tidak diketahui': 'Unknown', 'Jaringan Tor': 'Tor network', 'Belum ada data.': 'No data yet.', 'kota dari {n} negara': 'cities from {n} countries', 'negara': 'countries',
       '{v} pengunjung, {h} kunjungan': '{v} visitors, {h} visits',
-      'Tidak ada yang cocok. Coba kata lain, misalnya "garis", "acak", atau "tombol".': 'No match. Try another word, for example "line", "random", or "key".'
+      'Tidak ada yang cocok. Coba kata lain, misalnya "garis", "acak", atau "tombol".': 'No match. Try another word, for example "line", "random", or "key".',
+      // fitur pelajar: tab HP, undo/redo, autosave, IntelliSense, error ramah, ekspor diagram
+      'Batalkan (Ctrl+Z)': 'Undo (Ctrl+Z)', 'Ulangi (Ctrl+Y)': 'Redo (Ctrl+Y)', 'Panel tampilan': 'View panels', 'Diagram': 'Diagram', 'Output': 'Output', 'Batal': 'Cancel',
+      'tersimpan otomatis': 'autosaved', 'simpan otomatis gagal': 'autosave failed',
+      'Kode tersimpan otomatis di browser ini. Gunakan Simpan untuk mengunduh berkas.': 'Code is autosaved in this browser. Use Save to download the file.',
+      'Penyimpanan browser tidak tersedia atau penuh. Gunakan Simpan untuk mengunduh kode.': 'Browser storage is unavailable or full. Use Save to download the code.',
+      'Kode terakhir dipulihkan dari simpanan otomatis.': 'Your last code was restored from the autosave.',
+      'Tidak ada lagi yang bisa dibatalkan.': 'Nothing more to undo.', 'Tidak ada lagi yang bisa diulangi.': 'Nothing more to redo.',
+      'Dibatalkan. Ctrl+Y untuk mengulangi.': 'Undone. Ctrl+Y to redo.', 'Diulangi. Ctrl+Z untuk membatalkan.': 'Redone. Ctrl+Z to undo.',
+      'Hentikan program dulu untuk memakai undo/redo.': 'Stop the program first to use undo/redo.',
+      '↑↓ pilih · Tab/Enter terima · Esc tutup': '↑↓ select · Tab/Enter accept · Esc close',
+      'kata kunci': 'keyword', 'potongan kode': 'snippet', 'sub': 'subchart',
+      'tanpa ganti baris': 'without a new line', 'jendela grafik': 'graphics window', 'baca file': 'read file', 'tulis file': 'write file', 'x <- nilai': 'x <- value',
+      'if? kondisi … else? … end?': 'if? condition … else? … end?', 'pasangan if?': 'pairs with if?', 'menutup blok': 'closes a block', 'syarat berhenti loop?': 'loop? stop condition',
+      'proc? Nama(in x, out y) … end?': 'proc? Name(in x, out y) … end?', 'sub? Nama … end?': 'sub? Name … end?',
+      'input? "…" -> x': 'input? "…" -> x', 'output? x': 'output? x', 'call? Nama(...)': 'call? Name(...)', 'loop? exit? … end?': 'loop? exit? … end?',
+      'Kurung tutup ] belum ditutup': 'Closing bracket ] is missing',
+      'Periksa kurung siku [ ] pada indeks array di baris ini, lalu tambahkan ] yang kurang.': 'Check the square brackets [ ] on the array index on this line, then add the missing ].',
+      'Itu nama fungsi bawaan. Pilih nama lain untuk proc? atau sub?.': 'That is a built-in function name. Choose another name for proc? or sub?.',
+      'Tulis teks prompt sebelum "->", atau hapus "->".': 'Write the prompt text before "->", or remove "->".',
+      'Panggil {x} dengan jumlah argumen yang sesuai di dalam kurung.': 'Call {x} with the right number of arguments inside the parentheses.',
+      'Pakai {x} di dalam ekspresi, misalnya hasil <- {x}(...). Fungsi tidak dipanggil dengan call?.': 'Use {x} inside an expression, for example result <- {x}(...). Functions are not called with call?.',
+      'Tambahkan pemeriksaan exit? End_Of_Input di dalam loop? sebelum input?, atau periksa jumlah baris filenya.': 'Add an exit? End_Of_Input check inside loop? before input?, or check the number of lines in the file.',
+      // dialog ekspor diagram
+      'Ekspor diagram': 'Export diagram', 'Ekspor diagram (SVG / PNG)': 'Export diagram (SVG / PNG)', 'Menyiapkan pratinjau…': 'Preparing preview…',
+      'Bagan:': 'Chart:', 'Ukuran:': 'Size:', 'Format:': 'Format:', 'Format berkas': 'File format',
+      'SVG (vektor)': 'SVG (vector)', 'PNG (gambar)': 'PNG (image)', 'Skala PNG': 'PNG scale',
+      '2× (resolusi tinggi)': '2× (high resolution)', '3× (sangat tajam)': '3× (extra sharp)', '4× (maksimal)': '4× (maximum)',
+      'Latar belakang putih': 'White background',
+      'SVG cocok untuk laporan Word/LaTeX dan tetap tajam di semua ukuran. PNG resolusi tinggi cocok untuk slide presentasi, dengan latar transparan atau putih.': 'SVG is great for Word/LaTeX reports and stays sharp at any size. High-resolution PNG is great for presentation slides, with a transparent or white background.',
+      'Gagal membuat gambar. Coba lagi.': 'Could not create the image. Try again.', 'Menyiapkan PNG…': 'Preparing PNG…',
+      'Kode masih ada kesalahan. Perbaiki dulu supaya diagram yang diekspor sesuai dengan kode.': 'The code still has an error. Fix it first so the exported diagram matches the code.',
+      'Bagan ini terlalu besar untuk PNG pada skala itu. Coba skala lebih kecil.': 'This chart is too large for a PNG at that scale. Try a smaller scale.',
+      'Ekspor bagan ini sebagai gambar SVG atau PNG resolusi tinggi.': 'Export this chart as an SVG image or a high-resolution PNG.',
+      // pesan error ramah
+      'Saran:': 'Suggestion:', 'Klik di sini untuk menuju baris yang bermasalah.': 'Click here to jump to the problem line.',
+      'Blok {kw}? di baris {n} belum ditutup end?': 'The {kw}? block on line {n} is not closed with end?',
+      'Tambahkan end? setelah perintah terakhir di dalam blok {kw}? itu, sejajar dengan {kw}? di baris {n}.': 'Add end? after the last statement inside that {kw}? block, lined up with {kw}? on line {n}.',
+      'Blok {kw}? {name} belum ditutup end?': 'The {kw}? {name} block is not closed with end?',
+      'Tambahkan end? di akhir blok {kw}? {name} (mulai baris {n}), sejajar dengan {kw}?-nya.': 'Add end? at the end of the {kw}? {name} block (starting on line {n}), lined up with its {kw}?.',
+      'Tanda kutip " belum ditutup': 'Quotation mark " is not closed',
+      'Setiap teks harus diapit dua tanda kutip dalam satu baris, misalnya "Halo". Periksa tanda kutip yang berlebih atau yang terlewat.': 'Every text must be wrapped in two double quotes on one line, for example "Hello". Check for a missing or extra quote.',
+      'Kurung tutup ) belum ditutup': 'Closing parenthesis ) is missing',
+      'Hitung lagi kurung buka dan tutup pada baris ini, lalu tambahkan ) yang kurang.': 'Recount the opening and closing parentheses on this line, then add the missing ).',
+      'Keyword "{x}" tidak dikenal': 'Unknown keyword "{x}"',
+      'Periksa ejaan dan huruf besar/kecilnya. Keyword alur? yang umum: input?, output?, call?, if?, else?, end?, loop?, exit?, proc?, sub?. Kata seperti mod, and, or, not, xor ditulis tanpa tanda tanya.': 'Check the spelling and letter case. Common alur? keywords: input?, output?, call?, if?, else?, end?, loop?, exit?, proc?, sub?. Words like mod, and, or, not, xor are written without a question mark.',
+      '"{x}" perlu tanda tanya di akhir': '"{x}" needs a question mark at the end', 'Tulis "{x}" agar dikenali sebagai keyword.': 'Write "{x}" so it is recognized as a keyword.',
+      'Karakter "{c}" tidak dikenal': 'Unknown character "{c}"',
+      'Gunakan hanya huruf, angka, dan garis bawah (_) untuk nama, tanda kutip untuk teks, serta operator yang didukung seperti + - * / ^ = < > <- ->. Untuk memberi nilai ke variabel, gunakan <-.': 'Use only letters, digits, and underscores (_) for names, quotes for text, and supported operators such as + - * / ^ = < > <- ->. To assign a value to a variable, use <-.',
+      'Gunakan <- untuk mengisi variabel': 'Use <- to assign a variable',
+      'Tanda = dipakai untuk membandingkan, misalnya if? x = 5. Untuk menyimpan nilai, tulis x <- 5.': 'The = sign compares values, for example if? x = 5. To store a value, write x <- 5.',
+      'Tanda "=" tidak pas di posisi ini': 'The "=" sign is not right here',
+      'Bagian "{x}" belum ada atau salah urutan': 'The part "{x}" is missing or out of order',
+      'Setelah input?, tulis nama variabel tujuan dengan panah ->, contoh: input? "Nama:" -> nama.': 'After input?, write the target variable with the arrow ->, for example: input? "Name:" -> name.',
+      'Ada tulisan "{x}" yang tidak pas di posisi ini': 'The text "{x}" is not right in this position',
+      'Periksa urutan penulisan di baris ini. Untuk membandingkan dua nilai di dalam if?, gunakan = atau ==; untuk mengisi variabel gunakan <-.': 'Check the order of the writing on this line. To compare two values inside if?, use = or ==; to assign a variable use <-.',
+      'Masih ada tulisan berlebih di baris ini': 'There is extra text on this line',
+      'Hapus atau pisahkan teks berlebih itu. Satu baris hanya boleh berisi satu perintah, kecuali di dalam ekspresi.': 'Remove or split out the extra text. One line may only hold one statement, except inside an expression.',
+      'Baris ini belum dikenali': 'This line is not recognized',
+      'Periksa ejaan perintahnya. Contoh perintah yang benar: input? "Nama:" -> nama, x <- 5, output? x, if? x > 0, loop?, end?.': 'Check the spelling of the command. Examples of valid lines: input? "Name:" -> name, x <- 5, output? x, if? x > 0, loop?, end?.',
+      'Variabel "{x}" belum diberi nilai': 'Variable "{x}" has not been given a value',
+      'Beri nilai ke {x} sebelum dipakai, misalnya {x} <- 0. Periksa juga ejaan nama variabelnya.': 'Give {x} a value before using it, for example {x} <- 0. Also check the spelling of the variable name.',
+      'Fungsi "{x}" tidak dikenal': 'Unknown function "{x}"',
+      'Periksa ejaan nama fungsi bawaan. Tekan F1 untuk melihat daftar lengkap fungsi dan contohnya.': 'Check the spelling of the built-in function name. Press F1 to see the full list of functions and examples.',
+      'Prosedur "{x}" tidak dikenal': 'Unknown procedure "{x}"',
+      'Periksa ejaan nama prosedur bawaan, lalu panggil dengan call? Nama(...). Tekan F1 untuk daftar lengkap.': 'Check the spelling of the built-in procedure name, then call it with call? Name(...). Press F1 for the full list.',
+      '{x} adalah prosedur': '{x} is a procedure', 'Panggil {x} dengan menulis call? {x}(...) di baris tersendiri.': 'Call {x} by writing call? {x}(...) on its own line.',
+      '{x} adalah fungsi': '{x} is a function', 'Pakai {x} di dalam ekspresi, misalnya hasil <- {ex}. Fungsi tidak dipanggil dengan call?.': 'Use {x} inside an expression, for example result <- {ex}. Functions are not called with call?.',
+      'Panggil prosedur dengan call?': 'Call a procedure with call?', 'Tulis call? {x} di baris tersendiri, misalnya: call? {x}.': 'Write call? {x} on its own line, for example: call? {x}.',
+      'Jumlah argumen belum sesuai': 'The number of arguments does not match',
+      '{x} butuh {a} sampai {b} argumen. Periksa jumlah nilai di dalam kurung.': '{x} needs {a} to {b} arguments. Check the number of values inside the parentheses.',
+      '{x} butuh tepat {n} argumen di dalam kurung.': '{x} needs exactly {n} arguments inside the parentheses.',
+      'Tulis argumen di dalam kurung setelah nama fungsi, misalnya {x}(...).': 'Write the arguments inside parentheses after the function name, for example {x}(...).',
+      '{x} butuh {a} argumen, tetapi kamu memberi {b}.': '{x} needs {a} arguments, but you gave {b}.',
+      'Indeks array di luar batas': 'Array index is out of range',
+      'Indeks array dimulai dari 1. Pastikan indeks tidak kurang dari 1 dan tidak melebihi jumlah elemen array (yang sekarang: {r}).': 'Array indexes start at 1. Make sure the index is not less than 1 and does not exceed the number of elements (currently: {r}).',
+      'Indeks array harus bilangan bulat': 'An array index must be a whole number',
+      'Gunakan bilangan bulat seperti 1, 2, atau i + 1. Indeks array dimulai dari 1, bukan 0.': 'Use a whole number such as 1, 2, or i + 1. Array indexes start at 1, not 0.',
+      'Array "{x}" belum memiliki nilai': 'Array "{x}" has no value yet', 'Isi dulu array dengan nilai, misalnya {x}[1] <- 10, atau buat elemennya di dalam loop?.': 'Fill the array first, for example {x}[1] <- 10, or create its elements inside a loop?.',
+      'Nilai ini bukan array': 'This value is not an array', 'Indeks [ ] hanya bisa dipakai pada array, misalnya nilai[1]. Periksa ejaan nama variabelnya.': 'Indexing with [ ] only works on an array, for example score[1]. Check the spelling of the variable name.',
+      'Jumlah indeks array tidak sesuai': 'The number of array indexes does not match', 'Array {x} butuh {d} indeks, contoh: {x}[{i}].': 'Array {x} needs {d} indexes, for example: {x}[{i}].',
+      'Teks hanya bisa diindeks satu kali': 'Text can only be indexed once', 'Ambil satu karakter dengan teks[i], bukan teks[i, j].': 'Take one character with text[i], not text[i, j].',
+      'Tujuan input? belum ditulis': 'The target of input? is missing', 'Tambahkan -> nama variabel setelah input?, contoh: input? "Nama:" -> nama.': 'Add -> variable after input?, for example: input? "Name:" -> name.',
+      'Nilai output? belum ditulis': 'The value for output? is missing', 'Tulis nilai atau teks setelah output?, contoh: output? "Halo" atau output? hasil.': 'Write a value or text after output?, for example: output? "Hello" or output? result.',
+      'Nama prosedur setelah call? belum ditulis': 'The procedure name after call? is missing', 'Tulis nama prosedur setelah call?, contoh: call? Clear_Console.': 'Write the procedure name after call?, for example: call? Clear_Console.',
+      '{kw}? belum lengkap': '{kw}? is incomplete',
+      'Tulis kondisi setelah if?, misalnya if? nilai > 75.': 'Write a condition after if?, for example if? score > 75.',
+      'Tulis kondisi setelah exit?, misalnya exit? i > n.': 'Write a condition after exit?, for example exit? i > n.',
+      'Tulis nama setelah proc? atau sub?, misalnya proc? Hitung(in x).': 'Write a name after proc? or sub?, for example proc? Count(in x).',
+      'Tulis nama setelah {kw}?.': 'Write a name after {kw}?.', 'Tulis yang diperlukan setelah {kw}?. Lihat Panduan (F1) untuk contoh.': 'Write what is needed after {kw}?. See the Guide (F1) for examples.',
+      'Nilai setelah <- belum ditulis': 'The value after <- is missing', 'Tulis nilai atau ekspresi setelah <-, contoh: x <- 0 atau total <- a + b.': 'Write a value or expression after <-, for example: x <- 0 or total <- a + b.',
+      'Satu if? hanya boleh punya satu else?': 'One if? can only have one else?', 'Hapus else? yang berlebih, atau jadikan if? baru di dalam blok.': 'Remove the extra else?, or make it a new if? inside the block.',
+      'else? tanpa pasangan if?': 'else? without a matching if?', 'Pastikan else? berada di dalam blok if? dan sejajar dengan if?-nya.': 'Make sure else? is inside an if? block and lined up with its if?.',
+      'end? berlebih': 'Extra end?', 'Hapus end? ini, atau tambahkan if?/loop?/proc?/sub? pasangannya di atasnya.': 'Remove this end?, or add its matching if?/loop?/proc?/sub? above it.',
+      'exit? di posisi yang salah': 'exit? is in the wrong place', 'Pindahkan exit? langsung ke dalam loop? (tidak di dalam if?), atau tambahkan loop? di sekitarnya.': 'Move exit? directly inside a loop? (not inside an if?), or add a loop? around it.',
+      'loop? di baris {n} belum punya exit?': 'loop? on line {n} has no exit?',
+      'Setiap loop? wajib punya tepat satu exit? langsung di dalamnya, biasanya di baris paling atas berisi kondisi berhenti, contoh: exit? i > n.': 'Every loop? must have exactly one exit? directly inside it, usually at the top with the stop condition, for example: exit? i > n.',
+      'loop? hanya boleh punya satu exit?': 'A loop? can only have one exit?', 'Hapus exit? tambahan; gabungkan kondisi dengan and/or bila perlu.': 'Remove the extra exit?; combine conditions with and/or if needed.',
+      '{kw}? harus di luar blok lain': '{kw}? must be outside other blocks',
+      'Tutup dulu blok di atasnya dengan end?, lalu tulis {kw}? sejajar dengan perintah utama (tanpa indentasi).': 'Close the block above with end? first, then write {kw}? lined up with the main program (no indentation).',
+      '{kw}? harus di baris sendiri': '{kw}? must be on its own line', 'Pisahkan {kw}? ke baris tersendiri tanpa perintah lain di baris itu.': 'Put {kw}? on its own line without other statements on that line.',
+      '{kw}? selalu ditaruh di akhir program': '{kw}? is always placed at the end of the program', 'Tulis proc? dan sub? setelah perintah utama, bukan di tengah-tengahnya.': 'Write proc? and sub? after the main program, not in the middle of it.',
+      'Nama "{x}" sudah dipakai': 'The name "{x}" is already used', 'Ganti nama proc?/sub? dengan nama lain yang belum dipakai.': 'Give the proc?/sub? a different name that is not used yet.',
+      'Parameter "{x}" perlu mode: in, out, atau inout.': 'Parameter "{x}" needs a mode: in, out, or inout.',
+      'Tulis mode parameter sebelum namanya, contoh: proc? Hitung(in a, out hasil). Mode yang tersedia: in, out, inout.': 'Write the parameter mode before its name, for example: proc? Count(in a, out result). Available modes: in, out, inout.',
+      'Parameter "{x}" ditulis dua kali': 'Parameter "{x}" is written twice', 'Gunakan nama parameter yang berbeda untuk setiap parameter.': 'Use a different name for each parameter.',
+      'Parameter "{x}" belum diisi': 'Parameter "{x}" is not set', 'Di dalam prosedur, beri nilai ke parameter out/inout sebelum dipakai, contoh: {x} <- 0.': 'Inside the procedure, give the out/inout parameter a value before it is used, for example: {x} <- 0.',
+      'Parameter ditulis dengan mode dan nama': 'Write parameters with a mode and a name',
+      'Tulis setiap parameter dengan format mode lalu nama, dipisahkan koma. Contoh: proc? Hitung(in a, in b, out hasil).': 'Write each parameter as mode then name, separated by commas. Example: proc? Count(in a, in b, out result).',
+      'sub? tidak memakai parameter': 'sub? does not take parameters', 'Hapus tanda kurung pada sub?, atau ganti sub? menjadi proc? jika perlu parameter.': 'Remove the parentheses from sub?, or change sub? to proc? if you need parameters.',
+      'Operasi ini butuh angka': 'This operation needs a number', 'Pastikan nilai yang dihitung adalah angka, bukan teks. Teks harus ditulis dalam tanda kutip; input? angka ditulis tanpa tanda kutip.': 'Make sure the value being calculated is a number, not text. Text is written in quotes; numeric input? is typed without quotes.',
+      'Dua nilai ini tidak bisa dibandingkan': 'These two values cannot be compared', 'Bandingkan nilai dengan jenis yang sama: angka dengan angka, atau teks dengan teks. Periksa juga apakah variabel sudah berisi nilai yang benar.': 'Compare values of the same kind: numbers with numbers, or text with text. Also check that the variables hold the right values.',
+      'Array tidak bisa disambung dengan teks': 'An array cannot be joined with text', 'Ambil satu elemen array, misalnya nilai[1], sebelum disambung dengan +.': 'Take one array element, for example score[1], before joining it with +.',
+      'Sqrt tidak bisa untuk bilangan negatif': 'Sqrt cannot take a negative number', 'Pastikan nilai di dalam Sqrt tidak negatif, misalnya dengan if? x >= 0.': 'Make sure the value inside Sqrt is not negative, for example with if? x >= 0.',
+      'Log hanya untuk bilangan positif': 'Log only works for positive numbers', 'Pastikan nilai di dalam Log lebih dari 0.': 'Make sure the value inside Log is greater than 0.',
+      'Length_Of butuh array atau teks': 'Length_Of needs an array or text', 'Pakai Length_Of pada array atau teks, contoh: Length_Of(nama).': 'Use Length_Of on an array or text, for example: Length_Of(name).',
+      'PowerMod butuh bilangan bulat': 'PowerMod needs whole numbers', 'Gunakan bilangan bulat: basis dan modulus positif, pangkat 0 atau lebih.': 'Use whole numbers: base and modulus positive, exponent 0 or more.',
+      'Data file sudah habis': 'The file data has run out', 'Tambahkan pemeriksaan exit? End_Of_Input di dalam loop? sebelum input?, atau periksa jumlah baris file "{f}".': 'Add an exit? End_Of_Input check inside the loop? before input?, or check the number of lines in "{f}".',
+      'File "{f}" tidak ditemukan': 'File "{f}" was not found', 'Buat atau unggah file itu di tab Berkas, lalu pastikan namanya sama persis dengan yang tertulis di kode.': 'Create or upload the file in the Files tab, then make sure its name matches the one in the code exactly.',
+      'Jenis file tidak sesuai': 'The file type does not match', 'Pastikan jenis file sesuai perintahnya: teks untuk Redirect_Input/Redirect_Output, gambar untuk Load_Bitmap, dan suara untuk Play_Sound.': 'Make sure the file type matches the command: text for Redirect_Input/Redirect_Output, images for Load_Bitmap, and sound for Play_Sound.',
+      'Argumen prosedur harus berupa variabel': 'Procedure arguments must be variables', 'Untuk parameter out atau inout, tulis nama variabel saja tanpa ekspresi, contoh: call? Hitung(nilai, hasil).': 'For out or inout parameters, write just a variable name without an expression, for example: call? Count(value, result).',
+      'Terjadi kesalahan internal': 'An internal error occurred', 'Coba jalankan ulang. Jika terus muncul, laporkan pesan ini beserta langkah-langkahnya.': 'Try running again. If it keeps happening, report this message along with the steps.',
+      'Warna tidak dikenal': 'Unknown color', 'Gunakan nama warna Raptor seperti Red, Blue, White, atau angka 0–15. Tekan F1 untuk daftar warna lengkap.': 'Use a Raptor color name such as Red, Blue, White, or a number 0–15. Press F1 for the full color list.',
+      'Pembagian dengan nol': 'Division by zero', 'Sebelum membagi atau memakai mod, pastikan pembaginya bukan nol. Contoh: if? pembagi != 0 ... end?.': 'Before dividing or using mod, make sure the divisor is not zero. Example: if? divisor != 0 ... end?.',
+      'Ada yang perlu diperbaiki di baris {n}': 'Something needs fixing on line {n}', 'Periksa kembali penulisan baris {n} di sekitar "{src}". Tekan F1 untuk melihat aturan bahasa dan contoh.': 'Check line {n} around "{src}". Press F1 to see the language rules and examples.',
+      'Keyword "{x}" tidak bisa di dalam ekspresi': 'Keyword "{x}" cannot be used inside an expression',
+      'Keyword seperti input?, output?, if?, loop?, dan proc? tidak bisa dipakai di dalam ekspresi. Tulis perintahnya di baris tersendiri.': 'Keywords such as input?, output?, if?, loop?, and proc? cannot be used inside an expression. Write the command on its own line.',
+      'Ada bagian "{x}" yang diharapkan di posisi ini': 'The part "{x}" is expected here',
+      'Periksa kembali urutan penulisan di baris ini, lalu lengkapi bagian yang kurang. Tekan F1 untuk melihat contoh penulisan yang benar.': 'Check the order of the writing on this line, then fill in the missing part. Press F1 to see correct examples.',
+      'Ekspresi belum lengkap': 'The expression is incomplete',
+      'Lengkapi nilai atau operasi di baris ini. Contoh: x <- 5 + 3, output? x, atau if? x > 0.': 'Complete the value or operation on this line. Examples: x <- 5 + 3, output? x, or if? x > 0.',
+      'Nama parameter belum ditulis': 'The parameter name is missing', 'Tulis mode lalu nama parameter, contoh: in x atau out hasil.': 'Write the mode then the parameter name, for example: in x or out result.',
+      'Indeks array dimulai dari 1, bukan 0. Gunakan indeks 1 untuk elemen pertama.': 'Array indexes start at 1, not 0. Use index 1 for the first element.',
+      'Pastikan indeks tidak kurang dari 1 dan tidak melebihi jumlah elemen (yang sekarang: {r}).': 'Make sure the index is not less than 1 and does not exceed the number of elements (currently: {r}).',
+      'Kondisi harus bernilai benar atau salah': 'A condition must be true or false',
+      'Tulis kondisi yang menghasilkan benar atau salah, misalnya if? x > 5 atau exit? i > n. Jangan menulis angka atau teks saja sebagai kondisi.': 'Write a condition that produces true or false, for example if? x > 5 or exit? i > n. Do not use just a number or text as a condition.',
+      'Rekursi terlalu dalam': 'Recursion is too deep',
+      'Pastikan prosedur atau fungsi rekursif punya kondisi berhenti (if? ... end?) yang bisa dicapai, lalu periksa lagi nilai yang dikirim saat memanggil dirinya sendiri.': 'Make sure the recursive procedure or function has a reachable stop condition (if? ... end?), then check the value passed when it calls itself.',
+      'Nama file tidak valid': 'Invalid file name',
+      'Hindari karakter \\ / : * ? " < > | saat memberi nama file. Gunakan huruf, angka, garis bawah, titik, atau strip.': 'Avoid the characters \\ / : * ? " < > | when naming a file. Use letters, digits, underscores, dots, or dashes.',
+      'Redirect butuh nama file': 'Redirect needs a file name',
+      'Tulis nama file dalam tanda kutip, contoh: call? Redirect_Input("data.txt"). Untuk menutup redirect, pakai False: call? Redirect_Input(False).': 'Write the file name in double quotes, for example: call? Redirect_Input("data.txt"). To close the redirect, use False: call? Redirect_Input(False).',
+      'Jendela grafik belum dibuka': 'The graphics window is not open yet',
+      'Panggil call? Open_Graph_Window(lebar, tinggi) dulu sebelum menggambar atau memakai perintah grafik.': 'Call call? Open_Graph_Window(width, height) first before drawing or using graphics commands.',
+      'To_ASCII butuh teks': 'To_ASCII needs text',
+      'Masukkan teks dalam tanda kutip atau variabel teks yang berisi minimal satu karakter, contoh: To_ASCII("A").': 'Pass text in double quotes or a text variable with at least one character, for example: To_ASCII("A").',
+      'End_Of_Input butuh Redirect_Input': 'End_Of_Input needs Redirect_Input',
+      'Panggil call? Redirect_Input("nama file") dulu sebelum memakai End_Of_Input, lalu tutup dengan call? Redirect_Input(False).': 'Call call? Redirect_Input("file name") first before using End_Of_Input, then close with call? Redirect_Input(False).',
+      'Periksa kembali baris yang ditandai, lalu jalankan lagi.': 'Check the highlighted line, then run again.'
     };
     const TN = { 'teks': 'text', 'angka': 'a number', 'nilai benar/salah': 'a True/False value', 'array': 'an array' };
     const ERR_P = [
@@ -5646,7 +6279,7 @@ output? n + "! = " + hasil
       for (const [re, rep] of ERR_P) { if (re.test(s)) return typeof rep === 'function' ? s.replace(re, rep) : s.replace(re, rep) }
       return s;
     }
-    const I18N_TXT = new WeakMap(), I18N_SKIP = '#code,#hl,#gut,#flow,#con,#vars,#flist,#fetext,#printArea,#rlist,#dlang,#dabout,#tabs,#chartSel,#gwt,#status,.ver,#findMarks,#remoteCursors,#convCode,script,style';
+    const I18N_TXT = new WeakMap(), I18N_SKIP = '#code,#hl,#gut,#flow,#con,#vars,#flist,#fetext,#printArea,#rlist,#dlang,#dabout,#tabs,#chartSel,#gwt,#status,.ver,#findMarks,#remoteCursors,#convCode,#ferr,script,style';
     function applyLang() {
       document.documentElement.lang = LANG;
       const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
@@ -5677,7 +6310,9 @@ output? n + "! = " + hasil
       const gm = document.getElementById('gwm'); if (gm) gm.textContent = T($gw.classList.contains('maxi') ? 'Kecilkan' : 'Perbesar');
       const fd = document.getElementById('fdel'); if (fd) fd.textContent = T('Hapus');
       const nb = document.getElementById('new'); if (nb) nb.textContent = T('Baru');
+      if (typeof histSync === 'function') histSync(); if (typeof acClose === 'function') acClose(); if (typeof BUILTIN !== 'undefined') BUILTIN = null;
       if (!interp) reparse(); updHint();
+      if (typeof feSyncLang === 'function') feSyncLang();
     }
 
     /*COLLAB-BEGIN*/
@@ -7342,6 +7977,7 @@ output? n + "! = " + hasil
       const active = !!interp, paused = active && interp.paused;
       $run.disabled = active && !paused; $run.textContent = T(paused ? 'Lanjutkan' : 'Jalankan');
       $pause.disabled = !active || paused; document.querySelectorAll('.blk').forEach(b => { b.disabled = active || !!COLLAB.ro }); const nb = document.getElementById('new'); if (nb) nb.disabled = active || !!COLLAB.ro; if ($fetext) { $fetext.readOnly = active || !!COLLAB.ro; $fdel.disabled = active || !!COLLAB.ro } $step.disabled = active && !paused; $stop.disabled = !active; $ex.disabled = active || !!COLLAB.ro;
+      if (typeof histSync === 'function') histSync();
     }
 
     /* editor */
@@ -7403,17 +8039,21 @@ output? n + "! = " + hasil
     }
     function onEdit() {
       if (COLLAB.ro) return;
+      histRecord('code'); autoSaved = false;
       errLine = null; setDirty(true); renderHL(); if (typeof FR !== 'undefined' && FR.open) frUpdate(true); clearTimeout(parseTimer); parseTimer = setTimeout(reparse, 260);
       if (COLLAB.room) { if (COLLAB.onText) COLLAB.onText() }
-      else { clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { localStorage.setItem('alur.code', $ta.value) } catch (e) { } }, 400) }
+      else if (!PLAY) { clearTimeout(saveTimer); saveTimer = setTimeout(flushAuto, 400) }
     }
     function reparse() {
       if (interp) return;
       try {
-        lastProg = parseProgram($ta.value); $ferr.classList.remove('on'); setErrLine(null);
+        lastProg = parseProgram($ta.value); lastErr = null; $ferr.classList.remove('on'); $ferr.innerHTML = ''; setErrLine(null);
         if (!lastProg.charts[curTab]) curTab = 'main'; renderTabs(); curLine = -1; renderFlow(); syncCursor()
       }
-      catch (e) { if (!(e instanceof AlurError)) throw e; $ferr.textContent = tr(`Baris ${e.line}: ${e.message}`); $ferr.classList.add('on'); setErrLine(e.line) }
+      catch (e) {
+        if (!(e instanceof AlurError)) throw e;
+        lastErr = e; $ferr.innerHTML = errHTML(e, $ta.value); $ferr.classList.add('on'); setErrLine(e.line)
+      }
     }
 
     /* statistik kunjungan: aktif hanya saat di-host sendiri bersama counter.php */
@@ -8039,13 +8679,20 @@ output? "Number of circles: " + count
       h.style.left = Math.max(4, 14 + (pos - ls) * charW() - $ta.scrollLeft + 8) + 'px'; h.style.top = top + 'px';
     }
 
-    /* lengkapi nama: ketik awal nama lalu Tab */
+    /* lengkapi nama: terbuka otomatis saat mengetik, Tab/Enter menerima */
     let ac = null, BUILTIN = null;
+    const KW_D = {
+      input: 'input? "…" -> x', output: 'output? x', call: 'call? Nama(...)', if: 'if? kondisi … else? … end?', else: 'pasangan if?',
+      end: 'menutup blok', loop: 'loop? exit? … end?', exit: 'syarat berhenti loop?', proc: 'proc? Nama(in x, out y) … end?', sub: 'sub? Nama … end?'
+    };
+    function acSig(k) {
+      return snipTpl(k).replace(/\$\{\d+:([^}]*)\}/g, '$1').replace(/\$\{\d+\}/g, '…').split('\n').map(s => s.trim()).filter(Boolean).join(' ');
+    }
     function builtinNames() {
       if (BUILTIN) return BUILTIN; BUILTIN = new Map();
       const kind = { p: 'prosedur bawaan', f: 'fungsi bawaan', c: 'konstanta' };
-      for (const r of REF) for (const n of (r.n + ',' + (r.a || '')).split(/[,\s\u2026]+/)) if (/^[A-Za-z_]\w*$/.test(n)) BUILTIN.set(n.toLowerCase(), { n, kind: kind[r.k] });
-      COLORS.forEach(c => BUILTIN.set(c, { n: c.split('_').map(x => x[0].toUpperCase() + x.slice(1)).join('_'), kind: 'warna' }));
+      for (const r of REF) for (const n of (r.n + ',' + (r.a || '')).split(/[,\s\u2026]+/)) if (/^[A-Za-z_]\w*$/.test(n)) BUILTIN.set(n.toLowerCase(), { n, kind: kind[r.k], sig: refS(r), d: refD(r) });
+      COLORS.forEach(c => BUILTIN.set(c, { n: c.split('_').map(x => x[0].toUpperCase() + x.slice(1)).join('_'), kind: 'warna', sig: '', d: '' }));
       return BUILTIN;
     }
     function userNames(skip) {
@@ -8071,37 +8718,59 @@ output? "Number of circles: " + count
       const m = /[A-Za-z_]\w*$/.exec(pre); return m ? { from: p - m[0].length, word: m[0] } : null;
     }
     function acItems(w) {
-      const lw = w.word.toLowerCase(), by = (a, b) => a.n.localeCompare(b.n), u = [], b = [];
-      for (const [k, v] of userNames(w.from)) if (k.startsWith(lw) && k !== lw) u.push(v);
-      for (const [k, v] of builtinNames()) if (k.startsWith(lw) && k !== lw && !u.some(x => x.n.toLowerCase() === k)) b.push(v);
-      return u.sort(by).concat(b.sort(by)).slice(0, 60);
+      const lw = w.word.toLowerCase(), by = (a, b) => a.n.localeCompare(b.n), u = [], k = [], b = [], s = [];
+      for (const [, v] of userNames(w.from)) if (v.n.toLowerCase().startsWith(lw) && v.n.toLowerCase() !== lw) u.push(v);
+      for (const kw of KW) if (kw.startsWith(lw) && kw + '?' !== w.word) k.push({ n: kw + '?', kind: 'kata kunci', sig: T(KW_D[kw] || '') });
+      for (const [key, v] of builtinNames()) if (key.startsWith(lw) && key !== lw && !u.some(x => x.n.toLowerCase() === key)) b.push(v);
+      for (const sk of Object.keys(SNIP)) {
+        const lab = T(SNIP[sk].l), ll = lab.toLowerCase();
+        if (ll === lw) continue;
+        const sig = acSig(sk);
+        if ((sk.toLowerCase().startsWith(lw) || ll.startsWith(lw)) && !s.some(x => x.n === lab && x.sig === sig)) s.push({ n: lab, kind: 'potongan kode', snip: sk, sig });
+      }
+      return u.sort(by).concat(k, b.sort(by), s).slice(0, 60);
     }
     function acTab() {
       const w = wordAt(); if (!w) return false;
       const items = acItems(w); if (!items.length) return false;
-      if (items.length === 1) { acAccept(w.from, items[0].n); return true }
-      ac = { from: w.from, items, i: 0 }; acRender(); return true;
+      if (items.length === 1) { acAccept(w.from, items[0]); return true }
+      ac = { from: w.from, items, i: 0, auto: false }; acRender(); return true;
     }
-    function acRefresh() {
-      if (!ac) return; const w = wordAt();
-      if (!w || w.from !== ac.from) { acClose(); return }
-      const items = acItems(w); if (!items.length) { acClose(); return }
-      ac.items = items; ac.i = 0; acRender();
+    function acRefresh(e) {
+      if ($ta.readOnly) { acClose(); return }
+      if (ac) {
+        const w = wordAt(); if (!w || w.from !== ac.from) { acClose(); return }
+        const items = acItems(w); if (!items.length) { acClose(); return }
+        ac.items = items; ac.i = 0; acRender(); return
+      }
+      if (!e || e.inputType !== 'insertText' || !e.data || !/^[A-Za-z_]$/.test(e.data)) return;
+      if (interp || COLLAB.ro) return;
+      const w = wordAt(); if (!w || w.word.length < 2) return;
+      const items = acItems(w); if (items.length) { ac = { from: w.from, items, i: 0, auto: true }; acRender() }
     }
     function acKey(e) {
       const n = ac.items.length;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); ac.i = (ac.i + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; acRender(); return true }
-      if (e.key === 'Tab' || e.key === 'Enter') { e.preventDefault(); acAccept(ac.from, ac.items[ac.i].n); return true }
+      if (e.key === 'Tab' || e.key === 'Enter') { e.preventDefault(); acAccept(ac.from, ac.items[ac.i]); return true }
       if (e.key === 'Escape') { e.preventDefault(); acClose(); return true }
       if (['ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown'].includes(e.key)) acClose();
       return false;
     }
-    function acAccept(from, name) { acClose(); $ta.setSelectionRange(from, $ta.selectionStart); insertText(name); updHint() }
+    function acAccept(from, item) {
+      if (typeof item === 'string') item = { n: item };
+      acClose();
+      if (item.snip) {
+        const v = $ta.value, ls = v.lastIndexOf('\n', from - 1) + 1, ind = /^[ \t]*/.exec(v.slice(ls, from))[0];
+        snipExpand({ k: item.snip, ind, from, to: $ta.selectionStart }); updHint(); return
+      }
+      $ta.setSelectionRange(from, $ta.selectionStart); insertText(item.n); updHint()
+    }
     function acClose() { ac = null; const p = typeof document !== 'undefined' && document.getElementById && document.getElementById('acPop'); if (p) p.hidden = true }
     function acRender() {
       const pop = document.getElementById('acPop'); if (!pop || !ac) return;
-      const typed = $ta.selectionStart - ac.from;
-      pop.innerHTML = ac.items.map((x, i) => `<div class="ac-i${i === ac.i ? ' on' : ''}" data-i="${i}" role="option" aria-selected="${i === ac.i}"><span style="margin:0;font:inherit;color:inherit"><b>${esc(x.n.slice(0, typed))}</b>${esc(x.n.slice(typed))}</span><span>${T(x.kind)}</span></div>`).join('');
+      const typed = $ta.selectionStart - ac.from, cur = ac.items[ac.i] || ac.items[0] || {};
+      const det = cur.sig || cur.d || (cur.kind ? T(cur.kind) : '');
+      pop.innerHTML = ac.items.map((x, i) => `<div class="ac-i${i === ac.i ? ' on' : ''}" data-i="${i}" role="option" aria-selected="${i === ac.i}"><span style="margin:0;font:inherit;color:inherit"><b>${esc(x.n.slice(0, typed))}</b>${esc(x.n.slice(typed))}</span><span class="ac-k">${esc(T(x.kind))}</span></div>`).join('') + `<div class="ac-f"><span class="ac-d">${esc(det)}</span><span class="ac-h">${esc(T('↑↓ pilih · Tab/Enter terima · Esc tutup'))}</span></div>`;
       pop.hidden = false;
       const v = $ta.value, ls = v.lastIndexOf('\n', ac.from - 1) + 1, line = v.slice(0, ac.from).split('\n').length - 1;
       let top = 12 + (line + 1) * ED_LH - $ta.scrollTop + 2; const ch = $ta.clientHeight;
@@ -8121,7 +8790,33 @@ output? "Number of circles: " + count
       on = !!on && isTouch(); p.hidden = !on; document.body.classList.toggle('vpad-on', on);
       if (!on) { G.keysDown.clear(); p.querySelectorAll('.on').forEach(b => b.classList.remove('on')) }
     }
-    function doTab() { if (ac) { acAccept(ac.from, ac.items[ac.i].n); return } if (!snipTab() && !acTab()) insertText('  '); updHint() }
+    /* tab tampilan HP/tablet: Kode / Diagram / Output */
+    function setMTab(t, silent) {
+      const grid = document.querySelector('main.grid'), nav = document.getElementById('mtabs'); if (!grid || !nav) return;
+      if (!['code', 'flow', 'out'].includes(t)) t = 'code';
+      const changed = grid.dataset.mtab !== t; grid.dataset.mtab = t;
+      nav.querySelectorAll('button[data-mt]').forEach(b => {
+        const on = b.dataset.mt === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1
+      });
+      if (!changed || silent) return;
+      if (t === 'flow' && lastProg && $flow) {
+        applyZoom(); const ch = lastProg.charts[curTab] || lastProg.charts.main;
+        if (ch) { centerStart(ch); renderedTab = ch.key }
+      }
+      if (t === 'out' && $con) $con.scrollTop = $con.scrollHeight;
+    }
+    function initMTabs() {
+      const nav = document.getElementById('mtabs'), grid = document.querySelector('main.grid'); if (!nav || !grid) return;
+      nav.addEventListener('click', e => { const b = e.target.closest('button[data-mt]'); if (b) setMTab(b.dataset.mt) });
+      nav.addEventListener('keydown', e => {
+        const bs = [...nav.querySelectorAll('button[data-mt]')], i = bs.indexOf(document.activeElement);
+        if (i < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault(); const j = e.key === 'Home' ? 0 : e.key === 'End' ? bs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length;
+        bs[j].focus(); setMTab(bs[j].dataset.mt)
+      });
+      setMTab(grid.dataset.mtab || 'code', true);
+    }
+    function doTab() { if (ac) { acAccept(ac.from, ac.items[ac.i]); return } if (!snipTab() && !acTab()) insertText('  '); updHint() }
     function initMobile() {
       const pad = document.getElementById('vpad'), vk = document.getElementById('vkin'), kb = document.getElementById('kbar');
       pad.addEventListener('pointerdown', e => {
@@ -8763,17 +9458,35 @@ output? "Number of circles: " + count
 
     /* file: simpan & buka */
     function cleanName(s) { return String(s || '').replace(/\.(txt|alur)$/i, '').replace(/[\\/:*?"<>|]+/g, '').trim().slice(0, 80) || 'program' }
-    function saveName() { if (COLLAB.ro) return; if (COLLAB.room) { if (COLLAB.onName) COLLAB.onName(); return } try { localStorage.setItem('alur.name', $fname.value) } catch (e) { } }
-    function showStat() { const el = document.getElementById('fstat'); if (!el || noteTimer) return; el.className = 'fstat' + (dirty ? ' warn' : ''); el.textContent = dirty ? T('belum disimpan') : '' }
+    function saveName() {
+      if (COLLAB.ro) return; if (COLLAB.room) { if (COLLAB.onName) COLLAB.onName(); return }
+      try { localStorage.setItem('alur.name', $fname.value) } catch (e) { saveErr = true; autoSaved = false; showStat() }
+      if (hist && hist.cur && !hist.lock && $ta && hist.cur.code === $ta.value && hist.cur.name !== $fname.value) hist.cur.name = $fname.value;
+    }
+    function showStat() {
+      const el = document.getElementById('fstat'); if (!el || noteTimer) return;
+      const auto = autoOk();
+      if (auto && saveErr) { el.className = 'fstat warn'; el.textContent = T('simpan otomatis gagal'); el.title = T('Penyimpanan browser tidak tersedia atau penuh. Gunakan Simpan untuk mengunduh kode.'); return }
+      if (auto && autoSaved) { el.className = 'fstat ok'; el.textContent = T('tersimpan otomatis'); el.title = T('Kode tersimpan otomatis di browser ini. Gunakan Simpan untuk mengunduh berkas.'); return }
+      if (dirty) { el.className = 'fstat warn'; el.textContent = T('belum disimpan'); el.title = ''; return }
+      el.className = 'fstat'; el.textContent = ''; el.title = '';
+    }
     function note(m) { const el = document.getElementById('fstat'); if (!el) return; clearTimeout(noteTimer); el.className = 'fstat'; m = tr(m); el.textContent = m; el.title = m; noteTimer = setTimeout(() => { noteTimer = null; showStat() }, 3500) }
-    function setDirty(v) { dirty = v; try { if (!COLLAB.room) localStorage.setItem('alur.dirty', v ? '1' : '0') } catch (e) { } showStat() }
+    function setDirty(v) {
+      dirty = v;
+      if (hist && !hist.lock && hist.cur && $ta && hist.cur.code === $ta.value) hist.cur.dirty = !!v;
+      try { if (!COLLAB.room) localStorage.setItem('alur.dirty', v ? '1' : '0') } catch (e) { }
+      showStat(); histSync();
+    }
     function setDoc(text) {
+      histBreak();
       $ta.focus(); $ta.select();
       let ok = false; try { ok = document.execCommand('insertText', false, text) } catch (e) { }
       if (!ok || $ta.value !== text) { $ta.value = text; onEdit() }
+      histBreak();
       $ta.setSelectionRange(0, 0); $ta.scrollTop = 0; $ta.scrollLeft = 0; sync();
     }
-    async function offerDownload(name, data, say) {
+    async function offerDownload(name, data, say, mime) {
       if (window.claude && typeof window.claude.use === 'function') {
         if (!dlP) dlP = Promise.resolve(window.claude.use('downloads')).catch(() => null);
         const dl = await dlP;
@@ -8781,9 +9494,308 @@ output? "Number of circles: " + count
         try { await dl.save({ filename: name, data }); say('Tersimpan: ' + name); return true }
         catch (e) { const c = e && e.code; say(c === 'declined' ? 'Simpan dibatalkan.' : (c === 'rejected_extension' || c === 'extension_not_enabled') ? 'Format file ini tidak tersedia di tampilan ini.' : c === 'rate_limited' ? 'Tunggu sebentar, lalu coba lagi.' : 'Simpan gagal. Coba lagi.'); return false }
       }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'text/plain;charset=utf-8' })); a.download = name;
-      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500);
+      const url = URL.createObjectURL(new Blob([data], { type: mime || 'text/plain;charset=utf-8' }));
+      const a = document.createElement('a'); a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(url); a.remove() }, 1500);
       say('Tersimpan: ' + name); return true;
+    }
+
+    /* ================= fitur pelajar: undo/redo, autosave, IntelliSense, error ramah, ekspor diagram ================= */
+    const HIST_MAX = 80, HIST_COALESCE = 900;
+    let hist = { undo: [], redo: [], cur: null, last: 0, kind: '', lock: false };
+    let autoSaved = false, saveErr = false, lastErr = null;
+    function autoOk() { return !PLAY && !COLLAB.room }
+    function histOk() { return !PLAY && !interp && !COLLAB.room && !COLLAB.ro && !!$ta && !$ta.readOnly }
+    function histSnap() { return { code: $ta.value, name: $fname ? $fname.value : '', dirty: !!dirty } }
+    function histInit() { hist.undo = []; hist.redo = []; hist.cur = histSnap(); hist.last = 0; hist.kind = ''; histSync() }
+    function histBreak() { hist.last = 0; hist.kind = '' }
+    function histSync() {
+      const u = document.getElementById('undoBtn'), r = document.getElementById('redoBtn'); if (!u || !r) return;
+      const ok = histOk(); u.disabled = !ok || !hist.undo.length; r.disabled = !ok || !hist.redo.length;
+    }
+    function histModeSync() { histSync() }
+    function histRecord(kind) {
+      if (!hist.cur) { hist.cur = histSnap(); return }
+      if (!histOk() || hist.lock) { hist.cur = histSnap(); hist.last = 0; hist.kind = ''; histSync(); return }
+      const snap = histSnap(), prev = hist.cur, changed = prev.code !== snap.code || prev.name !== snap.name, now = Date.now();
+      if (changed && !(hist.kind === kind && now - hist.last < HIST_COALESCE)) {
+        hist.undo.push(prev); if (hist.undo.length > HIST_MAX) hist.undo.shift(); hist.redo = [];
+      }
+      hist.cur = snap; hist.last = now; hist.kind = kind; histSync();
+    }
+    function histApply(s) {
+      hist.lock = true; histBreak(); acClose();
+      try {
+        clearTimeout(parseTimer); clearTimeout(saveTimer);
+        if ($ta.value !== s.code) setDoc(s.code);
+        if ($fname && $fname.value !== (s.name || '')) { $fname.value = s.name || ''; saveName() }
+        reparse();
+        setDirty(!!s.dirty); flushAuto();
+        if (typeof fePreview === 'function' && fe && document.getElementById('fexpDlg') && document.getElementById('fexpDlg').open) fePreview();
+      } finally {
+        hist.lock = false; hist.cur = { code: $ta.value, name: $fname ? $fname.value : '', dirty: !!dirty }; hist.last = 0; hist.kind = ''; histSync();
+      }
+    }
+    function undo() {
+      if (!histOk()) { if (interp) note('Hentikan program dulu untuk memakai undo/redo.'); return }
+      if (!hist.undo.length) { note('Tidak ada lagi yang bisa dibatalkan.'); return }
+      hist.redo.push(hist.cur); if (hist.redo.length > HIST_MAX) hist.redo.shift();
+      const s = hist.undo.pop(); histApply(s); note('Dibatalkan. Ctrl+Y untuk mengulangi.');
+    }
+    function redo() {
+      if (!histOk()) { if (interp) note('Hentikan program dulu untuk memakai undo/redo.'); return }
+      if (!hist.redo.length) { note('Tidak ada lagi yang bisa diulangi.'); return }
+      hist.undo.push(hist.cur); if (hist.undo.length > HIST_MAX) hist.undo.shift();
+      const s = hist.redo.pop(); histApply(s); note('Diulangi. Ctrl+Z untuk membatalkan.');
+    }
+    function flushAuto() {
+      clearTimeout(saveTimer); saveTimer = null;
+      if (!autoOk() || !$ta) return;
+      try {
+        localStorage.setItem('alur.code', $ta.value);
+        if ($fname) localStorage.setItem('alur.name', $fname.value);
+        localStorage.setItem('alur.dirty', dirty ? '1' : '0');
+        autoSaved = true; saveErr = false;
+      } catch (e) { saveErr = true; autoSaved = false }
+      showStat();
+    }
+
+    /* pesan error ramah mahasiswa */
+    function errInfo(e, src) {
+      const raw = String((e && e.message) || e || ''), ln = e && Number.isFinite(+e.line) && +e.line > 0 ? +e.line : 0;
+      const L = ln && src ? String(src).split('\n')[ln - 1] || '' : '';
+      const out = (title, hint, msg) => ({ line: ln, title, hint: hint || '', msg: msg || '' });
+      let m;
+      if ((m = /^(if|loop)\? di baris (\d+) belum ditutup dengan end\?\.?$/.exec(raw))) { const n = +m[2]; return out(TF('Blok {kw}? di baris {n} belum ditutup end?', { kw: m[1], n }), TF('Tambahkan end? setelah perintah terakhir di dalam blok {kw}? itu, sejajar dengan {kw}? di baris {n}.', { kw: m[1], n })) }
+      if ((m = /^(proc|sub)\? (\w+) belum ditutup dengan end\?\.?$/.exec(raw))) return out(TF('Blok {kw}? {name} belum ditutup end?', { kw: m[1], name: m[2] }), TF('Tambahkan end? di akhir blok {kw}? {name} (mulai baris {n}), sejajar dengan {kw}?-nya.', { kw: m[1], name: m[2], n: ln }));
+      if (/^Tanda kutip " belum ditutup/.test(raw)) return out(T('Tanda kutip " belum ditutup'), T('Setiap teks harus diapit dua tanda kutip dalam satu baris, misalnya "Halo". Periksa tanda kutip yang berlebih atau yang terlewat.'));
+      if ((m = /^Kurung "([)\]]])" belum ditutup/.exec(raw))) {
+        if (m[1] === ')') return out(T('Kurung tutup ) belum ditutup'), T('Hitung lagi kurung buka dan tutup pada baris ini, lalu tambahkan ) yang kurang.'));
+        return out(T('Kurung tutup ] belum ditutup'), T('Periksa kurung siku [ ] pada indeks array di baris ini, lalu tambahkan ] yang kurang.'));
+      }
+      if ((m = /^Keyword "([^"]+)" tidak dikenal/.exec(raw))) return out(TF('Keyword "{x}" tidak dikenal', { x: m[1] }), T('Periksa ejaan dan huruf besar/kecilnya. Keyword alur? yang umum: input?, output?, call?, if?, else?, end?, loop?, exit?, proc?, sub?. Kata seperti mod, and, or, not, xor ditulis tanpa tanda tanya.'));
+      if ((m = /^Keyword "([^"]+)" tidak boleh berada di dalam ekspresi/.exec(raw))) return out(TF('Keyword "{x}" tidak bisa di dalam ekspresi', { x: m[1] }), T('Keyword seperti input?, output?, if?, loop?, dan proc? tidak bisa dipakai di dalam ekspresi. Tulis perintahnya di baris tersendiri.'));
+      if ((m = /^Ada teks berlebih mulai dari "(.+)"/.exec(raw))) return out(T('Masih ada tulisan berlebih di baris ini'), T('Hapus atau pisahkan teks berlebih itu. Satu baris hanya boleh berisi satu perintah, kecuali di dalam ekspresi.'));
+      if ((m = /^(?:Tanda|Ada tulisan) "(.+?)"(?: tidak diharapkan di sini| yang tidak pas di posisi ini)/.exec(raw)) || (m = /^"(.+?)" tidak bisa dipakai di posisi ini/.exec(raw))) return out(TF('Ada tulisan "{x}" yang tidak pas di posisi ini', { x: m[1] }), T('Periksa urutan penulisan di baris ini. Untuk membandingkan dua nilai di dalam if?, gunakan = atau ==; untuk mengisi variabel gunakan <-.'));
+      if ((m = /^Diharapkan "(.+?)"/.exec(raw))) {
+        if (m[1] === '->') return out(TF('Bagian "{x}" belum ada atau salah urutan', { x: '->' }), T('Setelah input?, tulis nama variabel tujuan dengan panah ->, contoh: input? "Nama:" -> nama.'));
+        return out(TF('Ada bagian "{x}" yang diharapkan di posisi ini', { x: m[1] }), T('Periksa kembali urutan penulisan di baris ini, lalu lengkapi bagian yang kurang. Tekan F1 untuk melihat contoh penulisan yang benar.'))
+      }
+      if (/^Ekspresi (?:belum lengkap|tidak dikenali)/.test(raw)) return out(T('Ekspresi belum lengkap'), T('Lengkapi nilai atau operasi di baris ini. Contoh: x <- 5 + 3, output? x, atau if? x > 0.'));
+      if ((m = /^Keyword harus diakhiri tanda tanya\. Tulis "(\w+)\?"/.exec(raw))) return out(TF('"{x}" perlu tanda tanya di akhir', { x: m[1] }), TF('Tulis "{x}" agar dikenali sebagai keyword.', { x: m[1] + '?' }));
+      if ((m = /^Karakter "(.)" tidak dikenal/.exec(raw))) return out(TF('Karakter "{c}" tidak dikenal', { c: m[1] }), T('Gunakan hanya huruf, angka, dan garis bawah (_) untuk nama, tanda kutip untuk teks, serta operator yang didukung seperti + - * / ^ = < > <- ->. Untuk memberi nilai ke variabel, gunakan <-.'));
+      if ((m = /^Untuk memanggil prosedur, tulis: call\? (\w+)\(\.\.\.\)/.exec(raw))) return out(T('Panggil prosedur dengan call?'), TF('Tulis call? {x} di baris tersendiri, misalnya: call? {x}.', { x: m[1] }));
+      if (/^(?:Untuk mengisi variabel, gunakan <-|Baris ini tidak dikenali\. Untuk mengisi variabel, gunakan <-|Tanda "=?"|Tanda "<-")/.test(raw) && !/^Tanda kutip/.test(raw)) return out(T('Gunakan <- untuk mengisi variabel'), T('Tanda = dipakai untuk membandingkan, misalnya if? x = 5. Untuk menyimpan nilai, tulis x <- 5.'));
+      if (/^Baris ini tidak dikenali\.?$/.test(raw)) return out(T('Baris ini belum dikenali'), T('Periksa ejaan perintahnya. Contoh perintah yang benar: input? "Nama:" -> nama, x <- 5, output? x, if? x > 0, loop?, end?.'));
+      if (/^Tulis teks prompt sebelum "->"/.test(raw)) return out(T('Tulis teks prompt sebelum "->", atau hapus "->".'), T('Setelah input?, tulis nama variabel tujuan dengan panah ->, contoh: input? "Nama:" -> nama.'));
+      if (/^(?:Diharapkan nama variabel|Tulis nama variabel setelah input\?)/.test(raw)) return out(T('Tujuan input? belum ditulis'), T('Tambahkan -> nama variabel setelah input?, contoh: input? "Nama:" -> nama.'));
+      if (/^Tulis nilai yang mau ditampilkan setelah output\?/.test(raw)) return out(T('Nilai output? belum ditulis'), T('Tulis nilai atau teks setelah output?, contoh: output? "Halo" atau output? hasil.'));
+      if (/^Tulis nama prosedur setelah call\?/.test(raw)) return out(T('Nama prosedur setelah call? belum ditulis'), T('Tulis nama prosedur setelah call?, contoh: call? Clear_Console.'));
+      if (/^Tulis kondisi setelah if\?/.test(raw)) return out(TF('{kw}? belum lengkap', { kw: 'if' }), T('Tulis kondisi setelah if?, misalnya if? nilai > 75.'));
+      if (/^Tulis kondisi setelah exit\?/.test(raw)) return out(TF('{kw}? belum lengkap', { kw: 'exit' }), T('Tulis kondisi setelah exit?, misalnya exit? i > n.'));
+      if ((m = /^Tulis nama setelah (proc|sub)\?/.exec(raw))) return out(TF('{kw}? belum lengkap', { kw: m[1] }), T('Tulis nama setelah proc? atau sub?, misalnya proc? Hitung(in x).'));
+      if (/^Tulis nama parameter setelah modenya/.test(raw)) return out(T('Nama parameter belum ditulis'), T('Tulis mode lalu nama parameter, contoh: in x atau out hasil.'));
+      if (/^Tulis nilai setelah <-/.test(raw)) return out(T('Nilai setelah <- belum ditulis'), T('Tulis nilai atau ekspresi setelah <-, contoh: x <- 0 atau total <- a + b.'));
+      if (/^Tulis nama parameter setelah modenya/.test(raw)) return out(TF('{kw}? belum lengkap', { kw: 'proc' }), TF('Tulis yang diperlukan setelah {kw}?. Lihat Panduan (F1) untuk contoh.', { kw: 'proc' }));
+      if ((m = /^Parameter "(.+)" perlu mode/.exec(raw))) return out(TF('Parameter "{x}" perlu mode: in, out, atau inout.', { x: m[1] }), T('Tulis mode parameter sebelum namanya, contoh: proc? Hitung(in a, out hasil). Mode yang tersedia: in, out, inout.'));
+      if ((m = /^Parameter "(.+)" ditulis dua kali/.exec(raw))) return out(TF('Parameter "{x}" ditulis dua kali', { x: m[1] }), T('Gunakan nama parameter yang berbeda untuk setiap parameter.'));
+      if ((m = /^Parameter \w+ "(.+)" belum diisi/.exec(raw))) return out(TF('Parameter "{x}" belum diisi', { x: m[1] }), TF('Di dalam prosedur, beri nilai ke parameter out/inout sebelum dipakai, contoh: {x} <- 0.', { x: m[1] }));
+      if (/^Parameter ditulis dengan mode dan nama/.test(raw)) return out(T('Parameter ditulis dengan mode dan nama'), T('Tulis setiap parameter dengan format mode lalu nama, dipisahkan koma. Contoh: proc? Hitung(in a, in b, out hasil).'));
+      if (/^sub\? tidak memakai parameter|^.+ adalah sub\? tanpa parameter/.test(raw)) return out(T('sub? tidak memakai parameter'), T('Hapus tanda kurung pada sub?, atau ganti sub? menjadi proc? jika perlu parameter.'));
+      if (/^Satu if\? hanya boleh punya satu else\?/.test(raw)) return out(T('Satu if? hanya boleh punya satu else?'), T('Hapus else? yang berlebih, atau jadikan if? baru di dalam blok.'));
+      if (/^else\? ini tidak punya pasangan if\?/.test(raw)) return out(T('else? tanpa pasangan if?'), T('Pastikan else? berada di dalam blok if? dan sejajar dengan if?-nya.'));
+      if (/^end\? berlebih/.test(raw)) return out(T('end? berlebih'), T('Hapus end? ini, atau tambahkan if?/loop?/proc?/sub? pasangannya di atasnya.'));
+      if (/^exit\? harus berada langsung di dalam loop\?/.test(raw)) return out(T('exit? di posisi yang salah'), T('Pindahkan exit? langsung ke dalam loop? (tidak di dalam if?), atau tambahkan loop? di sekitarnya.'));
+      if ((m = /^loop\? di baris (\d+) harus punya satu exit\?/.exec(raw))) return out(TF('loop? di baris {n} belum punya exit?', { n: +m[1] }), T('Setiap loop? wajib punya tepat satu exit? langsung di dalamnya, biasanya di baris paling atas berisi kondisi berhenti, contoh: exit? i > n.'));
+      if (/^Satu loop\? hanya boleh punya satu exit\?/.test(raw)) return out(T('loop? hanya boleh punya satu exit?'), T('Hapus exit? tambahan; gabungkan kondisi dengan and/or bila perlu.'));
+      if ((m = /^(\w+)\? harus ditulis di luar blok lain/.exec(raw))) return out(TF('{kw}? harus di luar blok lain', { kw: m[1] }), TF('Tutup dulu blok di atasnya dengan end?, lalu tulis {kw}? sejajar dengan perintah utama (tanpa indentasi).', { kw: m[1] }));
+      if ((m = /^(\w+)\? harus berdiri sendiri di barisnya/.exec(raw))) return out(TF('{kw}? harus di baris sendiri', { kw: m[1] }), TF('Pisahkan {kw}? ke baris tersendiri tanpa perintah lain di baris itu.', { kw: m[1] }));
+      if ((m = /^(\w+)\? selalu ditaruh di akhir program/.exec(raw))) return out(TF('{kw}? selalu ditaruh di akhir program', { kw: m[1] }), T('Tulis proc? dan sub? setelah perintah utama, bukan di tengah-tengahnya.'));
+      if ((m = /^Nama "(.+)" sudah dipakai fungsi bawaan/.exec(raw))) return out(TF('Nama "{x}" sudah dipakai', { x: m[1] }), T('Itu nama fungsi bawaan. Pilih nama lain untuk proc? atau sub?.'));
+      if ((m = /^Nama "(.+)" sudah dipakai/.exec(raw))) return out(TF('Nama "{x}" sudah dipakai', { x: m[1] }), T('Ganti nama proc?/sub? dengan nama lain yang belum dipakai.'));
+      if ((m = /^Variabel "(.+)" belum memiliki nilai/.exec(raw))) return out(TF('Variabel "{x}" belum diberi nilai', { x: m[1] }), TF('Beri nilai ke {x} sebelum dipakai, misalnya {x} <- 0. Periksa juga ejaan nama variabelnya.', { x: m[1] }));
+      if ((m = /^Fungsi "(.+)" tidak dikenal/.exec(raw))) return out(TF('Fungsi "{x}" tidak dikenal', { x: m[1] }), T('Periksa ejaan nama fungsi bawaan. Tekan F1 untuk melihat daftar lengkap fungsi dan contohnya.'));
+      if ((m = /^Prosedur "(.+)" tidak dikenal/.exec(raw))) return out(TF('Prosedur "{x}" tidak dikenal', { x: m[1] }), T('Periksa ejaan nama prosedur bawaan, lalu panggil dengan call? Nama(...). Tekan F1 untuk daftar lengkap.'));
+      if ((m = /^(.+) adalah prosedur(?: bawaan)?\. Panggil dengan call\?/.exec(raw))) return out(TF('{x} adalah prosedur', { x: m[1] }), TF('Panggil {x} dengan menulis call? {x}(...) di baris tersendiri.', { x: m[1] }));
+      if ((m = /^(.+) adalah fungsi, bukan prosedur/.exec(raw))) return out(TF('{x} adalah fungsi', { x: m[1] }), TF('Pakai {x} di dalam ekspresi, misalnya hasil <- {x}(...). Fungsi tidak dipanggil dengan call?.', { x: m[1] }));
+      if (/^Fungsi (\w+) butuh argumen di dalam kurung/.test(raw)) { const nm = /^Fungsi (\w+)/.exec(raw)[1]; return out(T('Jumlah argumen belum sesuai'), TF('Tulis argumen di dalam kurung setelah nama fungsi, misalnya {x}(...).', { x: nm })) }
+      if ((m = /^Fungsi (\w+) butuh (\d+) sampai (\d+) argumen/.exec(raw))) return out(T('Jumlah argumen belum sesuai'), TF('{x} butuh {a} sampai {b} argumen. Periksa jumlah nilai di dalam kurung.', { x: m[1], a: m[2], b: m[3] }));
+      if ((m = /^Fungsi (\w+) butuh (\d+) argumen/.exec(raw))) return out(T('Jumlah argumen belum sesuai'), TF('{x} butuh tepat {n} argumen di dalam kurung.', { x: m[1], n: m[2] }));
+      if ((m = /^(?:Prosedur (\w+)|(\w+)) butuh (\d+) argumen, diberi (\d+)/.exec(raw))) { const nm = m[1] || m[2]; return out(T('Jumlah argumen belum sesuai'), TF('{x} butuh {a} argumen, tetapi kamu memberi {b}.', { x: nm, a: m[3], b: m[4] })) }
+      if (/^Indeks array .+ harus bilangan bulat/.test(raw)) return out(T('Indeks array harus bilangan bulat'), T('Gunakan bilangan bulat seperti 1, 2, atau i + 1. Indeks array dimulai dari 1, bukan 0.'));
+      if (/^Indeks array dimulai dari 1/.test(raw)) return out(T('Indeks array di luar batas'), T('Indeks array dimulai dari 1, bukan 0. Gunakan indeks 1 untuk elemen pertama.'));
+      if (/^Indeks .+ di luar (?:batas array|panjang teks)/.test(raw)) return out(T('Indeks array di luar batas'), TF('Pastikan indeks tidak kurang dari 1 dan tidak melebihi jumlah elemen (yang sekarang: {r}).', { r: ((m = /\(([^)]+)\)\.?$/.exec(raw)) && m[1]) || '?' }));
+      if ((m = /^Array "(.+)" belum memiliki nilai/.exec(raw))) return out(TF('Array "{x}" belum memiliki nilai', { x: m[1] }), TF('Isi dulu array dengan nilai, misalnya {x}[1] <- 10, atau buat elemennya di dalam loop?.', { x: m[1] }));
+      if (/^".+" bukan array/.test(raw)) return out(T('Nilai ini bukan array'), T('Indeks [ ] hanya bisa dipakai pada array, misalnya nilai[1]. Periksa ejaan nama variabelnya.'));
+      if ((m = /^Array "(.+)" adalah array (\d+) dimensi/.exec(raw))) return out(T('Jumlah indeks array tidak sesuai'), TF('Array {x} butuh {d} indeks, contoh: {x}[{i}].', { x: m[1], d: m[2], i: m[2] === '2' ? 'i, j' : 'i' }));
+      if (/^Teks ".+" hanya punya satu indeks/.test(raw)) return out(T('Teks hanya bisa diindeks satu kali'), T('Ambil satu karakter dengan teks[i], bukan teks[i, j].'));
+      if (/^.+(?: butuh angka, bukan| butuh angka di)/.test(raw) || / butuh angka, bukan /.test(raw)) return out(T('Operasi ini butuh angka'), T('Pastikan nilai yang dihitung adalah angka, bukan teks. Teks harus ditulis dalam tanda kutip; input? angka ditulis tanpa tanda kutip.'));
+      if (/^Tidak bisa membandingkan /.test(raw)) return out(T('Dua nilai ini tidak bisa dibandingkan'), T('Bandingkan nilai dengan jenis yang sama: angka dengan angka, atau teks dengan teks. Periksa juga apakah variabel sudah berisi nilai yang benar.'));
+      if (/^Array tidak bisa disambung dengan teks/.test(raw)) return out(T('Array tidak bisa disambung dengan teks'), T('Ambil satu elemen array, misalnya nilai[1], sebelum disambung dengan +.'));
+      if (/^Sqrt tidak bisa untuk bilangan negatif/.test(raw)) return out(T('Sqrt tidak bisa untuk bilangan negatif'), T('Pastikan nilai di dalam Sqrt tidak negatif, misalnya dengan if? x >= 0.'));
+      if (/^Log hanya untuk bilangan positif/.test(raw)) return out(T('Log hanya untuk bilangan positif'), T('Pastikan nilai di dalam Log lebih dari 0.'));
+      if (/^Length_Of butuh array atau teks/.test(raw)) return out(T('Length_Of butuh array atau teks'), T('Pakai Length_Of pada array atau teks, contoh: Length_Of(nama).'));
+      if (/^PowerMod butuh bilangan bulat/.test(raw)) return out(T('PowerMod butuh bilangan bulat'), T('Gunakan bilangan bulat: basis dan modulus positif, pangkat 0 atau lebih.'));
+      if ((m = /^Data di file "(.+?)" sudah habis/.exec(raw)) || (m = /^Data file "(.+?)" sudah habis/.exec(raw))) return out(T('Data file sudah habis'), TF('Tambahkan pemeriksaan exit? End_Of_Input di dalam loop? sebelum input?, atau periksa jumlah baris file "{f}".', { f: m[1] }));
+      if (/^Data file sudah habis/.test(raw)) return out(T('Data file sudah habis'), T('Tambahkan pemeriksaan exit? End_Of_Input di dalam loop? sebelum input?, atau periksa jumlah baris filenya.'));
+      if ((m = /^(?:File suara "(.+?)" tidak ada|File "(.+?)" tidak ada|File "(.+?)" tidak ditemukan)/.exec(raw))) { const f = m[1] || m[2] || m[3]; return out(TF('File "{f}" tidak ditemukan', { f }), T('Buat atau unggah file itu di tab Berkas, lalu pastikan namanya sama persis dengan yang tertulis di kode.')) }
+      if (/^File ".+?" bukan (?:file teks|file suara|gambar|file)/.test(raw)) return out(T('Jenis file tidak sesuai'), T('Pastikan jenis file sesuai perintahnya: teks untuk Redirect_Input/Redirect_Output, gambar untuk Load_Bitmap, dan suara untuk Play_Sound.'));
+      if (/^Argumen ke-\d+ untuk .+ harus berupa nama variabel/.test(raw)) return out(T('Argumen prosedur harus berupa variabel'), T('Untuk parameter out atau inout, tulis nama variabel saja tanpa ekspresi, contoh: call? Hitung(nilai, hasil).'));
+      if ((m = /^File "(.+?)" bukan (?:file teks|file suara|gambar|file)/.exec(raw))) return out(T('Jenis file tidak sesuai'), T('Pastikan jenis file sesuai perintahnya: teks untuk Redirect_Input/Redirect_Output, gambar untuk Load_Bitmap, dan suara untuk Play_Sound.'));
+      if (/^Kondisi harus bernilai benar atau salah/.test(raw)) return out(T('Kondisi harus bernilai benar atau salah'), T('Tulis kondisi yang menghasilkan benar atau salah, misalnya if? x > 5 atau exit? i > n. Jangan menulis angka atau teks saja sebagai kondisi.'));
+      if (/^Terlalu banyak pemanggilan bertingkat/.test(raw)) return out(T('Rekursi terlalu dalam'), T('Pastikan prosedur atau fungsi rekursif punya kondisi berhenti (if? ... end?) yang bisa dicapai, lalu periksa lagi nilai yang dikirim saat memanggil dirinya sendiri.'));
+      if ((m = /^Nama file "(.+?)" tidak valid/.exec(raw))) return out(T('Nama file tidak valid'), T('Hindari karakter \\ / : * ? " < > | saat memberi nama file. Gunakan huruf, angka, garis bawah, titik, atau strip.'));
+      if (/^File ".+?" tidak ada.*(?:tidak ditemukan|Unggah gambarnya dulu|Buat atau unggah dulu)/.test(raw)) { const f = (/^File "(.+?)"/.exec(raw) || [])[1] || '?'; return out(TF('File "{f}" tidak ditemukan', { f }), T('Buat atau unggah file itu di tab Berkas, lalu pastikan namanya sama persis dengan yang tertulis di kode.')) }
+      if (/^(?:Redirect_Input|Redirect_Output) butuh nama file dalam tanda kutip/.test(raw)) return out(T('Redirect butuh nama file'), T('Tulis nama file dalam tanda kutip, contoh: call? Redirect_Input("data.txt"). Untuk menutup redirect, pakai False: call? Redirect_Input(False).'));
+      if (/^Jendela grafik belum dibuka/.test(raw)) return out(T('Jendela grafik belum dibuka'), T('Panggil call? Open_Graph_Window(lebar, tinggi) dulu sebelum menggambar atau memakai perintah grafik.'));
+      if (/^To_ASCII butuh teks/.test(raw)) return out(T('To_ASCII butuh teks'), T('Masukkan teks dalam tanda kutip atau variabel teks yang berisi minimal satu karakter, contoh: To_ASCII("A").'));
+      if (/^End_Of_Input hanya bisa dipakai setelah/.test(raw)) return out(T('End_Of_Input butuh Redirect_Input'), T('Panggil call? Redirect_Input("nama file") dulu sebelum memakai End_Of_Input, lalu tutup dengan call? Redirect_Input(False).'));
+      if (/^Warna tidak dikenal/.test(raw)) return out(T('Warna tidak dikenal'), T('Gunakan nama warna Raptor seperti Red, Blue, White, atau angka 0–15. Tekan F1 untuk daftar warna lengkap.'));
+      if (/^(?:Pembagian dengan nol|mod dengan nol|rem dengan nol)/.test(raw)) return out(T('Pembagian dengan nol'), T('Sebelum membagi atau memakai mod, pastikan pembaginya bukan nol. Contoh: if? pembagi != 0 ... end?.'));
+      if (ln) return out(TF('Ada yang perlu diperbaiki di baris {n}', { n: ln }), TF('Periksa kembali penulisan baris {n} di sekitar "{src}". Tekan F1 untuk melihat aturan bahasa dan contoh.', { n: ln, src: L.trim().slice(0, 80) || '…' }), LANG === 'en' ? tr(raw) : raw);
+      return out(LANG === 'en' ? tr(raw) : raw, T('Periksa kembali baris yang ditandai, lalu jalankan lagi.'));
+    }
+    function errHTML(e, src) {
+      const f = errInfo(e, src);
+      const ico = '<svg class="fe-i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6v4.2M8 11.2h.01"/></svg>';
+      let h = `<div class="fe-t">${ico}<span>${esc(f.title)}</span></div>`;
+      if (f.msg) h += `<div class="fe-m">${esc(f.msg)}</div>`;
+      if (f.hint) h += `<div class="fe-h"><b>${esc(T('Saran:'))}</b> ${esc(f.hint)}</div>`;
+      if (f.line) h += `<div class="fe-go">${esc(T('Klik di sini untuk menuju baris yang bermasalah.'))}</div>`;
+      return h;
+    }
+    function friendlyConsole(e, src) {
+      const info = errInfo(e, src), line = e && e.line ? e.line : info.line;
+      return { text: `Baris ${line || '?'}: ${String((e && e.message) || e || '')}`, hint: info.hint || info.msg || '' };
+    }
+
+    /* ekspor diagram alir: SVG vektor / PNG resolusi tinggi, gaya dihitung langsung dari elemen */
+    let fe = { fmt: 'svg', scale: '3', white: false, ch: null, key: 'main', svg: '', w: 0, h: 0, out: null, mime: '', previewUrl: '', timer: null, seq: 0, busy: false, err: false };
+    const FE_PROPS = ['fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-opacity', 'stroke-width', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'opacity', 'font-family', 'font-size', 'font-weight', 'font-style', 'text-anchor', 'dominant-baseline', 'alignment-baseline', 'letter-spacing', 'paint-order', 'shape-rendering', 'text-rendering', 'filter'];
+    function feFont(v) {
+      const s = String(v).toLowerCase();
+      return /mono|consolas|courier|menlo|cascadia|plex mono/.test(s) ? '"IBM Plex Mono","DejaVu Sans Mono",Consolas,"Liberation Mono","Courier New",monospace' : '"IBM Plex Sans","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif';
+    }
+    function svgExport(ch, white) {
+      const host = document.createElement('div');
+      host.style.cssText = 'position:fixed;left:-100000px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
+      host.innerHTML = chartSVG(ch); $flow.appendChild(host);
+      try {
+        const svg = host.querySelector('svg'); if (!svg) throw new Error('svg');
+        const w = Math.max(1, Math.round(+svg.dataset.w || +svg.getAttribute('width') || 1)), h = Math.max(1, Math.round(+svg.dataset.h || +svg.getAttribute('height') || 1));
+        svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        const all = [svg].concat([...svg.querySelectorAll('*')]);
+        for (const el of all) {
+          const cs = getComputedStyle(el); let st = '';
+          for (const p of FE_PROPS) {
+            let v = cs.getPropertyValue(p); if (!v || v === 'none' && p === 'filter') continue;
+            if (p === 'font-family') v = feFont(v);
+            st += p + ':' + v + ';';
+          }
+          el.setAttribute('style', st);
+          if (el.hasAttribute('class')) el.removeAttribute('class');
+          if (el.tagName.toLowerCase() === 'g') el.removeAttribute('data-id');
+        }
+        if (white) { const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); r.setAttribute('x', '0'); r.setAttribute('y', '0'); r.setAttribute('width', w); r.setAttribute('height', h); r.setAttribute('fill', '#ffffff'); svg.insertBefore(r, svg.firstChild) }
+        return { svg: new XMLSerializer().serializeToString(svg), w, h };
+      } finally { host.remove() }
+    }
+    function feChartLabel(ch) { return ch.kind === 'main' ? 'main' : (ch.kind === 'proc' ? 'proc? ' : 'sub? ') + ch.title }
+    function feRevoke() { if (fe.previewUrl) { try { URL.revokeObjectURL(fe.previewUrl) } catch (e) { } fe.previewUrl = '' } }
+    function feSetPreviewBlob(blob) {
+      feRevoke(); fe.previewUrl = URL.createObjectURL(blob);
+      const prev = document.getElementById('fePrev'); if (prev) prev.innerHTML = `<img alt="${esc(fe.ch ? fe.ch.name : '')}" src="${fe.previewUrl}">`;
+    }
+    function feSyncFmt() {
+      const fmt = document.getElementById('feFmt'); if (!fmt || !fe) return;
+      fmt.querySelectorAll('button[data-f]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === fe.fmt)));
+      const row = document.getElementById('feScaleRow'); if (row) row.hidden = fe.fmt !== 'png';
+      const sc = document.getElementById('feScale'); if (sc) sc.value = String(fe.scale);
+      const wh = document.getElementById('feWhite'); if (wh) wh.checked = !!fe.white;
+    }
+    function fePreview() {
+      if (!fe || !fe.ch) return;
+      clearTimeout(fe.timer); const seq = ++fe.seq;
+      const status = document.getElementById('feStatus'), go = document.getElementById('feGo'), px = document.getElementById('fePx'), size = document.getElementById('feSize');
+      fe.err = false; fe.busy = false; fe.out = null; if (status) { status.className = 'fe-status'; status.textContent = '' }
+      let s; try { s = svgExport(fe.ch, fe.white) } catch (e) { fe.err = true; if (status) { status.className = 'fe-status err'; status.textContent = T('Gagal membuat gambar. Coba lagi.') } if (go) go.disabled = true; return }
+      fe.svg = s.svg; fe.w = s.w; fe.h = s.h;
+      if (size) size.textContent = `${s.w} × ${s.h} px`;
+      if (fe.fmt === 'svg') {
+        fe.mime = 'image/svg+xml;charset=utf-8'; fe.out = s.svg; if (px) px.textContent = '';
+        feSetPreviewBlob(new Blob([s.svg], { type: 'image/svg+xml;charset=utf-8' })); if (go) go.disabled = false; return;
+      }
+      const sc = Math.max(1, +fe.scale || 3), cw = Math.round(s.w * sc), chh = Math.round(s.h * sc);
+      if (px) px.textContent = `≈ ${cw} × ${chh} px`;
+      if (cw > 16384 || chh > 16384 || cw * chh > 100e6) {
+        fe.err = true; if (status) { status.className = 'fe-status err'; status.textContent = T('Bagan ini terlalu besar untuk PNG pada skala itu. Coba skala lebih kecil.') } if (go) go.disabled = true; return;
+      }
+      fe.mime = 'image/png'; fe.busy = true; if (go) go.disabled = true; if (status) status.textContent = T('Menyiapkan PNG…');
+      fe.timer = setTimeout(() => feMakePng(s.svg, cw, chh, seq), 30);
+    }
+    function feMakePng(svgText, cw, chh, seq) {
+      const url = URL.createObjectURL(new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' }));
+      const img = new Image();
+      const done = (ok, blob) => {
+        try { URL.revokeObjectURL(url) } catch (e) { }
+        if (!fe || seq !== fe.seq) return;
+        fe.busy = false; const status = document.getElementById('feStatus'), go = document.getElementById('feGo');
+        if (!ok || !blob) { fe.err = true; fe.out = null; if (status) { status.className = 'fe-status err'; status.textContent = T('Gagal membuat gambar. Coba lagi.') } if (go) go.disabled = true; return }
+        fe.out = blob; if (status) { status.className = 'fe-status'; status.textContent = '' } feSetPreviewBlob(blob); if (go) go.disabled = false;
+      };
+      img.onload = () => {
+        try {
+          const cv = document.createElement('canvas'); cv.width = cw; cv.height = chh;
+          const ctx = cv.getContext('2d'); if (!ctx) throw new Error('ctx');
+          ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+          ctx.clearRect(0, 0, cw, chh); ctx.drawImage(img, 0, 0, cw, chh);
+          cv.toBlob(b => done(!!b, b), 'image/png');
+        } catch (e) { done(false) }
+      };
+      img.onerror = () => done(false);
+      img.src = url;
+    }
+    function openFlowExp() {
+      const dlg = document.getElementById('fexpDlg'); if (!dlg || !fe) return;
+      if (!interp) { clearTimeout(parseTimer); reparse() }
+      feSyncFmt(); clearTimeout(fe.timer); fe.seq++; feRevoke(); fe.out = null; fe.err = false; fe.busy = false;
+      const status = document.getElementById('feStatus'), prev = document.getElementById('fePrev'), go = document.getElementById('feGo'), px = document.getElementById('fePx'), size = document.getElementById('feSize'), chartEl = document.getElementById('feChart');
+      const bad = !lastProg || !!lastErr, ch = bad ? null : (lastProg.charts[curTab] || lastProg.charts.main);
+      fe.ch = ch || null; fe.key = ch ? ch.key : 'main';
+      if (bad || !ch) {
+        fe.err = true; if (chartEl) chartEl.textContent = '—'; if (size) size.textContent = '—'; if (px) px.textContent = '';
+        if (prev) prev.innerHTML = '<span>—</span>';
+        if (status) { status.className = 'fe-status err'; status.textContent = T('Kode masih ada kesalahan. Perbaiki dulu supaya diagram yang diekspor sesuai dengan kode.') }
+        if (go) go.disabled = true; if (!dlg.open) dlg.showModal(); return;
+      }
+      if (chartEl) chartEl.textContent = feChartLabel(ch);
+      if (!dlg.open) dlg.showModal(); fePreview();
+    }
+    async function feDownload() {
+      if (!fe || !fe.ch || !fe.out || fe.err || fe.busy) return;
+      const status = document.getElementById('feStatus'), say = raw => {
+        const txt = LANG === 'en' ? tr(raw) : raw; if (status) { status.textContent = txt; status.className = 'fe-status' + (/^(Tersimpan|Saved)/.test(txt) ? '' : ' err') }
+      };
+      const safe = s => String(s || '').replace(/[\\/:*?"<>|]+/g, '').trim().slice(0, 60);
+      const base = cleanName($fname.value), chPart = fe.ch.kind === 'main' ? '' : '-' + (safe(fe.ch.name) || 'chart');
+      const ext = fe.fmt === 'svg' ? '.svg' : `-${fe.scale}x.png`;
+      await offerDownload(base + chPart + ext, fe.out, say, fe.mime);
+    }
+    function initFlowExport() {
+      const btn = document.getElementById('flowExp'), dlg = document.getElementById('fexpDlg'); if (!btn || !dlg) return;
+      btn.addEventListener('click', openFlowExp);
+      document.getElementById('feX').addEventListener('click', () => dlg.close());
+      document.getElementById('feCancel').addEventListener('click', () => dlg.close());
+      document.getElementById('feFmt').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b || !fe) return; fe.fmt = b.dataset.f; feSyncFmt(); fePreview() });
+      document.getElementById('feScale').addEventListener('change', e => { if (!fe) return; fe.scale = e.target.value; if (fe.fmt === 'png') fePreview() });
+      document.getElementById('feWhite').addEventListener('change', e => { if (!fe) return; fe.white = e.target.checked; fePreview() });
+      document.getElementById('feGo').addEventListener('click', feDownload);
+      dlg.addEventListener('close', () => { if (!fe) return; fe.seq++; clearTimeout(fe.timer); feRevoke(); fe.busy = false });
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close() });
+    }
+    function feSyncLang() {
+      if (!fe) return; feSyncFmt(); const dlg = document.getElementById('fexpDlg'); if (!dlg || !dlg.open) return;
+      if (fe.ch) fePreview(); else { const status = document.getElementById('feStatus'); if (status) { status.className = 'fe-status err'; status.textContent = T('Kode masih ada kesalahan. Perbaiki dulu supaya diagram yang diekspor sesuai dengan kode.') } }
     }
     function setExt(e) { const x = document.querySelector('.fext'); if (x) x.textContent = e }
     async function saveText() {
@@ -9122,21 +10134,26 @@ output? "Number of circles: " + count
     /* run control */
     async function start(stepMode) {
       if (interp) return;
+      clearTimeout(parseTimer);
       let prog;
       try { prog = parseProgram($ta.value) }
       catch (e) {
-        if (!(e instanceof AlurError)) throw e; cClear(); uiPrint(`Baris ${e.line}: ${e.message}`, 'er'); setErrLine(e.line);
-        $ferr.textContent = tr(`Baris ${e.line}: ${e.message}`); $ferr.classList.add('on'); setStatus('err'); return
+        if (!(e instanceof AlurError)) throw e; cClear();
+        const rc = friendlyConsole(e, $ta.value); uiPrint(rc.text, 'er'); if (rc.hint) uiPrint(T('Saran:') + ' ' + rc.hint);
+        setErrLine(e.line); $ferr.innerHTML = errHTML(e, $ta.value); $ferr.classList.add('on'); lastErr = e; setStatus('err'); return
       }
-      lastProg = prog; curTab = 'main'; activeId = null; curId = null; renderTabs(); renderFlow(); $ferr.classList.remove('on'); setErrLine(null);
+      lastProg = prog; curTab = 'main'; activeId = null; curId = null; renderTabs(); renderFlow(); $ferr.classList.remove('on'); $ferr.innerHTML = ''; lastErr = null; setErrLine(null);
       cClear(); G.close(); G.reset(); prevVals = new Map();
       interp = new Interp(prog); interp.paused = stepMode; try { SND.ac() } catch (_) { } $ta.readOnly = true; $ta.blur(); vpadShow(usesKeys($ta.value));
-      setStatus(stepMode ? 'pause' : 'run');
+      setStatus(stepMode ? 'pause' : 'run'); acClose();
       let end = 'done'; const it = interp;
       try { await it.run(); uiPrint(`Selesai. ${it.count} simbol dieksekusi.`, 'sys') }
       catch (e) {
         if (e === STOP) { end = 'stop'; uiPrint('Program dihentikan.', 'sys') }
-        else if (e instanceof AlurError) { end = 'err'; uiPrint(`Baris ${e.line}: ${e.message}`, 'er'); if (e.line) setErrLine(e.line) }
+        else if (e instanceof AlurError) {
+          end = 'err'; const rc = friendlyConsole(e, $ta.value); uiPrint(rc.text, 'er'); if (rc.hint) uiPrint(T('Saran:') + ' ' + rc.hint);
+          if (e.line) setErrLine(e.line); $ferr.innerHTML = errHTML(e, $ta.value); $ferr.classList.add('on'); lastErr = e
+        }
         else { end = 'err'; uiPrint('Kesalahan internal: ' + e.message, 'er'); console.error(e) }
       } finally {
         interp = null; $ta.readOnly = !!COLLAB.ro || (!!COLLAB.room && !COLLAB.ready); it.closeOut(); it.inRedir = null; vpadShow(false); SND.stopAll();
@@ -10493,7 +11510,7 @@ output? "Jumlah lingkaran: " + jumlah
       $blocks.addEventListener('mousedown', e => { if (e.target.closest('.blk')) e.preventDefault() });
       $blocks.addEventListener('click', e => { const b = e.target.closest('.blk'); if (b) insertBlock(b.dataset.k) });
       document.getElementById('new').addEventListener('click', newProgram);
-      initMobile(); initFlowEdit(); initMax(); initPrint();
+      initMobile(); initFlowEdit(); initMax(); initPrint(); initFlowExport(); initMTabs();
       // alamat email dirakit saat diklik, supaya tidak mudah diambil robot spam
       document.addEventListener('click', e => {
         const a = e.target.closest && e.target.closest('a.mailx'); if (!a) return; e.preventDefault();
@@ -10506,6 +11523,7 @@ output? "Jumlah lingkaran: " + jumlah
       // ?room=<id> -> data awal diambil dari Supabase (collabBoot), bukan dari localStorage
       COLLAB.room = (!PLAY && typeof collabRoomId === 'function') ? collabRoomId() : null;
       let saved = null; if (!COLLAB.room) { try { saved = localStorage.getItem('alur.code') } catch (e) { } }
+      autoSaved = !PLAY && !COLLAB.room && !!(saved && saved.trim());
       $ta.value = COLLAB.room ? '' : (saved && saved.trim() ? saved : exSrc('faktorial').c);
       if (COLLAB.room) $fname.value = 'program';
       else try { $fname.value = cleanName(localStorage.getItem('alur.name') || (saved ? 'program' : 'faktorial')); dirty = localStorage.getItem('alur.dirty') === '1' } catch (e) { $fname.value = 'faktorial' }
@@ -10528,7 +11546,7 @@ output? "Jumlah lingkaran: " + jumlah
 
       $ta.addEventListener('blur', () => { const h = document.getElementById('snipHint'); if (h) h.hidden = true; acClose() });
       const acp = document.getElementById('acPop');
-      acp.addEventListener('mousedown', e => { e.preventDefault(); const it = e.target.closest('.ac-i'); if (it && ac) acAccept(ac.from, ac.items[+it.dataset.i].n) });
+      acp.addEventListener('mousedown', e => { e.preventDefault(); const it = e.target.closest('.ac-i'); if (it && ac) acAccept(ac.from, ac.items[+it.dataset.i]) });
       $ta.addEventListener('keydown', e => {
         if ($ta.readOnly) return;
         if (ac && acKey(e)) return;
@@ -10545,8 +11563,12 @@ output? "Jumlah lingkaran: " + jumlah
         }
       });
       $ex.addEventListener('change', () => { if (COLLAB.ro) { $ex.value = ''; note('Mode hanya-baca aktif. Salin ke lokal untuk membuka contoh.'); return } const k = $ex.value; if (!k) return; $ex.value = ''; const X = exSrc(k); setDoc(X.c); $fname.value = X.f; saveName(); if (X.files) { for (const n in X.files) if (!FS.get(n)) FS.put(n, X.files[n]); renderFiles(); showSideTab('files') } curTab = 'main'; reparse(); cClear(); renderVars(null); setStatus('idle') });
-      $fname.addEventListener('input', saveName);
-      $fname.addEventListener('blur', () => { $fname.value = cleanName($fname.value); saveName() });
+      $fname.addEventListener('input', () => { histRecord('name'); saveName(); showStat() });
+      $fname.addEventListener('blur', () => { const n = cleanName($fname.value); if (n !== $fname.value) { $fname.value = n; histRecord('name'); saveName() } });
+      const $undoBtn = document.getElementById('undoBtn'), $redoBtn = document.getElementById('redoBtn');
+      if ($undoBtn) $undoBtn.addEventListener('click', undo);
+      if ($redoBtn) $redoBtn.addEventListener('click', redo);
+      $ferr.addEventListener('click', () => { if (lastErr && lastErr.line) gotoLine(lastErr.line) });
       $fname.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $ta.focus() } });
       document.getElementById('save').addEventListener('click', saveFile);
       document.getElementById('open').addEventListener('click', () => { if (COLLAB.ro) note('Mode hanya-baca aktif. Salin ke lokal untuk membuka file.'); else if (interp) note('Hentikan program dulu sebelum membuka file.'); else $file.click() });
@@ -10576,6 +11598,12 @@ output? "Jumlah lingkaran: " + jumlah
       document.getElementById('gwx').addEventListener('click', () => G.close());
 
       document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'z' || e.key === 'Z' || e.key === 'y' || e.key === 'Y')) {
+          const t = e.target, field = t && t !== $ta && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+          if (!field && !document.querySelector('dialog[open]')) {
+            e.preventDefault(); if (e.key === 'y' || e.key === 'Y' || e.shiftKey) redo(); else undo(); return
+          }
+        }
         if (e.key === 'F1') {
           e.preventDefault(); let w = '';
           if (document.activeElement === $ta) { const v = $ta.value, p = $ta.selectionStart; w = v.slice(0, p).match(/[A-Za-z_]*$/)[0] + v.slice(p).match(/^[A-Za-z_]*/)[0] }
@@ -10639,7 +11667,14 @@ output? "Jumlah lingkaran: " + jumlah
       });
       gh.addEventListener('pointerup', () => { drag = null });
 
-      initFiles(); initFind(); initConv(); initAppearance(); applyLang(); renderHL(); reparse(); renderVars(null); setStatus('idle'); showStat(); sendHit();
+      const flushNow = () => { if (!$ta || PLAY || COLLAB.room) return; flushAuto() };
+      window.addEventListener('pagehide', flushNow);
+      window.addEventListener('beforeunload', flushNow);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushNow() });
+
+      initFiles(); initFind(); initConv(); initAppearance(); histInit(); applyLang(); renderHL(); reparse(); renderVars(null); setStatus('idle');
+      if (autoSaved) note('Kode terakhir dipulihkan dari simpanan otomatis.'); else showStat();
+      sendHit();
       if (typeof collabInitUi === 'function') collabInitUi();
       if (COLLAB.room && typeof collabBoot === 'function') collabBoot();
       if (PLAY) buildPlayer();
